@@ -79,10 +79,7 @@ const App = () => {
 
   return (
     <Stack space="space.300">
-      <Stack space="space.050">
-        <Heading size="large">Pitwall board</Heading>
-        <Text>Race control for people and AI agents: who is working where, and what is flagged.</Text>
-      </Stack>
+      <Text>Race control for people and AI agents: who is working where, and what is flagged.</Text>
       {result.state === 'loading' ? <Loading label="Loading projects…" /> : null}
       {result.state === 'error' ? <ErrorBox failure={result.failure} /> : null}
       {result.state === 'ready' && !result.data.length ? (

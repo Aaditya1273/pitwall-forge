@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { invoke } from '@forge/bridge';
-import ForgeReconciler, { Button, CodeBlock, Heading, Inline, Label, Link, SectionMessage, Stack, Text, Textfield } from '@forge/react';
+import ForgeReconciler, { Button, CodeBlock, Inline, Label, Link, SectionMessage, Stack, Text, Textfield } from '@forge/react';
 import type { Settings } from '../data/store';
 import { ErrorBox, Loading, Section, useResolver } from './shared';
 
@@ -69,7 +69,6 @@ const App = () => {
   const mcpUrl = result.data.mcpUrl;
   return (
     <Stack space="space.400">
-      <Heading size="large">Pitwall settings</Heading>
 
       <Section title="Decisions and leases">
         <Label labelFor="label">Confluence label that marks decision pages</Label>
