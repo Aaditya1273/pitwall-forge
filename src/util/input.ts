@@ -22,8 +22,12 @@ export const parseList = (v: unknown): string[] => {
     .filter(Boolean);
 };
 
-export const list = (max: number, maxLen = 300) =>
-  z.preprocess(parseList, z.array(z.string().max(maxLen)).max(max)).default([]);
+const listOf = (max: number, maxLen: number) => z.preprocess(parseList, z.array(z.string().max(maxLen)).max(max));
+
+export const list = (max: number, maxLen = 300) => listOf(max, maxLen).default([]);
+
+/** Like list() but stays undefined when omitted, so updates can tell "not sent" from "cleared". */
+export const optionalList = (max: number, maxLen = 300) => listOf(max, maxLen).optional();
 
 export const ISSUE_KEY = z
   .string()

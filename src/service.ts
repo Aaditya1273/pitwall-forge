@@ -11,7 +11,7 @@ import * as jira from './data/jira';
 import * as store from './data/store';
 import { issueGraph, teamsFor } from './data/twg';
 import { PitwallError } from './util/errors';
-import { ISSUE_KEY, list } from './util/input';
+import { ISSUE_KEY, list, optionalList } from './util/input';
 
 /** Who is calling and where. accountId always comes from the platform, never from tool inputs. */
 export interface Caller { accountId: string; cloudId: string }
@@ -39,11 +39,12 @@ export const CheckinInput = z.object({
 
 export const FlagsInput = z.object({
   intentId: z.string().trim().min(1).max(64),
-  components: scopeFields.components.optional(),
-  paths: scopeFields.paths.optional(),
-  contracts: scopeFields.contracts.optional(),
-  assumptions: scopeFields.assumptions.optional(),
-  acknowledgedDecisionIds: scopeFields.acknowledgedDecisionIds.optional(),
+  plan: z.string().trim().min(1).max(2000).optional(),
+  components: optionalList(30, 100),
+  paths: optionalList(50, 300),
+  contracts: optionalList(30, 200),
+  assumptions: optionalList(10, 500),
+  acknowledgedDecisionIds: optionalList(30, 300),
 });
 
 export const DebriefInput = z.object({
@@ -244,6 +245,7 @@ export const reevaluate = async (raw: unknown, caller: Caller) => {
   const now = nowIso();
   const updated: Intent = {
     ...existing,
+    plan: input.plan ?? existing.plan,
     scope: normScope({
       components: input.components ?? existing.scope.components,
       paths: input.paths ?? existing.scope.paths,

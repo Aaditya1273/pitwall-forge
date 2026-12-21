@@ -50,6 +50,7 @@ modules:
         lease. Pass only the fields that changed; omitted fields keep their previous values.
       inputs:
         intentId: { title: Intent id, type: string, required: true, description: "intentId returned by pitwall-checkin" }
+        plan: { title: Plan, type: string, required: false, description: "Replacement plan, if it changed" }
         components: { title: Components, type: string, required: false, description: "Replacement component list" }
         paths: { title: Paths, type: string, required: false, description: "Replacement file globs" }
         contracts: { title: Contracts, type: string, required: false, description: "Replacement contract identifiers" }

@@ -129,3 +129,11 @@ describe('input parsing', () => {
     expect(ISSUE_KEY.safeParse('nope').success).toBe(false);
   });
 });
+
+describe('flags input', () => {
+  it('leaves omitted fields undefined so re-evaluate keeps them', async () => {
+    const { FlagsInput } = await import('../src/service');
+    expect(FlagsInput.parse({ intentId: 'x' })).toEqual({ intentId: 'x' });
+    expect(FlagsInput.parse({ intentId: 'x', paths: 'a/**' }).paths).toEqual(['a/**']);
+  });
+});
