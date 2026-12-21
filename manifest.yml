@@ -1,0 +1,231 @@
+modules:
+  rovo:mcp:
+    - key: pitwall-mcp
+      name: Pitwall
+      tools:
+        - pitwall-checkin
+        - pitwall-flags
+        - pitwall-debrief
+        - pitwall-context
+        - pitwall-release
+
+  rovo:agent:
+    - key: race-engineer
+      name: Race Engineer
+      description: Shows which people and AI agents are working where, what is flagged, and writes standups from Pitwall data.
+      prompt: resource:prompts;race-engineer.txt
+      conversationStarters:
+        - What's flagged red today?
+        - Write today's standup
+        - Who is working on the auth component right now?
+      actions:
+        - pitwall-context
+        - pitwall-board-summary
+        - pitwall-standup
+
+  action:
+    - key: pitwall-checkin
+      name: Pitwall check-in
+      function: checkin
+      actionVerb: CREATE
+      description: >-
+        Call BEFORE changing code or content for a Jira issue. Declares task, scope and assumptions;
+        returns a flag (GREEN/YELLOW/BLUE/RED) with evidence, decisions, owners and pit notes. Do not
+        proceed on RED until the decision is acknowledged.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "Jira issue key the work belongs to, e.g. RACE-12" }
+        plan: { title: Plan, type: string, required: true, description: "What you intend to change and why, in 1-5 sentences" }
+        agentName: { title: Agent name, type: string, required: true, description: "Your agent name, e.g. claude-code, cursor, copilot" }
+        components: { title: Components, type: string, required: false, description: "Jira component names you will touch, comma-separated or JSON array" }
+        paths: { title: Paths, type: string, required: false, description: "File globs you expect to edit, e.g. src/auth/**, comma-separated or JSON array" }
+        contracts: { title: Contracts, type: string, required: false, description: "API or contract identifiers you will change, e.g. api:/v1/tokens" }
+        assumptions: { title: Assumptions, type: string, required: false, description: "Premises your plan relies on, one per line or JSON array" }
+        acknowledgedDecisionIds: { title: Acknowledged decisions, type: string, required: false, description: "Decision ids from a previous RED flag that you have read and will follow" }
+    - key: pitwall-flags
+      name: Pitwall re-evaluate flags
+      function: flags
+      actionVerb: UPDATE
+      description: >-
+        Re-evaluate an existing Pitwall check-in after rescoping or acknowledging decisions, and renew its
+        lease. Pass only the fields that changed; omitted fields keep their previous values.
+      inputs:
+        intentId: { title: Intent id, type: string, required: true, description: "intentId returned by pitwall-checkin" }
+        components: { title: Components, type: string, required: false, description: "Replacement component list" }
+        paths: { title: Paths, type: string, required: false, description: "Replacement file globs" }
+        contracts: { title: Contracts, type: string, required: false, description: "Replacement contract identifiers" }
+        assumptions: { title: Assumptions, type: string, required: false, description: "Replacement assumptions" }
+        acknowledgedDecisionIds: { title: Acknowledged decisions, type: string, required: false, description: "Decision ids you have read and will follow" }
+    - key: pitwall-debrief
+      name: Pitwall debrief
+      function: debrief
+      actionVerb: UPDATE
+      description: >-
+        Call when a Pitwall-tracked task is finished or abandoned. Records what was done, which decisions it
+        relied on and lessons learned; posts a provenance comment on the Jira issue and updates Pit Notes.
+      inputs:
+        intentId: { title: Intent id, type: string, required: true, description: "intentId returned by pitwall-checkin" }
+        summary: { title: Summary, type: string, required: true, description: "What you actually did, 1-5 sentences" }
+        outcome: { title: Outcome, type: string, required: true, description: "One of SHIPPED, PARTIAL, ABANDONED" }
+        decisionsUsed: { title: Decisions used, type: string, required: false, description: "Decision ids or URLs you relied on" }
+        links: { title: Links, type: string, required: false, description: "PR, commit or page URLs" }
+        lessons: { title: Lessons, type: string, required: false, description: "1-3 concrete lessons for the next person or agent working in this scope" }
+    - key: pitwall-context
+      name: Pitwall context
+      function: context
+      actionVerb: GET
+      description: >-
+        Read-only. For a Jira issue, returns active check-ins (people and agents), relevant decisions,
+        owners, pit notes and recent provenance. Use it to understand context without checking in.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "Jira issue key, e.g. RACE-12" }
+    - key: pitwall-release
+      name: Pitwall release
+      function: release
+      actionVerb: UPDATE
+      description: Release a Pitwall check-in without a debrief, e.g. when the task was reassigned.
+      inputs:
+        intentId: { title: Intent id, type: string, required: true, description: "intentId returned by pitwall-checkin" }
+    - key: pitwall-board-summary
+      name: Pitwall board summary
+      function: boardSummary
+      actionVerb: GET
+      description: Active check-ins for a Jira project grouped by flag (RED, BLUE, YELLOW, GREEN).
+      inputs:
+        projectKey: { title: Project key, type: string, required: true, description: "Jira project key, e.g. RACE" }
+    - key: pitwall-standup
+      name: Pitwall standup
+      function: standup
+      actionVerb: GET
+      description: Check-ins and debriefs from the last 24 hours for a project, grouped by person with their agents nested.
+      inputs:
+        projectKey: { title: Project key, type: string, required: true, description: "Jira project key, e.g. RACE" }
+
+  jira:issuePanel:
+    - key: pitwall-issue-panel
+      resource: issue-panel
+      resolver: { function: ui-resolver }
+      render: native
+      title: Pitwall
+      icon: resource:icons;flag.svg
+
+  jira:globalPage:
+    - key: pitwall-board
+      resource: board
+      resolver: { function: ui-resolver }
+      render: native
+      title: Pitwall board
+
+  jira:adminPage:
+    - key: pitwall-admin
+      resource: admin
+      resolver: { function: ui-resolver }
+      render: native
+      title: Pitwall settings
+
+  scheduledTrigger:
+    - key: pitwall-lease-sweep
+      function: sweep
+      interval: hour
+
+  function:
+    - key: checkin
+      handler: index.checkin
+    - key: flags
+      handler: index.flags
+    - key: debrief
+      handler: index.debrief
+    - key: context
+      handler: index.context
+    - key: release
+      handler: index.release
+    - key: boardSummary
+      handler: index.boardSummary
+    - key: standup
+      handler: index.standup
+    - key: ui-resolver
+      handler: index.uiResolver
+    - key: sweep
+      handler: index.sweep
+
+resources:
+  - key: issue-panel
+    path: src/frontend/issue-panel.tsx
+  - key: board
+    path: src/frontend/board.tsx
+  - key: admin
+    path: src/frontend/admin.tsx
+  - key: prompts
+    path: prompts
+  - key: icons
+    path: icons
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - search:confluence
+    - read:page:confluence
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:pull-request:external
+    - read:graph:commit:external
+
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/d0910321-ae91-4e85-88ff-3de8c9b93207
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: pitwall
+    description: Race control for people and AI agents working in Jira
+    keywords: [agents, coordination, decisions]
+  storage:
+    entities:
+      - name: intent
+        attributes:
+          projectKey: { type: string }
+          issueKey: { type: string }
+          status: { type: string }
+          createdAt: { type: string }
+          data: { type: any }
+        indexes:
+          - name: by-project-status
+            partition: [projectKey, status]
+            range: [createdAt]
+          - name: by-issue
+            partition: [issueKey]
+            range: [createdAt]
+          - name: by-status
+            partition: [status]
+            range: [createdAt]
+      - name: debrief
+        attributes:
+          projectKey: { type: string }
+          issueKey: { type: string }
+          createdAt: { type: string }
+          data: { type: any }
+        indexes:
+          - name: by-project
+            partition: [projectKey]
+            range: [createdAt]
+          - name: by-issue
+            partition: [issueKey]
+            range: [createdAt]
+      - name: pitnote
+        attributes:
+          projectKey: { type: string }
+          updatedAt: { type: string }
+          data: { type: any }
+        indexes:
+          - name: by-project
+            partition: [projectKey]
+            range: [updatedAt]
