@@ -31,14 +31,14 @@ export interface LinkedArtifact { id: string; kind: string; title: string }
 export interface IssueGraph { artifacts: LinkedArtifact[]; relatedTitles: string[]; partial: boolean }
 
 type DevNode = { __typename: string; id?: string; title?: string; name?: string };
-type ItemNode = { __typename: string; id?: string; title?: string };
+type ItemNode = { __typename: string; id?: string; key?: string; summary?: string };
 
 const ISSUE_QUERY = `query pitwall_issueGraph($issue: ID!) {
   dev: jiraWorkItemDevelopmentArtifacts(id: $issue, first: 10) {
     edges { node { __typename ... on ExternalPullRequest { id title } ... on ExternalRepository { id name } } }
   }
   related: jiraWorkItemHierarchy(id: $issue, kinds: [PARENT, BLOCKED_BY], first: 10) {
-    edges { node { __typename ... on JiraWorkItem { id title } } }
+    edges { node { __typename ... on JiraWorkItem { id key summary } } }
   }
 }`;
 
@@ -50,7 +50,7 @@ export const issueGraph = async (cloudId: string, issueId: string): Promise<Issu
       .map((e) => e.node)
       .filter((n): n is DevNode => !!n)
       .map((n) => ({ id: n.id ?? '', kind: n.__typename.replace(/^External/, ''), title: n.title ?? n.name ?? n.__typename })),
-    relatedTitles: (data?.related?.edges ?? []).map((e) => e.node?.title).filter((t): t is string => !!t),
+    relatedTitles: (data?.related?.edges ?? []).map((e) => (e.node?.key ? `${e.node.key}: ${e.node.summary ?? ''}` : e.node?.summary)).filter((t): t is string => !!t),
     partial,
   };
 };
