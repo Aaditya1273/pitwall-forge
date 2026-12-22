@@ -62,6 +62,7 @@ The overall flag is the worst finding (RED > BLUE > YELLOW > GREEN). Every findi
   [CLAUDE_CODE_SETUP](docs/CLAUDE_CODE_SETUP.md)
 - [End-to-end run with Claude Code](docs/e2e-claude-code.md)
 - [Submission materials](docs/submission/)
+- [Privacy policy](PRIVACY.md) · [License: MIT](LICENSE)
 
 ## Development
 
