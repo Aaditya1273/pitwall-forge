@@ -10,15 +10,15 @@ expect. The numbers describe these labelled cases only; they are not field data.
 
 | Measure | Result |
 | --- | --- |
-| Scenarios whose flag and rules match their label exactly | 8 of 8 |
+| Scenarios whose flag and rules match their label exactly | 7 of 8 (1 known miss, listed below) |
 | Must-stay-GREEN scenarios that stayed GREEN (false flags) | 3 of 3 (0 false flags) |
-| Labelled conflicts flagged before work starts | 8 of 9 (1 known miss: scenario 8) |
+| Labelled conflicts flagged before work starts | 8 of 9 |
 | Same conflicts surfaced by agents with no pre-work check | 0 (by construction) |
 
 This is regression coverage of the rules on our own hand-labelled cases, not an impact study. Known misses are
 listed so the limits are visible:
 
-- **Known miss: free-text component "auth service" with no paths or contracts.** Components match by exact name, so "auth service" ≠ "auth". Checkin defaults components to the Jira issue's own components, which avoids this when the agent omits them.
+- **Known miss: free-text component "auth service" with no paths or contracts** (expected YELLOW, got GREEN). Components match by exact name, so "auth service" ≠ "auth". Checkin defaults components to the Jira issue's own components, which avoids this when the agent omits them.
 
 ## Scenarios (real `evaluate()` output)
 
@@ -31,7 +31,7 @@ listed so the limits are visible:
 | 5 | Self-overlap ignored: re-evaluating a check-in that is already stored | GREEN | GREEN | none | none | ✅ |
 | 6 | Expired lease ignored: an abandoned overlapping check-in no longer blocks | GREEN | GREEN | none | none | ✅ |
 | 7 | Same issue, two agents: disjoint files but one Jira issue | YELLOW | YELLOW | SAME_ISSUE_PARALLEL | cursor (for Aaditya) on RACE-4 | ✅ |
-| 8 | Known miss: free-text component "auth service" with no paths or contracts | GREEN | GREEN | none | none | ✅ |
+| 8 | Known miss: free-text component "auth service" with no paths or contracts | YELLOW | GREEN | none | none | ⚠️ known miss |
 
 ## Test suite
 

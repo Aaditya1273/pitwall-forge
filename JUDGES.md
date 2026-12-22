@@ -18,8 +18,8 @@ Every command runs from a fresh clone after `npm ci`, with no Atlassian account 
 | 1 | `rovo:mcp` server exposes 5 tools | `manifest.yml` `pitwall-mcp` | `grep -A8 "rovo:mcp" manifest.yml` → checkin, flags, debrief, context, release | Verified |
 | 2 | 7 Forge `action` modules back the tools and the Rovo agent | `manifest.yml` `action:`; `src/index.ts:44-50` | `sed -n '/^  action:/,/jira:issuePanel/p' manifest.yml \| grep -c "key: pitwall-"` → 7 | Verified |
 | 3 | Deterministic flag engine, 6 rules, no I/O | `src/domain/rules.ts` `evaluate` | `npx vitest run test/domain.test.ts` → 40 passed | Verified |
-| 4 | Labelled scenarios match through the real engine | `scripts/prove.ts` | `npm run prove` → 8/8 match, 8/9 conflicts flagged (1 known miss), 0 false flags | Verified |
-| 5 | Confluence decision pages parsed from a two-column table | `src/domain/decisionParser.ts` `parseDecisionPage` | `npx vitest run test/decisionParser.test.ts` → 5 passed | Verified |
+| 4 | Labelled scenarios match through the real engine | `scripts/prove.ts` | `npm run prove` → 7/8 match (1 listed known miss), 8/9 conflicts flagged, 0 false flags | Verified |
+| 5 | Confluence decision pages parsed from a two-column table | `src/data/decisionParser.ts` `parseDecisionPage` | `npx vitest run test/decisionParser.test.ts` → 5 passed | Verified |
 | 6 | Teamwork Graph curated queries (dev artifacts, hierarchy, teams) as the user | `src/data/twg.ts` `issueGraph`, `teamsFor` | `grep -nE "requestTeamworkGraph\|jiraWorkItem\|atlassianUserInTeams" src/data/twg.ts` | Verified in code; live RED with `contextPartial: false` on production ([e2e](docs/e2e-claude-code.md)) |
 | 7 | Every product call runs as the user | `src/data/*.ts` `api.asUser()` | `grep -rn "asApp" src` → no matches | Verified |
 | 8 | Per-viewer redaction on every read | `src/service.ts` `redactEvidence`, `redactFor` | `npx vitest run -t "permission redaction"` → 3 passed; `npx vitest run -t "issue panel redacts"` → 1 passed | Verified with fakes; not tested live with a second user |
@@ -44,8 +44,8 @@ The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs
 
 - `rovo:mcp` server with 5 tools (`pitwall-checkin`, `-flags`, `-debrief`, `-context`, `-release`), each a typed Forge
   `action` whose input is validated with zod. → `manifest.yml:2-10`, `manifest.yml:26-102`, `src/service.ts` (`CheckinInput`, `FlagsInput`, `DebriefInput`)
-- A deterministic flag engine: 6 rules in a pure function with no I/O and no LLM. 8 labelled scenarios match exactly (one is a documented known miss),
-  and CI regenerates the table. → `src/domain/rules.ts`, `scripts/prove.ts`, [PROOF.md](docs/judging/PROOF.md)
+- A deterministic flag engine: 6 rules in a pure function with no I/O and no LLM. 7 of 8 labelled scenarios match exactly; the eighth is a listed known miss. CI
+  regenerates the table. → `src/domain/rules.ts`, `scripts/prove.ts`, [PROOF.md](docs/judging/PROOF.md)
 - Teamwork Graph **curated** queries (`jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy`,
   `atlassianUserInTeams`) run `asUser`. Jira REST supplies parent and link keys, and every source degrades to
   `contextPartial: true` instead of failing. → `src/data/twg.ts:36-71`, `src/data/jira.ts:50`, `src/service.ts:170`
@@ -91,8 +91,8 @@ The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs
 - The trust gap: 46% of developers said they don't trust AI output accuracy (Stack Overflow 2025). → [research.md](docs/submission/research.md)
 - Who it's for: teams running Claude Code, Cursor or Copilot against a shared Jira backlog with Confluence decisions.
   Nothing new to adopt beyond one check-in call. → [integrations/claude-code/AGENTS.md](integrations/claude-code/AGENTS.md)
-- Regression coverage of the demo: 8 hand-labelled scenarios, including 3 that must stay GREEN and 1 known miss, all match through the
-  real engine, and CI fails if any flag changes. This shows the rules do what we claim. It is not an impact study:
+- Regression coverage of the demo: 8 hand-labelled scenarios through the real engine: 7 match, including 3 that must stay GREEN, and 1 is a listed known miss. CI fails if any
+  flag changes. This shows the rules do what we claim. It is not an impact study:
   the "no coordination" baseline is 0 by construction, and the cases are ours. → [PROOF.md](docs/judging/PROOF.md)
 
 ## 4. Innovation

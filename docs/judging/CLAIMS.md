@@ -27,7 +27,7 @@ check. Line numbers refer to commit `HEAD` of `master`.
 | Overall flag is the worst finding (RED > BLUE > YELLOW > GREEN) | `src/domain/severity.ts`; test `severity > orders GREEN < YELLOW < BLUE < RED` | ✅ |
 | Every finding carries evidence and a required action | `src/domain/rules.ts` (all six `findings.push`) | ✅ |
 | Expired leases and the caller's own check-in are ignored | `isLive` and `o.id !== intent.id` in `rules.ts`; tests `ignores self…`; `npm run prove` scenarios 5–6 | ✅ |
-| Labelled scenarios: 8 of 8 match exactly; 8 of 9 conflicts flagged (1 documented known miss), 0 false flags on 3 must-stay-GREEN cases | `npm run prove` → `docs/judging/PROOF.md` (CI fails if it drifts) | ✅ regression coverage of our own hand-labelled cases; the baseline of 0 is by construction, so this is not presented as impact |
+| Labelled scenarios: 7 of 8 match exactly, plus 1 listed known miss (expected YELLOW, got GREEN); 8 of 9 conflicts flagged; 0 false flags on 3 must-stay-GREEN cases | `npm run prove` → `docs/judging/PROOF.md` (CI fails if it drifts) | ✅ regression coverage of our own hand-labelled cases; the baseline of 0 is by construction, so this is not presented as impact |
 | Test coverage | `npm run prove` writes measured figures to PROOF.md for `src/domain/` and `src/service.ts` separately; `src/data/` adapters and the UI are not unit-tested | ✅ (README/ARCHITECTURE point to PROOF.md instead of "~98%") |
 | "Fully unit-tested" rules engine | Measured coverage above | ❌ wording removed; replaced by the measured numbers |
 
@@ -42,7 +42,7 @@ check. Line numbers refer to commit `HEAD` of `master`.
 | Related issue keys added to the check-in scope | `src/data/jira.ts:50` (parent + issue links via **Jira REST**) → `service.ts:222` | ✅ via Jira REST. The old claim that this comes from TWG ❌ was corrected |
 | TWG teams shown for owners, tagged "via Teamwork Graph" | `service.ts` `buildOwners`; `issue-panel.tsx:89-90` | ⚠️ code path verified; on the demo site the owner belongs to no team, so no tag appears |
 | TWG failures degrade to `contextPartial: true` instead of errors | `twg.ts` `run()`; `service.ts:170` | ✅ observed live before the field-name fix (`docs/e2e-claude-code.md`, bug 2) |
-| Confluence decisions read from pages labelled `pitwall-decision` | `src/data/confluence.ts:21-32`; parser `src/domain/decisionParser.ts`; 5 parser tests | ✅ live RED from ADR-007 page 524289 |
+| Confluence decisions read from pages labelled `pitwall-decision` | `src/data/confluence.ts:21-32`; parser `src/data/decisionParser.ts`; 5 parser tests | ✅ live RED from ADR-007 page 524289 |
 | Retries on 429/5xx honouring Retry-After ≤ 4 s; TWG timeout 8 s | `src/data/http.ts:12-17`; `twg.ts:20` | ✅ |
 
 ## Security and privacy

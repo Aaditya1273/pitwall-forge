@@ -77,7 +77,7 @@ interface Scenario {
   wip: WorkInProgress[];
   expected: Severity;
   expectedRules: RuleId[];
-  /** A real conflict the engine is known to miss: counted against Pitwall, with the reason. */
+  /** The label is what a reviewer expects; set this when the engine is known to get it wrong, with the reason. */
   knownMiss?: string;
 }
 
@@ -143,8 +143,8 @@ const scenarios: Scenario[] = [
     candidate: intent('freetext', 'RACE-6', 'copilot', 3, { components: ['auth service'] }),
     others: [intent('auth-a', 'RACE-3', 'cursor', 3, { components: ['auth'], paths: ['services/auth/**'] })],
     wip: [],
-    expected: 'GREEN',
-    expectedRules: [],
+    expected: 'YELLOW',
+    expectedRules: ['ACTIVE_INTENT_OVERLAP'],
     knownMiss: 'Components match by exact name, so "auth service" ≠ "auth". Checkin defaults components to the Jira issue\'s own components, which avoids this when the agent omits them.',
   },
 ];
@@ -165,10 +165,11 @@ const rows = scenarios.map((s) => {
 });
 
 const misses = rows.filter((r) => r.s.knownMiss);
-const labelled = scenarios.reduce((n, s) => n + s.expectedRules.length, 0) + misses.length;
+const labelled = scenarios.reduce((n, s) => n + s.expectedRules.length, 0);
+const unexpected = rows.filter((r) => !r.pass && !r.s.knownMiss);
 const baselineCaught = scenarios.reduce((n, s) => n + noCoordination(s).findings.length, 0);
 const caught = rows.reduce((n, r) => n + r.caught, 0);
-const cleanScenarios = rows.filter((r) => r.s.expectedRules.length === 0 && !r.s.knownMiss);
+const cleanScenarios = rows.filter((r) => r.s.expectedRules.length === 0);
 const falseFlags = cleanScenarios.filter((r) => r.report.overall !== 'GREEN').length;
 const passed = rows.filter((r) => r.pass).length;
 
@@ -198,22 +199,22 @@ expect. The numbers describe these labelled cases only; they are not field data.
 
 | Measure | Result |
 | --- | --- |
-| Scenarios whose flag and rules match their label exactly | ${passed} of ${scenarios.length} |
+| Scenarios whose flag and rules match their label exactly | ${passed} of ${scenarios.length} (${misses.length} known miss, listed below) |
 | Must-stay-GREEN scenarios that stayed GREEN (false flags) | ${cleanScenarios.length - falseFlags} of ${cleanScenarios.length} (${falseFlags} false flags) |
-| Labelled conflicts flagged before work starts | ${caught} of ${labelled} (${misses.length} known miss: scenario ${rows.findIndex((r) => r.s.knownMiss) + 1}) |
+| Labelled conflicts flagged before work starts | ${caught} of ${labelled} |
 | Same conflicts surfaced by agents with no pre-work check | ${baselineCaught} (by construction) |
 
 This is regression coverage of the rules on our own hand-labelled cases, not an impact study. Known misses are
 listed so the limits are visible:
 
-${misses.map((r) => `- **${r.s.name}.** ${r.s.knownMiss}`).join('\n')}
+${misses.map((r) => `- **${r.s.name}** (expected ${r.s.expected}, got ${r.report.overall}). ${r.s.knownMiss}`).join('\n')}
 
 ## Scenarios (real \`evaluate()\` output)
 
 | # | Scenario | Expected | Pitwall flag | Rules fired | Evidence attached | Match |
 | --- | --- | --- | --- | --- | --- | --- |
 ${rows
-  .map((r, i) => `| ${i + 1} | ${r.s.name} | ${r.s.expected} | ${r.report.overall} | ${r.rules.join(', ') || 'none'} | ${r.evidence.join('; ') || 'none'} | ${r.pass ? '✅' : '❌'} |`)
+  .map((r, i) => `| ${i + 1} | ${r.s.name} | ${r.s.expected} | ${r.report.overall} | ${r.rules.join(', ') || 'none'} | ${r.evidence.join('; ') || 'none'} | ${r.pass ? '✅' : r.s.knownMiss ? '⚠️ known miss' : '❌'} |`)
   .join('\n')}
 
 ## Test suite
@@ -234,5 +235,5 @@ npm run prove
 
 mkdirSync('docs/judging', { recursive: true });
 writeFileSync('docs/judging/PROOF.md', md);
-console.log(`prove: ${passed}/${scenarios.length} scenarios match; ${caught}/${labelled} labelled conflicts flagged (${misses.length} known miss); ${falseFlags} false flags`);
-if (passed !== scenarios.length) process.exit(1);
+console.log(`prove: ${passed}/${scenarios.length} scenarios match (${misses.length} known miss); ${caught}/${labelled} labelled conflicts flagged; ${falseFlags} false flags`);
+if (unexpected.length) process.exit(1);

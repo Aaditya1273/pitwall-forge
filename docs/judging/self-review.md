@@ -73,6 +73,10 @@ Remaining weaknesses it listed:
 
 - Added production screenshots of a live RED check-in: `img/issue-panel-red.png` and `img/board-red.png`.
 
+- Final pass (same reviewer): Design 6 → 8 after the live screenshots. It flagged that the known-miss scenario was
+  counted as a match; PROOF.md now reports 7 of 8 plus 1 listed known miss. It also caught a wrong file path in the
+  matrix (fixed) and demo-story wording that read as real history (now "in our demo").
+
 ## Still open
 
 - A live permission test with a second user.

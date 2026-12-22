@@ -12,4 +12,4 @@ loop and the proof. Images are in `docs/judging/img/`.
 | 5 | `admin-health.png` | Fresh-site install from the share link: settings, copy-paste MCP setup for Claude Code and Cursor, and health checks for Jira, Teamwork Graph and Confluence. |
 | 6 | `board-clean-site.png` | The same board on a brand-new site with no Pitwall history: explicit empty states, no setup beyond install. |
 | 7 | Screenshot of the README Mermaid diagram on GitHub | Architecture: agents connect over the Rovo MCP gateway to Forge actions. A deterministic rules engine reads Jira, Confluence and the Teamwork Graph as the signed-in user, and stores state in Forge KVS. No external egress, no LLM. |
-| 8 | Screenshot of `docs/judging/PROOF.md` | `npm run prove`: 8 labelled scenarios through the real engine. All match, 0 false flags, and 1 known miss is listed. |
+| 8 | Screenshot of `docs/judging/PROOF.md` | `npm run prove`: 8 labelled scenarios through the real engine: 7 match, 0 false flags, and 1 known miss is listed openly. |

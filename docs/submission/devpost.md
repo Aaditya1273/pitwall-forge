@@ -2,8 +2,8 @@
 
 **Tagline (≤ 60 chars):** Rovo MCP check-ins so coding agents stop colliding
 
-Claude Code is about to move refresh-token logic into the auth service for a Jira issue. Last month the team decided
-in Confluence that tokens belong to the gateway, a teammate has gateway work in progress, and Cursor is changing the
+In our demo, Claude Code is about to move refresh-token logic into the auth service for a Jira issue. The team has
+decided in Confluence (ADR-007) that tokens belong to the gateway, a teammate has gateway work in progress, and Cursor is changing the
 same API contract on a higher-priority ticket. Today all of that surfaces at code review. With **Pitwall**, the agent
 checks in over the **Rovo MCP server** before writing code. It gets 🔴 RED citing the Confluence decision and its
 owner, plus a next step. It rescopes, and gets 🟡 then 🔵 as it learns about the teammate and the higher-priority work.

@@ -42,7 +42,7 @@ Each product does a job the flag can't be computed without.
 | Forge `rovo:mcp` | Exposes the 5 tools to Claude Code, Cursor and any MCP client (OAuth 2.1, per-site admin enablement) | `manifest.yml` `pitwall-mcp` |
 | Forge `action` (7) | Typed, validated handlers behind the MCP tools and the Rovo agent | `manifest.yml`, `src/index.ts`, `src/service.ts` |
 | Rovo agent | Race Engineer: board summary and standup from Pitwall data (needs a Rovo-enabled site) | `manifest.yml` `rovo:agent`, `prompts/race-engineer.txt` |
-| Confluence | Decision pages (`pitwall-decision` label) are the source of RED flags | `src/data/confluence.ts`, `src/domain/decisionParser.ts` |
+| Confluence | Decision pages (`pitwall-decision` label) are the source of RED flags | `src/data/confluence.ts`, `src/data/decisionParser.ts` |
 | Jira REST | Issue scope, priority (for BLUE), In Progress work (for YELLOW), provenance comments | `src/data/jira.ts` |
 | Teamwork Graph | Linked PRs and repos, parent and blocker issues, owners' teams | `src/data/twg.ts` |
 | Forge KVS custom entities | Check-ins, debriefs and Pit Notes with indexes | `manifest.yml` `storage.entities`, `src/data/store.ts` |
