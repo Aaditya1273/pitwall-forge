@@ -132,7 +132,7 @@ Every claim has a file and a command in JUDGES.md.
 
 34
 00:02:15,800 --> 00:02:22,800
-Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet.
+Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet, and decisions in Confluence are what produce RED flags.
 
 35
 00:02:28,200 --> 00:02:29,550

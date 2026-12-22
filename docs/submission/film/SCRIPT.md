@@ -45,7 +45,7 @@ ffmpeg -i pitwall-film.mp4 -i vo.wav -filter_complex "[1:a]asplit[v1][v2];[0:a][
 | 2:07.4 | No data leaves Atlassian. |
 | 2:08.5 | 71 tests pass. npm run prove: 7 of 8 scenarios match, 1 known miss, 0 false flags. No external egress, no LLM calls. |
 | 2:11.4 | Every claim has a file and a command in JUDGES.md. |
-| 2:15.8 | Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet. |
+| 2:15.8 | Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet, and decisions in Confluence are what produce RED flags. |
 | 2:28.2 | Agents move fast. |
 | 2:29.6 | Check in before you collide. |
 | 2:38.0 | Pitwall. Race control for humans and AI agents in Jira. github.com/Aaditya1273/pitwall-forge |
