@@ -2,15 +2,19 @@
 
 **Tagline (≤ 60 chars):** Rovo MCP check-ins so coding agents stop colliding
 
-**Pitwall stops coding agents from colliding with your team's decisions, and with each other, before any code is written.** It is an Atlassian Forge app. An agent checks in over the Rovo MCP server, and Pitwall answers with one flag, the evidence behind it and the next step.
+Coding agents that share a Jira backlog can't see each other, or what the team already decided. The clash shows up at code review, after the code is written. 84% of developers use or plan to use AI tools, but 46% don't trust the accuracy of the output ([Stack Overflow, 2025](https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/)).
 
-**See it in 60 seconds, no account needed:** [change a plan and watch the flag](https://pitwall-forge.pages.dev/#try). The page runs the same rules file as the Jira app.
+**Pitwall catches the clash before the first edit.** It is an Atlassian Forge app. An agent checks in over the Rovo MCP server. Pitwall compares its plan with Confluence decisions, Jira work and other agents, then answers with one flag, the evidence and the next step.
+
+**Proof:** real Claude Code sessions on our production app, 71 passing tests, and 8 of 9 conflicts flagged with 0 false flags in our own labelled scenarios.
+
+**Try it in 60 seconds, no account needed:** [change a plan and watch the flag](https://pitwall-forge.pages.dev/#try). The page runs the same rules file as the Jira app.
 
 **More:** [film, 2:37](https://youtu.be/r20lRZh5BXs) · [code](https://github.com/Aaditya1273/pitwall-forge) · [install in Jira](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/INSTALL.md) · [judge guide: 16 claims, each with where to check it](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md)
 
 ## Inspiration
 
-Two agents can each pass their own tests and still break each other's work. An agent can also follow a decision that the team replaced last month. Today both problems show up at code review, after the code is written.
+Two agents can each pass their own tests and still break each other's work. An agent can also follow a decision that the team replaced last month. The usual tools miss both:
 
 - File locks don't know what the team decided.
 - Rules files such as AGENTS.md don't know who is working right now.
