@@ -2,11 +2,11 @@
 
 **Tagline (≤ 60 chars):** Rovo MCP check-ins so coding agents stop colliding
 
-Coding agents that share a Jira backlog can't see each other, or what the team already decided. The clash shows up at code review, after the code is written. 84% of developers use or plan to use AI tools, but 46% don't trust the accuracy of the output ([Stack Overflow, 2025](https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/)).
+Two coding agents can each pass their own tests and still break each other's work. Or one follows a decision your team replaced last month. You find out at code review, after the code is written.
 
-**Pitwall catches the clash before the first edit.** It is an Atlassian Forge app. An agent checks in over the Rovo MCP server. Pitwall compares its plan with Confluence decisions, Jira work and other agents, then answers with one flag, the evidence and the next step.
+**Pitwall catches the clash before the first edit.** It is an Atlassian Forge app. An agent checks in over the Rovo MCP server. Pitwall compares its plan with Confluence decisions, Jira work and other agents, then answers with one flag, the evidence and the next step. Our optional guard for Claude Code also refuses its edit tools and git commits on RED or BLUE.
 
-**Proof:** we gave real Claude Code sessions the same task with and without Pitwall. **Without it, 0 of 6 followed the team's decision. With it, 6 of 6 did.** It is a small trial that we designed, and [every run is published](https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md).
+**Proof:** we gave real Claude Code sessions the same task with and without Pitwall. **Without it, 0 of 6 followed the team's decision. With it, 6 of 6 did.** The code worked every time, so tests alone would not have caught it. It is a small trial that we designed, and [every run is published](https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md).
 
 **Try it in 60 seconds, no account needed:** [change a plan and watch the flag](https://pitwall-forge.pages.dev/#try). The page runs the same rules file as the Jira app.
 
@@ -14,7 +14,7 @@ Coding agents that share a Jira backlog can't see each other, or what the team a
 
 ## Inspiration
 
-Two agents can each pass their own tests and still break each other's work. An agent can also follow a decision that the team replaced last month. The usual tools miss both:
+The usual tools miss both of these clashes:
 
 - File locks don't know what the team decided.
 - Rules files such as AGENTS.md don't know who is working right now.
@@ -50,7 +50,7 @@ People see the same flags in a Jira issue panel and on a project board.
 
 ### Technological implementation
 
-- **A real engine, not a wrapper around a model.** Six rules in a pure TypeScript function with no I/O and no LLM, so the same input always gives the same flag. [`rules.ts`](https://github.com/Aaditya1273/pitwall-forge/blob/master/src/domain/rules.ts)
+- **Same input, same flag.** Six rules in a pure TypeScript function with no I/O and no LLM. [`rules.ts`](https://github.com/Aaditya1273/pitwall-forge/blob/master/src/domain/rules.ts)
 - **Deep use of Atlassian.** 5 `rovo:mcp` tools, 7 Forge actions, a Jira issue panel, board and admin page in UI Kit, KVS custom entities with indexes, Teamwork Graph queries and an hourly sweep.
 - **Tested.** 71 of 71 tests pass in CI. In our 8 hand-labelled scenarios, 8 of 9 conflicts are flagged with 0 false flags. The one miss is published. [`PROOF.md`](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/judging/PROOF.md)
 - **Measured with a real agent.** 24 headless Claude Code sessions, with the scoring rules committed before the runs. All 24 produced working code, so tests alone would not have caught the 6 that broke the decision. Pitwall added about 25 seconds to the conflict task. [`RESULTS.md`](https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md)
@@ -64,7 +64,7 @@ People see the same flags in a Jira issue panel and on a project board.
 
 ### Potential impact
 
-- **Who it is for:** software teams running several coding agents on a shared Jira backlog.
+- **Who it is for:** software teams running several coding agents on a shared Jira backlog. 84% of developers already use or plan to use AI tools ([Stack Overflow, 2025](https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/)).
 - **What changes:** a conflict costs one re-plan before the first edit, instead of a rewrite at code review.
 - **Why it grows:** each debrief leaves a lesson, so the next agent starts with what the last one learned.
 
@@ -116,7 +116,6 @@ Pitwall is new. The first commit is dated 21 December 2026, inside the submissio
 
 - The full loop, RED to YELLOW to BLUE to debrief, works on our live Jira site with real Claude Code.
 - The app installs from a share link on a fresh Jira site.
-- In our trial, every Claude Code session with Pitwall followed the team's decision, and none without it did.
 - We publish our known miss and our limits next to our results.
 
 ## What we learned
