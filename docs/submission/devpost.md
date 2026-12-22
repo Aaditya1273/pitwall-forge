@@ -6,11 +6,11 @@ Coding agents that share a Jira backlog can't see each other, or what the team a
 
 **Pitwall catches the clash before the first edit.** It is an Atlassian Forge app. An agent checks in over the Rovo MCP server. Pitwall compares its plan with Confluence decisions, Jira work and other agents, then answers with one flag, the evidence and the next step.
 
-**Proof:** real Claude Code sessions on our production app, 71 passing tests, and 8 of 9 conflicts flagged with 0 false flags in our own labelled scenarios.
+**Proof:** we gave real Claude Code sessions the same task with and without Pitwall. **Without it, 0 of 6 followed the team's decision. With it, 6 of 6 did.** It is a small trial that we designed, and [every run is published](https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md).
 
 **Try it in 60 seconds, no account needed:** [change a plan and watch the flag](https://pitwall-forge.pages.dev/#try). The page runs the same rules file as the Jira app.
 
-**More:** [film, 2:37](https://youtu.be/r20lRZh5BXs) · [code](https://github.com/Aaditya1273/pitwall-forge) · [install in Jira](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/INSTALL.md) · [judge guide: 16 claims, each with where to check it](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md)
+**More:** [film, 2:37](https://youtu.be/r20lRZh5BXs) · [code](https://github.com/Aaditya1273/pitwall-forge) · [install in Jira](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/INSTALL.md) · [judge guide: 18 claims, each with where to check it](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md)
 
 ## Inspiration
 
@@ -34,6 +34,8 @@ This is the run in our film: real Claude Code sessions calling our production ap
 
 **GREEN** means nothing overlaps.
 
+**It can block, not only warn.** With our optional [guard for Claude Code](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/CLAUDE_CODE_SETUP.md), edits and git commits are refused until Pitwall has answered, and stay refused on RED and BLUE. We told live Claude Code sessions to push past it. The edits were refused and the file did not change.
+
 ![The four flags. Red: stop, the plan breaks a team decision or uses a replaced one. Blue: yield, higher-priority work is changing the same API. Yellow: careful, someone is already working here. Green: go, nothing overlaps.](https://pitwall-forge.pages.dev/img/story/four-flags.png)
 
 People see the same flags in a Jira issue panel and on a project board.
@@ -51,6 +53,7 @@ People see the same flags in a Jira issue panel and on a project board.
 - **A real engine, not a wrapper around a model.** Six rules in a pure TypeScript function with no I/O and no LLM, so the same input always gives the same flag. [`rules.ts`](https://github.com/Aaditya1273/pitwall-forge/blob/master/src/domain/rules.ts)
 - **Deep use of Atlassian.** 5 `rovo:mcp` tools, 7 Forge actions, a Jira issue panel, board and admin page in UI Kit, KVS custom entities with indexes, Teamwork Graph queries and an hourly sweep.
 - **Tested.** 71 of 71 tests pass in CI. In our 8 hand-labelled scenarios, 8 of 9 conflicts are flagged with 0 false flags. The one miss is published. [`PROOF.md`](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/judging/PROOF.md)
+- **Measured with a real agent.** 24 headless Claude Code sessions, with the scoring rules committed before the runs. All 24 produced working code, so tests alone would not have caught the 6 that broke the decision. Pitwall added about 25 seconds to the conflict task. [`RESULTS.md`](https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md)
 - **Safe by design.** Every product call runs as the signed-in user, evidence is redacted for each viewer, and the app makes no external network calls.
 
 ### Design
@@ -113,6 +116,7 @@ Pitwall is new. The first commit is dated 21 December 2026, inside the submissio
 
 - The full loop, RED to YELLOW to BLUE to debrief, works on our live Jira site with real Claude Code.
 - The app installs from a share link on a fresh Jira site.
+- In our trial, every Claude Code session with Pitwall followed the team's decision, and none without it did.
 - We publish our known miss and our limits next to our results.
 
 ## What we learned
@@ -121,15 +125,15 @@ A warning is not enough. When the flag named the exact decision to read, Claude 
 
 ## Limits
 
-- Our scenarios are our own test cases, not results from real teams.
-- Pitwall advises the agent. It does not block a commit or a merge yet.
+- Our scenarios and our trial are our own: one small repo and one conflict we wrote, not results from real teams.
+- Blocking works in Claude Code through our optional guard. Other agents get advice, and there is no server-side merge check yet.
 - The Race Engineer Rovo agent is included but has not been run live, because Jira Free has no Rovo.
 - Redaction is covered by tests, not by a second live user.
 - `rovo:mcp` and Teamwork Graph are Atlassian Preview features.
 
 ## What's next for Pitwall
 
-- Enforce RED at merge time with Bitbucket and GitHub checks.
+- Extend blocking from Claude Code to Bitbucket and GitHub merge checks.
 - A one-click Confluence template for decisions.
 - Human approval for Pit Notes.
 
