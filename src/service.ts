@@ -93,15 +93,26 @@ const requireOwnIntent = async (id: string, caller: Caller): Promise<Intent> => 
 };
 
 /** Hide check-ins on issues the caller cannot view; keep the conflict, drop the details. */
-const redactEvidence = (findings: FlagFinding[], intentsById: Map<string, Intent>, visible: Set<string>, site: string): FlagFinding[] =>
-  findings.map((f) => ({
-    ...f,
-    evidence: f.evidence.map((e): Evidence => {
-      const other = e.kind === 'intent' ? intentsById.get(e.id) : undefined;
-      if (!other || visible.has(other.issueKey)) return e;
-      return { kind: 'intent', id: 'restricted', title: 'Work on an issue you cannot view', url: `${site}/jira/your-work`, detail: 'Ask your team lead for access if you need details.', source: 'pitwall' };
-    }),
-  }));
+/** Hides intents on issues the caller cannot view: evidence is replaced and their issue keys are scrubbed from the text. */
+export const redactEvidence = (findings: FlagFinding[], intentsById: Map<string, Intent>, visible: Set<string>, site: string): FlagFinding[] =>
+  findings.map((f) => {
+    const hidden = f.evidence
+      .map((e) => (e.kind === 'intent' ? intentsById.get(e.id) : undefined))
+      .filter((o): o is Intent => !!o && !visible.has(o.issueKey))
+      .map((o) => o.issueKey);
+    if (!hidden.length) return f;
+    const scrub = (text: string) => hidden.reduce((t, key) => t.split(key).join('a restricted issue'), text);
+    return {
+      ...f,
+      message: scrub(f.message),
+      requiredAction: f.requiredAction && scrub(f.requiredAction),
+      evidence: f.evidence.map((e): Evidence => {
+        const other = e.kind === 'intent' ? intentsById.get(e.id) : undefined;
+        if (!other || visible.has(other.issueKey)) return e;
+        return { kind: 'intent', id: 'restricted', title: 'Work on an issue you cannot view', url: `${site}/jira/your-work`, detail: 'Ask your team lead for access if you need details.', source: 'pitwall' };
+      }),
+    };
+  });
 
 export interface Owner { accountId: string; name: string; role: string; teams: string[]; source: 'teamwork-graph' | 'jira' | 'confluence' }
 

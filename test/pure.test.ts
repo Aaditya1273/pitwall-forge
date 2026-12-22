@@ -137,3 +137,22 @@ describe('flags input', () => {
     expect(FlagsInput.parse({ intentId: 'x', paths: 'a/**' }).paths).toEqual(['a/**']);
   });
 });
+
+describe('permission redaction', () => {
+  it('hides evidence and issue keys for intents on issues the caller cannot view', async () => {
+    const { redactEvidence } = await import('../src/service');
+    const other = intent({ id: 'i-2', issueKey: 'RACE-9' });
+    const finding = {
+      severity: 'BLUE' as const,
+      rule: 'CONTRACT_YIELD' as const,
+      message: 'cursor is changing contract api:/v1/tokens with higher priority.',
+      requiredAction: 'Wait for RACE-9 to land.',
+      evidence: [{ kind: 'intent' as const, id: 'i-2', title: 'cursor on RACE-9', url: 'https://x/browse/RACE-9', detail: 'secret plan', source: 'pitwall' as const }],
+    };
+    const [hidden] = redactEvidence([finding], new Map([['i-2', other]]), new Set(), 'https://x');
+    expect(JSON.stringify(hidden)).not.toMatch(/RACE-9|secret plan/);
+    expect(hidden?.evidence[0]?.id).toBe('restricted');
+    const [shown] = redactEvidence([finding], new Map([['i-2', other]]), new Set(['RACE-9']), 'https://x');
+    expect(shown).toEqual(finding);
+  });
+});
