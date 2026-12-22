@@ -79,3 +79,10 @@ GREEN step came from a bug found during this run (see below).
    before, overlap evidence showed the stale auth-service plan.
 2. **TWG field mismatch.** `JiraWorkItem` has `key`/`summary`, not `title`, so every `issueGraph` query failed
    validation and set `contextPartial: true`. After the fix, `pitwall-context RACE-5` returns `contextPartial: false`.
+
+## Production check (2026-12-22)
+
+After enabling tools on the production install, `pitwall-checkin` on RACE-1 through the production MCP tools returned
+🔴 RED from ADR-007 with `contextPartial: false`; the required action names the owner ("ask Aaditya") rather than an
+account id. The check-in was then released with `pitwall-release`. The hourly sweep was confirmed in logs
+(`sweep.ok`, `expired: 1` at 20:32 UTC after the dev check-in's lease ran out).
