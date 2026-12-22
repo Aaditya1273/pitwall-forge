@@ -28,7 +28,8 @@ const run = async <D>(query: string, variables: Record<string, unknown>, name: s
 };
 
 export interface LinkedArtifact { id: string; kind: string; title: string }
-export interface IssueGraph { artifacts: LinkedArtifact[]; relatedTitles: string[]; partial: boolean }
+/** Linked PRs/repos (development artifacts) and parent/blocker issues (hierarchy), shown as "Linked work". */
+export interface IssueGraph { artifacts: LinkedArtifact[]; partial: boolean }
 
 type DevNode = { __typename: string; id?: string; title?: string; name?: string };
 type ItemNode = { __typename: string; id?: string; key?: string; summary?: string };
@@ -42,15 +43,19 @@ const ISSUE_QUERY = `query pitwall_issueGraph($issue: ID!) {
   }
 }`;
 
-/** PRs/commits/branches linked to the issue, plus parent and blockers. */
+/** PRs and repos linked to the issue, plus parent and blocker issues. */
 export const issueGraph = async (cloudId: string, issueId: string): Promise<IssueGraph> => {
   const { data, partial } = await run<{ dev?: Conn<DevNode>; related?: Conn<ItemNode> }>(ISSUE_QUERY, { issue: issueAri(cloudId, issueId) }, 'issueGraph');
+  const dev = (data?.dev?.edges ?? [])
+    .map((e) => e.node)
+    .filter((n): n is DevNode => !!n)
+    .map((n) => ({ id: n.id ?? '', kind: n.__typename.replace(/^External/, ''), title: n.title ?? n.name ?? n.__typename }));
+  const related = (data?.related?.edges ?? [])
+    .map((e) => e.node)
+    .filter((n): n is ItemNode => !!n?.key)
+    .map((n) => ({ id: n.id ?? '', kind: 'Related issue', title: `${n.key}: ${n.summary ?? ''}` }));
   return {
-    artifacts: (data?.dev?.edges ?? [])
-      .map((e) => e.node)
-      .filter((n): n is DevNode => !!n)
-      .map((n) => ({ id: n.id ?? '', kind: n.__typename.replace(/^External/, ''), title: n.title ?? n.name ?? n.__typename })),
-    relatedTitles: (data?.related?.edges ?? []).map((e) => (e.node?.key ? `${e.node.key}: ${e.node.summary ?? ''}` : e.node?.summary)).filter((t): t is string => !!t),
+    artifacts: [...dev, ...related],
     partial,
   };
 };
