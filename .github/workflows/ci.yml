@@ -10,6 +10,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:guard
       - run: npm run site
       - run: npm run prove
       - run: git diff --exit-code docs/judging/PROOF.md

@@ -5,11 +5,12 @@
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --dir test",
+    "test:guard": "vitest run --dir integrations",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "site": "tsx site/check.ts && esbuild site/demo.ts --bundle --minify --target=es2022 --outfile=site/demo.js",
-    "prove": "vitest run --coverage --coverage.include=src/domain/** --coverage.include=src/service.ts --coverage.reporter=json-summary --reporter=json --outputFile=coverage/test-results.json --silent && tsx scripts/prove.ts"
+    "prove": "vitest run --dir test --coverage --coverage.include=src/domain/** --coverage.include=src/service.ts --coverage.reporter=json-summary --reporter=json --outputFile=coverage/test-results.json --silent && tsx scripts/prove.ts"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",
