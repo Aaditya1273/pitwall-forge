@@ -20,7 +20,7 @@ const session = () => {
     return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.permissionDecisionReason : 'allowed';
   };
   const answer = (over: object = {}) => ({
-    ok: true, flag: 'GREEN', issueKey: 'RACE-1', summary: 'summary.', scope: { paths: ['services/gateway/**'] },
+    ok: true, intentId: 'i1', flag: 'GREEN', issueKey: 'RACE-1', summary: 'summary.', scope: { paths: ['services/gateway/**'] },
     leaseExpiresAt: '2999-01-01T00:00:00.000Z', ...over,
   });
   return {
@@ -73,7 +73,10 @@ describe('claude code guard', () => {
     s.pitwall('checkin', { flag: 'RED' });
     s.pitwall('flags', { ok: false });
     expect(s.edit(FILE)).toContain('blocked by');
-    s.pitwall('release');
+    s.pitwall('checkin', { intentId: 'i2' });
+    s.pitwall('release', { intentId: 'i1' });
+    expect(s.edit(FILE)).toBe('allowed'); // releasing the old check-in keeps the new one
+    s.pitwall('release', { intentId: 'i2' });
     expect(s.edit(FILE)).toContain('no check-in yet');
   });
 

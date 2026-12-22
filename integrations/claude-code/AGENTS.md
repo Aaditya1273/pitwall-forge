@@ -29,5 +29,8 @@ Jira issue.
    the decision ids you relied on, PR/commit links, and 1–3 concrete lessons for the next agent in this scope.
 6. **Release if you stop without finishing** and won't debrief (e.g. task reassigned): `pitwall-release`.
 
+If the repo has the Pitwall guard (`.claude/pitwall-guard.mjs`), edits are refused until these steps are done. Do not work
+around it.
+
 Never fabricate check-ins, decisions or acknowledgements. Acknowledge a decision only after reading it and changing
 your plan to comply.

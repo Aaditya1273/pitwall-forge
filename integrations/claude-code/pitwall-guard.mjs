@@ -34,8 +34,10 @@ export const parseResult = (r) => {
 export const nextState = (state, tool, result) => {
   const kind = TOOL.exec(tool)?.[1];
   if (!kind || !result?.ok) return state;
-  if (kind === 'debrief' || kind === 'release') return null;
+  // Closing an older check-in must not close the current one.
+  if (kind === 'debrief' || kind === 'release') return state && result.intentId !== state.intentId ? state : null;
   return {
+    intentId: result.intentId,
     flag: result.flag,
     issueKey: result.issueKey,
     summary: result.summary,
