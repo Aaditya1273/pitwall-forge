@@ -1,115 +1,123 @@
 1
-00:00:00,500 --> 00:00:07,120
-In a race, drivers can't see the whole track, so the team watches it for them: the pit wall.
+00:00:00,350 --> 00:00:03,510
+In a race, drivers can't see the whole track.
 
 2
-00:00:07,570 --> 00:00:10,610
-Your AI coding agents don't have one.
+00:00:03,810 --> 00:00:07,470
+So the team watches it for them: the pit wall.
 
 3
-00:00:16,000 --> 00:00:21,260
-Several agents, one codebase. None of them sees the others, or what the team decided.
+00:00:07,870 --> 00:00:10,900
+Your AI coding agents don't have one.
 
 4
-00:00:21,910 --> 00:00:26,820
-They drive straight into the same code, past a team decision nobody read.
+00:00:12,050 --> 00:00:17,350
+Several agents, one codebase. None of them sees the others, or what the team decided.
 
 5
-00:00:27,070 --> 00:00:30,350
-Conflicts, found later, at code review.
+00:00:17,800 --> 00:00:22,660
+They drive straight into the same code, past a team decision nobody read.
 
 6
-00:00:32,850 --> 00:00:38,700
-This is Pitwall. The pit wall for your AI coding agents, built on Atlassian Forge.
+00:00:22,910 --> 00:00:26,110
+Conflicts, found later, at code review.
 
 7
-00:00:39,400 --> 00:00:44,560
-Before an agent writes code, it checks in: its plan, its files, its API.
+00:00:28,850 --> 00:00:34,740
+This is Pitwall. The pit wall for your AI coding agents, built on Atlassian Forge.
 
 8
-00:00:44,710 --> 00:00:53,460
-Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents.
+00:00:35,390 --> 00:00:40,630
+Before an agent writes code, it checks in: its plan, its files, its APIs.
 
 9
-00:00:53,610 --> 00:00:55,410
-And answers with a flag.
+00:00:40,780 --> 00:00:49,310
+Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents.
 
 10
-00:00:56,660 --> 00:01:00,200
-Red: the plan breaks a team decision. Blue:
+00:00:49,460 --> 00:00:51,290
+And answers with a flag.
 
 11
-00:01:00,150 --> 00:01:03,710
-yield to higher-priority work on the same API.
+00:00:52,190 --> 00:00:54,600
+Red: the plan breaks a team decision.
 
 12
-00:01:03,910 --> 00:01:07,680
-Yellow: someone else is here. Green: go.
+00:00:54,750 --> 00:00:58,950
+Blue: yield to the higher-priority work on the same API.
 
 13
-00:01:08,630 --> 00:01:14,970
-Here is a real session: Claude Code, connected to Pitwall through the Atlassian Rovo MCP server.
+00:00:59,100 --> 00:01:01,380
+Yellow: someone else is here.
 
 14
-00:01:15,820 --> 00:01:21,410
-Claude Code checks in on RACE-1. Its plan breaks decision ADR-007.
+00:01:01,530 --> 00:01:02,460
+Green: go.
 
 15
-00:01:21,460 --> 00:01:22,000
-Red.
+00:01:03,160 --> 00:01:09,320
+Here is a real session: Claude Code, connected to Pitwall through the Atlassian Rovo MCP server.
 
 16
-00:01:28,750 --> 00:01:32,640
-A second agent, a Claude Code session labelled cursor,
+00:01:10,020 --> 00:01:15,450
+Claude Code checks in on RACE-1. Its plan breaks decision ADR-007.
 
 17
-00:01:32,740 --> 00:01:37,050
-takes RACE-2 on the same API, and sees the first agent immediately.
+00:01:15,470 --> 00:01:16,040
+Red.
 
 18
-00:01:37,800 --> 00:01:42,230
-RACE-2 has higher priority. So the first agent gets blue.
+00:01:22,640 --> 00:01:26,530
+A second agent, a Claude Code session labelled cursor,
 
 19
-00:01:42,280 --> 00:01:42,870
-Yield.
+00:01:26,580 --> 00:01:30,930
+takes RACE-2 on the same API, and sees the first agent immediately.
 
 20
-00:01:43,620 --> 00:01:46,520
-The second agent finishes and debriefs.
+00:01:31,580 --> 00:01:33,960
+RACE-2 has higher priority.
 
 21
-00:01:46,770 --> 00:01:51,330
-Pitwall writes who did what, and why, into Jira.
+00:01:33,980 --> 00:01:36,550
+So the first agent gets blue. Yield.
 
 22
-00:01:52,080 --> 00:01:58,420
-Its lesson reaches the next agent as a Pit Note,
+00:01:37,550 --> 00:01:40,490
+The second agent finishes and debriefs.
 
 23
-00:01:58,470 --> 00:02:04,160
-marked untrusted: information, not instructions.
+00:01:40,640 --> 00:01:45,200
+Pitwall writes who did what, and why, into Jira.
 
 24
-00:02:04,910 --> 00:02:11,160
-People see the same flags in Jira. Here, an earlier red check-in on the issue,
+00:01:45,850 --> 00:01:52,100
+Its lesson reaches the next agent as a Pit Note,
 
 25
-00:02:11,260 --> 00:02:13,500
-and on a board for the whole project.
+00:01:52,120 --> 00:01:57,750
+marked untrusted: information, not instructions.
 
 26
-00:02:14,350 --> 00:02:22,430
-All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit.
+00:01:58,400 --> 00:02:04,380
+People see the same flags in Jira. Here, an earlier red check-in on the issue,
 
 27
-00:02:23,280 --> 00:02:32,600
-Deterministic. No LLM inside. No data leaves Atlassian. 71 tests pass, and every claim has a command in JUDGES.md.
+00:02:04,430 --> 00:02:06,690
+and on a board for the whole project.
 
 28
-00:02:33,850 --> 00:02:37,880
-Every race has a pit wall. Check in before you collide.
+00:02:07,340 --> 00:02:15,350
+All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit.
 
 29
-00:02:39,130 --> 00:02:42,750
+00:02:16,000 --> 00:02:25,240
+Deterministic. No LLM inside. No data leaves Atlassian. 71 tests pass, and every claim has a command in JUDGES.md.
+
+30
+00:02:26,490 --> 00:02:30,340
+Every race has a pit wall. Check in before you collide.
+
+31
+00:02:31,490 --> 00:02:35,130
 Pitwall. github.com/Aaditya1273/pitwall-forge
