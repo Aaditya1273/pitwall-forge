@@ -18,7 +18,8 @@ Two agents can each pass their own tests and still break each other's work. An a
 
 - File locks don't know what the team decided.
 - Rules files such as AGENTS.md don't know who is working right now.
-- In a 2026 benchmark, planning from scopes declared up front raised clean integration of parallel agents from 1 of 9 scenarios to 9 of 9 ([arXiv 2610.07261](https://arxiv.org/abs/2610.07261)). That result is the paper's, not ours. It is why Pitwall asks for a plan first.
+
+In a 2026 benchmark, planning from scopes declared up front raised clean integration of parallel agents from 1 of 9 scenarios to 9 of 9 ([arXiv 2610.07261](https://arxiv.org/abs/2610.07261)). That result is the paper's, not ours. It is why Pitwall asks for a plan first.
 
 The decisions and the live work are already in Confluence and Jira. Pitwall puts them in front of the agent at the moment it plans. In racing, the pit wall is where a team watches the whole track and calls the driver.
 
