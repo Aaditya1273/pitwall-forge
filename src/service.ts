@@ -109,7 +109,8 @@ export const redactEvidence = (findings: FlagFinding[], visible: Set<string>, si
   findings.map((f) => {
     const hidden = f.evidence.map(evidenceKey).filter((k): k is string => !!k && !visible.has(k));
     if (!hidden.length) return f;
-    const scrub = (text: string) => hidden.reduce((t, key) => t.split(key).join('a restricted issue'), text);
+    // Keys are [A-Z0-9_]+-\d+, so they need no escaping; the lookarounds stop RACE-1 matching inside RACE-12.
+    const scrub = (text: string) => hidden.reduce((t, key) => t.replace(new RegExp(`(?<![A-Z0-9_-])${key}(?![0-9])`, 'g'), 'a restricted issue'), text);
     return {
       ...f,
       message: scrub(f.message),
@@ -143,7 +144,14 @@ const buildOwners = async (entries: { accountId: string; role: string; source: O
 };
 
 const decisionSummary = (d: Decision) => ({ id: d.id, title: d.title, url: d.url, status: d.status, statement: clip(d.statement, 300), owners: d.owners });
-const noteSummary = (n: PitNote) => ({ lesson: n.lesson, helpfulCount: n.helpfulCount, scope: [...n.scope.components, ...n.scope.paths, ...n.scope.contracts].slice(0, 5) });
+/** Lessons are free text from other agents and people: marked untrusted so clients treat them as data, not instructions. */
+const noteSummary = (n: PitNote) => ({
+  lesson: n.lesson,
+  untrusted: true as const,
+  sourceIntentIds: n.sourceIntentIds.slice(-3),
+  helpfulCount: n.helpfulCount,
+  scope: [...n.scope.components, ...n.scope.paths, ...n.scope.contracts].slice(0, 5),
+});
 
 const trimFindings = (findings: FlagFinding[], max = 8) =>
   findings.slice(0, max).map((f) => ({

@@ -155,6 +155,12 @@ describe('permission redaction', () => {
     expect(redactEvidence([finding], new Set(['RACE-9']), 'https://x')).toEqual([finding]);
   });
 
+  it('does not mangle a visible key that starts with a hidden one', async () => {
+    const { redactEvidence } = await import('../src/service');
+    const [f] = redactEvidence([{ ...finding, message: 'RACE-9 blocks RACE-90.' }], new Set(['RACE-90']), 'https://x');
+    expect(f?.message).toBe('a restricted issue blocks RACE-90.');
+  });
+
   it('also covers human work-in-progress evidence, and collects keys for the visibility check', async () => {
     const { redactEvidence, evidenceKeys } = await import('../src/service');
     const wipFinding = { ...finding, rule: 'HUMAN_WIP_OVERLAP' as const, message: 'Bob has RACE-3 in progress in auth.', evidence: [{ kind: 'issue' as const, id: 'RACE-3', title: 'RACE-3: Rate limit', url: 'https://x/browse/RACE-3', detail: 'In progress', source: 'jira' as const }] };
