@@ -31,93 +31,97 @@ This is Pitwall. The pit wall for your AI coding agents, built on Atlassian Forg
 Before an agent writes code, it checks in: its plan, its files, its APIs.
 
 9
-00:00:40,780 --> 00:00:49,310
-Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents.
+00:00:40,780 --> 00:00:45,770
+Pitwall reads what the agent can't see: Confluence decisions, Jira,
 
 10
-00:00:49,460 --> 00:00:51,290
-And answers with a flag.
+00:00:45,790 --> 00:00:48,600
+the Teamwork Graph, and the other agents.
 
 11
-00:00:52,190 --> 00:00:54,600
-Red: the plan breaks a team decision.
+00:00:48,750 --> 00:00:50,590
+And answers with a flag.
 
 12
-00:00:54,750 --> 00:00:58,950
-Blue: yield to the higher-priority work on the same API.
+00:00:51,490 --> 00:00:53,900
+Red: the plan breaks a team decision.
 
 13
-00:00:59,100 --> 00:01:01,380
-Yellow: someone else is here.
+00:00:54,050 --> 00:00:58,240
+Blue: yield to the higher-priority work on the same API.
 
 14
-00:01:01,530 --> 00:01:02,460
-Green: go.
+00:00:58,390 --> 00:01:00,680
+Yellow: someone else is here.
 
 15
-00:01:03,160 --> 00:01:09,320
-Here is a real session: Claude Code, connected to Pitwall through the Atlassian Rovo MCP server.
+00:01:00,830 --> 00:01:01,760
+Green: go.
 
 16
-00:01:10,020 --> 00:01:15,450
-Claude Code checks in on RACE-1. Its plan breaks decision ADR-007.
+00:01:02,460 --> 00:01:08,620
+Here is a real session: Claude Code, connected to Pitwall through the Atlassian Rovo MCP server.
 
 17
-00:01:15,470 --> 00:01:16,040
-Red.
+00:01:09,320 --> 00:01:14,750
+Claude Code checks in on RACE-1. Its plan breaks decision ADR-007.
 
 18
-00:01:22,640 --> 00:01:26,530
-A second agent, a Claude Code session labelled cursor,
+00:01:14,770 --> 00:01:15,340
+Red.
 
 19
-00:01:26,580 --> 00:01:30,930
-takes RACE-2 on the same API, and sees the first agent immediately.
+00:01:21,940 --> 00:01:25,830
+A second agent, a Claude Code session labelled cursor,
 
 20
-00:01:31,580 --> 00:01:33,960
-RACE-2 has higher priority.
+00:01:25,880 --> 00:01:30,230
+takes RACE-2 on the same API, and sees the first agent immediately.
 
 21
-00:01:33,980 --> 00:01:36,550
-So the first agent gets blue. Yield.
+00:01:30,880 --> 00:01:33,260
+RACE-2 has higher priority.
 
 22
-00:01:37,550 --> 00:01:40,490
-The second agent finishes and debriefs.
+00:01:33,280 --> 00:01:35,850
+So the first agent gets blue. Yield.
 
 23
-00:01:40,640 --> 00:01:45,200
-Pitwall writes who did what, and why, into Jira.
+00:01:36,850 --> 00:01:39,790
+The second agent finishes and debriefs.
 
 24
-00:01:45,850 --> 00:01:52,100
-Its lesson reaches the next agent as a Pit Note,
+00:01:39,940 --> 00:01:44,500
+Pitwall writes who did what, and why, into Jira.
 
 25
-00:01:52,120 --> 00:01:57,750
-marked untrusted: information, not instructions.
+00:01:45,150 --> 00:01:49,210
+Its lesson reaches the next agent as a Pit Note,
 
 26
-00:01:58,400 --> 00:02:04,380
-People see the same flags in Jira. Here, an earlier red check-in on the issue,
+00:01:49,230 --> 00:01:52,210
+marked untrusted: information, not instructions.
 
 27
-00:02:04,430 --> 00:02:06,690
-and on a board for the whole project.
+00:01:52,860 --> 00:01:58,830
+People see the same flags in Jira. Here, an earlier red check-in on the issue,
 
 28
-00:02:07,340 --> 00:02:15,350
-All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit.
+00:01:58,880 --> 00:02:01,140
+and on a board for the whole project.
 
 29
-00:02:16,000 --> 00:02:25,240
-Deterministic. No LLM inside. No data leaves Atlassian. 71 tests pass, and every claim has a command in JUDGES.md.
+00:02:01,790 --> 00:02:09,800
+All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit.
 
 30
-00:02:26,490 --> 00:02:30,340
-Every race has a pit wall. Check in before you collide.
+00:02:10,450 --> 00:02:19,690
+Deterministic. No LLM inside. No data leaves Atlassian. 71 tests pass, and every claim has a command in JUDGES.md.
 
 31
-00:02:31,490 --> 00:02:35,130
+00:02:20,940 --> 00:02:24,790
+Every race has a pit wall. Check in before you collide.
+
+32
+00:02:25,940 --> 00:02:29,580
 Pitwall. github.com/Aaditya1273/pitwall-forge

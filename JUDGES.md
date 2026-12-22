@@ -124,9 +124,9 @@ The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs
 > **Our answer:** a video that follows one story beat by beat, a pitch where every claim is checkable, and this map.
 
 
-- Demo video (2:43, under the 3:00 cut-off), linked on the Devpost page. Every key point is spoken: problem 0:11 ·
-  Pitwall and how a check-in works 0:28 · the four flags 0:51 · a real Claude Code session gets RED 1:02 · rescope to
-  YELLOW 1:16 · BLUE and the debrief 1:31 · Pit Note 1:45 · Jira panel and board 1:58 · proof 2:15.
+- Demo video (2:37, under the 3:00 cut-off), linked on the Devpost page. Every key point is spoken: problem 0:11 ·
+  Pitwall and how a check-in works 0:28 · the four flags 0:50 · a real Claude Code session gets RED 1:02 · rescope to
+  YELLOW 1:16 · BLUE and the debrief 1:30 · Pit Note 1:44 · Jira panel and board 1:52 · proof 2:10.
   → [captions](docs/submission/film/captions.srt), [what is real](docs/submission/film/PROVENANCE.md)
 - Transcript of the real Claude Code run, including the two bugs it found. → [docs/e2e-claude-code.md](docs/e2e-claude-code.md)
 

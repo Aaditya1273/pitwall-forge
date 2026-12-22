@@ -13,14 +13,13 @@ Chapters
 0:00 Every race has a pit wall
 0:11 The problem: agents can't see each other or team decisions
 0:28 Pitwall, and how a check-in works
-0:51 The four flags
+0:50 The four flags
 1:02 A real Claude Code session over the Rovo MCP server: RED
 1:16 Rescope to YELLOW, then a second agent joins
-1:31 BLUE: yield on a shared API, then the debrief
-1:45 Pit Note, marked untrusted
-1:58 The same flags in Jira, all built on Atlassian Forge
-2:15 Proof: 71 tests, 0 egress, JUDGES.md
-2:25 Check in before you collide
+1:30 BLUE: yield on a shared API, then the debrief and Pit Note
+1:52 The same flags in Jira, all built on Atlassian Forge
+2:10 Proof: 71 tests, 0 egress, JUDGES.md
+2:20 Check in before you collide
 
 Repo: https://github.com/Aaditya1273/pitwall-forge
 Judge map (every claim with a command): https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md
