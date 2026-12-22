@@ -27,7 +27,17 @@ This is the run in our film: real Claude Code sessions calling our production ap
 3. **BLUE, yield.** A second agent checks in on a higher-priority issue that changes the same API. The first agent is told to wait or change scope. (The second agent is another Claude Code session, labelled `cursor`.)
 4. **Debrief.** Pitwall posts a record on the Jira issue: who acted, for whom, the flags, the decision used and the lesson. The next agent gets that lesson as a Pit Note.
 
-**GREEN** means nothing overlaps. People see the same flags in a Jira issue panel and on a project board.
+**GREEN** means nothing overlaps.
+
+![The four flags. Red: stop, the plan breaks a team decision or uses a replaced one. Blue: yield, higher-priority work is changing the same API. Yellow: careful, someone is already working here. Green: go, nothing overlaps.](https://pitwall-forge.pages.dev/img/story/four-flags.png)
+
+People see the same flags in a Jira issue panel and on a project board.
+
+![Real Jira issue RACE-1 with a RED flag. Claude Code relied on ADR-003, which is superseded, and did not acknowledge ADR-007. Each finding links to its Confluence page and gives the next step.](https://pitwall-forge.pages.dev/img/story/red-flag-in-jira.png)
+
+![Real Pitwall board in Jira with red, blue, yellow and green lanes. One Claude Code check-in is in the red lane.](https://pitwall-forge.pages.dev/img/story/pitwall-board.png)
+
+![Real Jira comment posted by the debrief: who did the work, on whose behalf, the plan, the flag, the decision relied on, and the lesson saved for the next agent.](https://pitwall-forge.pages.dev/img/story/jira-record.png)
 
 ## How it meets each judging criterion
 
@@ -36,7 +46,7 @@ This is the run in our film: real Claude Code sessions calling our production ap
 - **A real engine, not a wrapper around a model.** Six rules in a pure TypeScript function with no I/O and no LLM, so the same input always gives the same flag. [`rules.ts`](https://github.com/Aaditya1273/pitwall-forge/blob/master/src/domain/rules.ts)
 - **Deep use of Atlassian.** 5 `rovo:mcp` tools, 7 Forge actions, a Jira issue panel, board and admin page in UI Kit, KVS custom entities with indexes, Teamwork Graph queries and an hourly sweep.
 - **Tested.** 71 of 71 tests pass in CI. In our 8 hand-labelled scenarios, 8 of 9 conflicts are flagged with 0 false flags. The one miss is published. [`PROOF.md`](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/judging/PROOF.md)
-- **Safe by design.** Every product call runs as the signed-in user, evidence is redacted for each viewer, and nothing leaves Atlassian.
+- **Safe by design.** Every product call runs as the signed-in user, evidence is redacted for each viewer, and the app makes no external network calls.
 
 ### Design
 
@@ -67,10 +77,26 @@ npm ci && npm test && npm run prove
 
 Pitwall is new. The first commit is dated 21 December 2026, inside the submission period. It is 100% Forge, with no remote server.
 
+![Architecture. A coding agent calls the Rovo MCP server, which runs Pitwall's Forge actions. The actions read Confluence, Jira and the Teamwork Graph, store check-ins in Forge KVS, and ask the rules engine for a flag. People in Jira use the same actions through the issue panel, board and admin page.](https://pitwall-forge.pages.dev/img/story/architecture.png)
+
+**Where each flag gets its facts**
+
 - **Confluence** pages labelled `pitwall-decision` drive RED.
 - **Jira** supplies priority for BLUE, work in progress for YELLOW, and holds the record.
 - **Teamwork Graph** adds linked work and the teams of decision owners. If it fails, Pitwall still answers and marks the context as partial.
 - **Forge KVS** stores check-ins, which expire after a set time so an abandoned one can't block others.
+
+**Tech stack**
+
+- **Platform:** Atlassian Forge on the Node.js 26 runtime
+- **Agent access:** Rovo MCP (`rovo:mcp`) and Forge actions, plus a Rovo agent (`rovo:agent`)
+- **Atlassian data:** Jira REST API, Confluence REST API, Teamwork Graph
+- **Storage and jobs:** Forge KVS custom entities, scheduled trigger
+- **Interface:** Forge UI Kit with React
+- **Language and validation:** TypeScript, zod for every input, picomatch for file paths
+- **Quality:** Vitest, GitHub Actions
+- **Browser demo:** the same TypeScript rules bundled with esbuild, hosted on Cloudflare Pages
+- **Tested with:** Claude Code
 
 ## Challenges we ran into
 
