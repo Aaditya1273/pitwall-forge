@@ -139,20 +139,26 @@ describe('flags input', () => {
 });
 
 describe('permission redaction', () => {
-  it('hides evidence and issue keys for intents on issues the caller cannot view', async () => {
+  const finding = {
+    severity: 'BLUE' as const,
+    rule: 'CONTRACT_YIELD' as const,
+    message: 'cursor is changing contract api:/v1/tokens with higher priority.',
+    requiredAction: 'Wait for RACE-9 to land.',
+    evidence: [{ kind: 'intent' as const, id: 'i-2', title: 'cursor on RACE-9', url: 'https://x/browse/RACE-9', detail: 'secret plan', source: 'pitwall' as const }],
+  };
+
+  it('hides evidence and issue keys for issues the viewer cannot see', async () => {
     const { redactEvidence } = await import('../src/service');
-    const other = intent({ id: 'i-2', issueKey: 'RACE-9' });
-    const finding = {
-      severity: 'BLUE' as const,
-      rule: 'CONTRACT_YIELD' as const,
-      message: 'cursor is changing contract api:/v1/tokens with higher priority.',
-      requiredAction: 'Wait for RACE-9 to land.',
-      evidence: [{ kind: 'intent' as const, id: 'i-2', title: 'cursor on RACE-9', url: 'https://x/browse/RACE-9', detail: 'secret plan', source: 'pitwall' as const }],
-    };
-    const [hidden] = redactEvidence([finding], new Map([['i-2', other]]), new Set(), 'https://x');
+    const [hidden] = redactEvidence([finding], new Set(), 'https://x');
     expect(JSON.stringify(hidden)).not.toMatch(/RACE-9|secret plan/);
     expect(hidden?.evidence[0]?.id).toBe('restricted');
-    const [shown] = redactEvidence([finding], new Map([['i-2', other]]), new Set(['RACE-9']), 'https://x');
-    expect(shown).toEqual(finding);
+    expect(redactEvidence([finding], new Set(['RACE-9']), 'https://x')).toEqual([finding]);
+  });
+
+  it('also covers human work-in-progress evidence, and collects keys for the visibility check', async () => {
+    const { redactEvidence, evidenceKeys } = await import('../src/service');
+    const wipFinding = { ...finding, rule: 'HUMAN_WIP_OVERLAP' as const, message: 'Bob has RACE-3 in progress in auth.', evidence: [{ kind: 'issue' as const, id: 'RACE-3', title: 'RACE-3: Rate limit', url: 'https://x/browse/RACE-3', detail: 'In progress', source: 'jira' as const }] };
+    expect(evidenceKeys([finding, wipFinding])).toEqual(['RACE-9', 'RACE-3']);
+    expect(JSON.stringify(redactEvidence([wipFinding], new Set(['RACE-9']), 'https://x'))).not.toMatch(/RACE-3|Rate limit/);
   });
 });

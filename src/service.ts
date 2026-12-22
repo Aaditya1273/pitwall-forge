@@ -93,13 +93,21 @@ const requireOwnIntent = async (id: string, caller: Caller): Promise<Intent> => 
 };
 
 /** Hide check-ins on issues the caller cannot view; keep the conflict, drop the details. */
-/** Hides intents on issues the caller cannot view: evidence is replaced and their issue keys are scrubbed from the text. */
-export const redactEvidence = (findings: FlagFinding[], intentsById: Map<string, Intent>, visible: Set<string>, site: string): FlagFinding[] =>
+const BROWSE_KEY = /\/browse\/([A-Z][A-Z0-9_]*-\d+)/;
+const evidenceKey = (e: Evidence): string | undefined => BROWSE_KEY.exec(e.url)?.[1];
+
+/** Issue keys referenced by findings' evidence (other check-ins and human work in progress). */
+export const evidenceKeys = (findings: FlagFinding[]): string[] =>
+  [...new Set(findings.flatMap((f) => f.evidence.map(evidenceKey)).filter((k): k is string => !!k))];
+
+/**
+ * Redacts evidence about issues the viewer cannot see, and scrubs those issue keys from the finding text.
+ * Applied for the current viewer on every read (check-in, issue panel, board), because stored findings were
+ * computed for whoever checked in.
+ */
+export const redactEvidence = (findings: FlagFinding[], visible: Set<string>, site: string): FlagFinding[] =>
   findings.map((f) => {
-    const hidden = f.evidence
-      .map((e) => (e.kind === 'intent' ? intentsById.get(e.id) : undefined))
-      .filter((o): o is Intent => !!o && !visible.has(o.issueKey))
-      .map((o) => o.issueKey);
+    const hidden = f.evidence.map(evidenceKey).filter((k): k is string => !!k && !visible.has(k));
     if (!hidden.length) return f;
     const scrub = (text: string) => hidden.reduce((t, key) => t.split(key).join('a restricted issue'), text);
     return {
@@ -107,12 +115,16 @@ export const redactEvidence = (findings: FlagFinding[], intentsById: Map<string,
       message: scrub(f.message),
       requiredAction: f.requiredAction && scrub(f.requiredAction),
       evidence: f.evidence.map((e): Evidence => {
-        const other = e.kind === 'intent' ? intentsById.get(e.id) : undefined;
-        if (!other || visible.has(other.issueKey)) return e;
-        return { kind: 'intent', id: 'restricted', title: 'Work on an issue you cannot view', url: `${site}/jira/your-work`, detail: 'Ask your team lead for access if you need details.', source: 'pitwall' };
+        const key = evidenceKey(e);
+        if (!key || visible.has(key)) return e;
+        return { kind: e.kind, id: 'restricted', title: 'Work on an issue you cannot view', url: `${site}/jira/your-work`, detail: 'Ask your team lead for access if you need details.', source: 'pitwall' };
       }),
     };
   });
+
+/** Loads which evidence issues the current user can view and redacts the rest. */
+const redactFor = async (findings: FlagFinding[], site: string): Promise<FlagFinding[]> =>
+  redactEvidence(findings, await jira.visibleKeys(evidenceKeys(findings)), site);
 
 export interface Owner { accountId: string; name: string; role: string; teams: string[]; source: 'teamwork-graph' | 'jira' | 'confluence' }
 
@@ -169,8 +181,7 @@ const evaluateIntent = async (intent: Intent, issue: jira.JiraIssue, caller: Cal
     now,
     contextPartial: decisionSet.partial || graph.partial || wip === null,
   });
-  const visible = await jira.visibleKeys(live.map((i) => i.issueKey));
-  const report: FlagReport = { ...raw, findings: redactEvidence(raw.findings, new Map(live.map((i) => [i.id, i])), visible, site) };
+  const report: FlagReport = { ...raw, findings: await redactFor(raw.findings, site) };
 
   const relevantDecisions = decisionSet.decisions.filter((d) => d.status === 'ACTIVE' && hasOverlap(overlap(intent.scope, d.appliesTo)));
   const ownerEntries = [
@@ -364,11 +375,12 @@ export const context = async (raw: unknown, caller: Caller) => {
     ...decisions.filter((d) => d.status === 'ACTIVE').flatMap((d) => d.owners.map((o) => ({ accountId: o, role: `Owner of "${clip(d.title, 60)}"`, source: 'confluence' as const }))),
   ]);
   const byIntent = new Map(debriefs.map((d) => [d.intentId, d]));
+  const viewerFindings = await Promise.all(active.map((i) => redactFor(i.flagReport.findings, site)));
   return {
     ok: true as const,
     issueKey: issue.key,
     summary: issue.summary,
-    activeCheckins: active.map((i) => ({ intentId: i.id, actor: i.actor, flag: i.flag, plan: clip(i.plan, 300), scope: i.scope, leaseExpiresAt: i.leaseExpiresAt, findings: trimFindings(i.flagReport.findings, 3) })),
+    activeCheckins: active.map((i, n) => ({ intentId: i.id, actor: i.actor, flag: i.flag, plan: clip(i.plan, 300), scope: i.scope, leaseExpiresAt: i.leaseExpiresAt, findings: trimFindings(viewerFindings[n] ?? [], 3) })),
     decisions: decisions.slice(0, 8).map(decisionSummary),
     owners,
     pitNotes: relevantNotes(notes, scope).map(noteSummary),
@@ -393,14 +405,19 @@ export const board = async (raw: unknown) => {
   const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
   const [active, shipped] = await Promise.all([store.intentsByStatus(projectKey, 'ACTIVE'), store.debriefsByProject(projectKey, dayAgo)]);
   const live = active.filter((i) => isLive(i, now));
-  const visible = await jira.visibleKeys([...live.map((i) => i.issueKey), ...shipped.map((d) => d.issueKey)]);
+  const visible = await jira.visibleKeys([
+    ...live.map((i) => i.issueKey),
+    ...shipped.map((d) => d.issueKey),
+    ...live.flatMap((i) => evidenceKeys(i.flagReport.findings.slice(0, 1))),
+  ]);
+  const site = await siteUrl();
   const card = (i: Intent) => ({
     intentId: i.id,
     issueKey: i.issueKey,
     actor: i.actor,
     flag: i.flag,
     plan: clip(i.plan, 160),
-    topFinding: i.flagReport.findings[0]?.message,
+    topFinding: redactEvidence(i.flagReport.findings.slice(0, 1), visible, site)[0]?.message,
     createdAt: i.createdAt,
     leaseExpiresAt: i.leaseExpiresAt,
   });
