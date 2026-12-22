@@ -9,7 +9,7 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 
 - `rovo:mcp` server with 5 tools (`pitwall-checkin`, `-flags`, `-debrief`, `-context`, `-release`), each a typed Forge
   `action` whose input is validated with zod. → `manifest.yml:2-10`, `manifest.yml:26-102`, `src/service.ts` (`CheckinInput`, `FlagsInput`, `DebriefInput`)
-- A deterministic flag engine: 6 rules in a pure function with no I/O and no LLM. 7 labelled scenarios match exactly,
+- A deterministic flag engine: 6 rules in a pure function with no I/O and no LLM. 8 labelled scenarios match exactly (one is a documented known miss),
   and CI regenerates the table. → `src/domain/rules.ts`, `scripts/prove.ts`, [PROOF.md](docs/judging/PROOF.md)
 - Teamwork Graph **curated** queries (`jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy`,
   `atlassianUserInTeams`) run `asUser`. Jira REST supplies parent and link keys, and every source degrades to
@@ -43,7 +43,7 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 - The trust gap: 46% of developers said they don't trust AI output accuracy (Stack Overflow 2025). → [research.md](docs/submission/research.md)
 - Who it's for: teams running Claude Code, Cursor or Copilot against a shared Jira backlog with Confluence decisions.
   Nothing new to adopt beyond one check-in call. → [integrations/claude-code/AGENTS.md](integrations/claude-code/AGENTS.md)
-- Regression coverage of the demo: 7 hand-labelled scenarios, including 3 that must stay GREEN, all match through the
+- Regression coverage of the demo: 8 hand-labelled scenarios, including 3 that must stay GREEN and 1 known miss, all match through the
   real engine, and CI fails if any flag changes. This shows the rules do what we claim. It is not an impact study:
   the "no coordination" baseline is 0 by construction, and the cases are ours. → [PROOF.md](docs/judging/PROOF.md)
 

@@ -27,7 +27,7 @@ check. Line numbers refer to commit `HEAD` of `master`.
 | Overall flag is the worst finding (RED > BLUE > YELLOW > GREEN) | `src/domain/severity.ts`; test `severity > orders GREEN < YELLOW < BLUE < RED` | ✅ |
 | Every finding carries evidence and a required action | `src/domain/rules.ts` (all six `findings.push`) | ✅ |
 | Expired leases and the caller's own check-in are ignored | `isLive` and `o.id !== intent.id` in `rules.ts`; tests `ignores self…`; `npm run prove` scenarios 5–6 | ✅ |
-| Labelled scenarios: 7 of 7 match exactly (8 conflict findings, 3 must-stay-GREEN cases) | `npm run prove` → `docs/judging/PROOF.md` (CI fails if it drifts) | ✅ regression coverage of our own hand-labelled cases; the baseline of 0 is by construction, so this is not presented as impact |
+| Labelled scenarios: 8 of 8 match exactly; 8 of 9 conflicts flagged (1 documented known miss), 0 false flags on 3 must-stay-GREEN cases | `npm run prove` → `docs/judging/PROOF.md` (CI fails if it drifts) | ✅ regression coverage of our own hand-labelled cases; the baseline of 0 is by construction, so this is not presented as impact |
 | Test coverage | `npm run prove` writes measured figures to PROOF.md for `src/domain/` and `src/service.ts` separately; `src/data/` adapters and the UI are not unit-tested | ✅ (README/ARCHITECTURE point to PROOF.md instead of "~98%") |
 | "Fully unit-tested" rules engine | Measured coverage above | ❌ wording removed; replaced by the measured numbers |
 

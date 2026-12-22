@@ -28,7 +28,7 @@ returns a flag (🔴 RED, 🔵 BLUE, 🟡 YELLOW or 🟢 GREEN) with evidence li
    - `Read the decision Pitwall flagged, rescope the work to the gateway, acknowledge the decision and re-check the flag.`
    - `Done: debrief RACE-1 with Pitwall as SHIPPED, cite the decision you relied on and record one lesson.`
 
-No site? `npm ci && npm run prove` replays 7 labelled scenarios through the real rules engine.
+No site? `npm ci && npm run prove` replays 8 labelled scenarios through the real rules engine.
 
 **For judges:** [JUDGES.md](JUDGES.md) · [PROOF.md](docs/judging/PROOF.md) · [CLAIMS.md](docs/judging/CLAIMS.md) ·
 [ARCHITECTURE.md](docs/ARCHITECTURE.md) · demo video on the Devpost page.

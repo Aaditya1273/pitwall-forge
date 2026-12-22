@@ -12,7 +12,7 @@
   curated queries; per-viewer redaction; an hourly lease sweep; domain and service tests in CI.
 - **Design:** a Jira issue panel, flag board, admin health page and provenance comments. Flags always show emoji plus
   text.
-- **Potential impact:** catches decision, contract and overlap conflicts before an agent writes code. Our 7 labelled
+- **Potential impact:** catches decision, contract and overlap conflicts before an agent writes code. Our 8 labelled
   regression scenarios all match (`npm run prove`); these are our cases, not field data.
 - **Innovation:** pre-work coordination from org context (decisions, work in progress, owners), with agents acting on
   behalf of named people.
@@ -61,7 +61,7 @@ People see the same data in Jira: issue panel, flag board, admin health page.
   Components, Paths, Contracts), found by CQL.
 - **Security:** every call is `api.asUser()`. Evidence about issues the current viewer can't see is redacted on every
   read, including issue keys in message text. Mutating tools only work on your own check-ins. There is no `external.fetch` egress.
-- **Proof:** `npm run prove` replays 7 hand-labelled scenarios mirroring the demo through the real engine, writes
+- **Proof:** `npm run prove` replays 8 hand-labelled scenarios mirroring the demo through the real engine, writes
   `docs/judging/PROOF.md`, and CI fails if the table changes. Service tests use in-memory fakes for Jira and storage.
 
 ## Challenges
