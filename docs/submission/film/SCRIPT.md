@@ -1,4 +1,6 @@
-# Pitwall film: voice-over script (record this)
+# Pitwall film: voice-over script
+
+**Recorded** by the author on 2026-12-22 and mixed into the final cut. `captions.srt` follows the placed takes.
 
 **Film:** 2:51 at 1080p60. The chapters follow the soundtrack: the build starts at 0:15.75, the drop lands at 0:32.75
 on the Pitwall reveal, and the outro begins at about 2:32.
