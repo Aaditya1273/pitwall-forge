@@ -167,8 +167,10 @@ const evaluateIntent = async (intent: Intent, issue: jira.JiraIssue, caller: Cal
     ...relevantDecisions.flatMap((d) => d.owners.map((o) => ({ accountId: o, role: `Owner of "${clip(d.title, 60)}"`, source: 'confluence' as const }))),
   ];
   const { owners, partial } = await buildOwners(ownerEntries);
+  const named = (text: string) => owners.reduce((t, o) => (o.name ? t.split(o.accountId).join(o.name) : t), text);
+  const findings = report.findings.map((f) => ({ ...f, message: named(f.message), requiredAction: f.requiredAction && named(f.requiredAction) }));
   return {
-    report: { ...report, contextPartial: report.contextPartial || partial },
+    report: { ...report, findings, contextPartial: report.contextPartial || partial },
     decisions: relevantDecisions,
     notes: relevantNotes(notes, intent.scope),
     owners,
