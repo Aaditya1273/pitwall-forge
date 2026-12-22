@@ -13,7 +13,7 @@ Screen: split between a terminal (Claude Code) and Jira/Confluence in the browse
 | 2:50–3:20 | cursor calls `pitwall-debrief` (SHIPPED, lesson); cut to RACE-2 in Jira showing the green provenance panel | "When cursor ships, it debriefs. Pitwall posts a provenance comment on the issue: who did it, on whose behalf, the flag chain, the decisions it relied on, and the lesson." |
 | 3:20–3:40 | Claude Code re-evaluates → BLUE clears, Pit Note returned | "Blue clears. And the lesson comes straight back to Claude Code as a Pit Note: team memory that builds up, not a wiki nobody reads." |
 | 3:40–4:00 | Jira: Pitwall issue panel on RACE-1 (⊞ Apps → Pitwall), then the Pitwall board lanes | "Humans see the same thing in Jira: an issue panel with decisions, owners via Teamwork Graph, notes and provenance, and a board of everything flagged." |
-| 4:00–4:15 | Rovo chat: Race Engineer, "What's flagged red today?" | "And the Race Engineer Rovo agent answers from the same data." |
+| 4:00–4:15 | Terminal: `npm run prove` output, then `docs/judging/PROOF.md` table | "And you can check the engine yourself without a site: `npm run prove` replays seven labelled scenarios through the real rules and fails CI if any flag changes." |
 | 4:15–4:25 | Closing card: "Deterministic · permission-aware · no egress · Forge + Rovo MCP + Teamwork Graph" | "Pitwall. Every agent checks in, every flag has evidence, every change has provenance." |
 
 Recording notes: run `scripts/seed-demo.mjs` first, and release or debrief old intents so the board starts clean.

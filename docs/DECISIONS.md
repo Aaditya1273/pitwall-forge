@@ -25,6 +25,12 @@ Where the build differs from the original build prompt, the platform docs won. E
 10. **Race Engineer not exercised live.** The dev site (Free plan) has no Rovo provisioned: admin → AI and Rovo →
    Agents lists no sites. The agent's three actions (`context`, `boardSummary`, `standup`) share the service code the
    MCP tools exercised end to end; `context` was called live via MCP. The module passes `forge lint`.
+11. **Two graph scopes are requested but unused.** `read:graph:page:confluence` and `read:graph:commit:external` were
+   added for owner and commit lookups that the shipped queries do not make. Removing scopes changes what every
+   install has consented to, so we left the manifest unchanged before the deadline; they are the first cleanup.
+12. **TWG hierarchy surfaced late.** `jiraWorkItemHierarchy` (parent, blockers) was queried but its result was unused
+   until the claim audit; it now appears as "Related issue" under Linked work. Related issue keys in a check-in's
+   scope come from Jira REST (parent and issue links), not from TWG.
 
 ## Bugs found by the live end-to-end run
 

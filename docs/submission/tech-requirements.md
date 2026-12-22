@@ -17,16 +17,18 @@
   ([e2e-claude-code.md](../e2e-claude-code.md)).
 - Tool descriptions are written for agents (when to call, what to do on RED), inputs accept strings / JSON arrays /
   comma lists, and responses are capped to keep agent context small.
-- The same actions power the in-product **Race Engineer** Rovo agent, so MCP and Rovo share one implementation.
+- The same service code backs the in-product **Race Engineer** Rovo agent (`rovo:agent` + 3 actions). It is declared
+  and lints clean but was not exercised live: our sites are on Jira Free, which has no Rovo (DECISIONS #10).
 
 ## Teamwork Graph
 
 - Curated queries through `api.asUser().requestTeamworkGraph`:
   - `jiraWorkItemDevelopmentArtifacts`: PRs and repos linked to the issue → "Linked work".
-  - `jiraWorkItemHierarchy` (`PARENT`, `BLOCKED_BY`): related issue keys added to the check-in scope.
+  - `jiraWorkItemHierarchy` (`PARENT`, `BLOCKED_BY`): parent and blocker issues → "Linked work" (`Related issue`).
   - `atlassianUserInTeams`: decision owners' teams, shown with a "via Teamwork Graph" tag.
-- Read-only graph scopes: `read:graph:issue:jira`, `read:graph:page:confluence`, `read:graph:user:atlassian`,
-  `read:graph:team:atlassian`, `read:graph:pull-request:external`, `read:graph:commit:external`.
+- Read-only graph scopes: `read:graph:issue:jira`, `read:graph:user:atlassian`, `read:graph:team:atlassian`,
+  `read:graph:pull-request:external` are used by these queries. `read:graph:page:confluence` and
+  `read:graph:commit:external` are requested but currently unused (DECISIONS #11).
 - Results are permission-filtered for the calling user. Failures degrade to `contextPartial: true` rather than errors.
 
 ## Track fit: Apps for Software Teams
@@ -40,6 +42,6 @@ memory (Pit Notes) and accountability (provenance comments) without a new tool t
 - Strict TypeScript, zod validation at every trust boundary, typed error codes with hints, and correlation-id
   structured logs.
 - Vitest suite: rules engine, scope overlap, decision-page parser, Pit Note curation, provenance ADF and input
-  parsing (~98% coverage of `src/domain`).
+  parsing. Measured test count and `src/domain` coverage: [PROOF.md](../judging/PROOF.md).
 - Permission model: `asUser` everywhere, redaction of check-ins on issues the caller can't view, ownership checks on
   mutating tools, and admin-only resolvers.
