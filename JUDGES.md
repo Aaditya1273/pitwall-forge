@@ -6,6 +6,8 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 Stage Two has five criteria worth 20% each. Under each heading we quote what judges look for, give a one-line answer,
 and then the evidence.
 
+**Fastest look:** [try the real rules engine in your browser](https://aaditya1273.github.io/pitwall-forge/#try), or [watch the film](https://youtu.be/r20lRZh5BXs) (2:37).
+
 **Fastest check (no Atlassian site needed):** `npm ci && npm run prove` → [docs/judging/PROOF.md](docs/judging/PROOF.md).
 
 ## Verify in 5 minutes: claim → code → command
@@ -124,7 +126,7 @@ The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs
 > **Our answer:** a video that follows one story beat by beat, a pitch where every claim is checkable, and this map.
 
 
-- Demo video (2:37, under the 3:00 cut-off), linked on the Devpost page. Every key point is spoken: problem 0:11 ·
+- [Demo video](https://youtu.be/r20lRZh5BXs) (2:37, under the 3:00 cut-off). Every key point is spoken: problem 0:11 ·
   Pitwall and how a check-in works 0:28 · the four flags 0:50 · a real Claude Code session gets RED 1:02 · rescope to
   YELLOW 1:16 · BLUE and the debrief 1:30 · Pit Note 1:44 · Jira panel and board 1:52 · proof 2:10.
   → [captions](docs/submission/film/captions.srt), [what is real](docs/submission/film/PROVENANCE.md)
