@@ -1,4 +1,7 @@
 import { STEPS, check, type Area, type Plan } from './model';
+import { startMotion } from './motion';
+
+startMotion();
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const form = $<HTMLFormElement>('#plan');
@@ -19,7 +22,9 @@ const el = (tag: string, text: string, cls = '') => Object.assign(document.creat
 const render = () => {
   const plan = read();
   const r = check(plan);
-  $('#result').dataset.flag = r.overall;
+  const result = $('#result');
+  if (result.dataset.flag !== r.overall) result.className = `result ${result.classList.contains('a') ? 'b' : 'a'}`; // restarts the wave
+  result.dataset.flag = r.overall;
   $('#flag-name').textContent = `${r.overall[0]}${r.overall.slice(1).toLowerCase()}: ${WORD[r.overall].toLowerCase()}`;
   $('#findings').replaceChildren(
     ...(r.findings.length
