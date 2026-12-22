@@ -5,7 +5,7 @@
 | Claude Code terminals (0:00–1:36) | Five headless Claude Code sessions (`claude -p`, two session ids) calling the **production** Pitwall MCP tools. Every tool name, input, flag, rule, message and Pit Note on screen is read from the logged responses. | 2026-12-22 03:10 UTC |
 | Second agent | A second Claude Code session using `agentName: cursor`. It is labelled on screen as a Claude Code session, not the Cursor product. | same |
 | Debrief | Recorded through `pitwall-debrief` (commentPosted: true, pitNotesUpdated: 1). The introspection endpoint is part of the seeded RACE scenario; the session itself noted it did not write that code, so the film says "debriefs", not "shipped code". | same |
-| Jira panel, board, comment, clean-site health | Screenshots of pitwalls.atlassian.net (production) and pitwall-judge.atlassian.net | 2026-12-21 |
+| Jira panel, comment, board | Captured from pitwalls.atlassian.net (production) after the recorded run, on 22 Dec 2026: the RACE-1 panel shows that session's provenance (RED → YELLOW → BLUE → YELLOW), the RACE-2 comment is the one it posted (intent 77738a4c), and the board lists RACE-2 as shipped | 2026-12-22 |
 | ADR-007 card | The decision title, status, owner and statement as returned live by Pitwall from Confluence page 524289 | 2026-12-22 |
 | 46% statistic | Stack Overflow Developer Survey 2025 (linked in docs/submission/research.md) | n/a |
 | npm test / npm run prove | Real output from this repo at commit of 2026-12-22 | 2026-12-22 |
