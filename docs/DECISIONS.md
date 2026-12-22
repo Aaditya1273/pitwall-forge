@@ -1,0 +1,34 @@
+# Decisions and deviations
+
+Where the build differs from the original build prompt, the platform docs won. Each entry: what, why.
+
+1. **Teamwork Graph via curated queries, not Cypher.** Raw `cypherQuery` is unavailable to new Forge apps, so Pitwall
+   uses the curated fields `jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy` and `atlassianUserInTeams`
+   through `api.asUser().requestTeamworkGraph`. Missing scopes return empty data, and failed requests set
+   `contextPartial`.
+2. **Components filtered client-side.** JQL fetches In Progress issues per project; component matching happens in code
+   so component names never need escaping into JQL.
+3. **Owners are account ids.** Decision owners are parsed from `ri:account-id` mentions; names are resolved via
+   `/rest/api/3/user/bulk` where possible. Raw ids can still appear in `requiredAction` text.
+4. **Seed script is plain `.mjs`.** It runs with Node alone (no build step), reads credentials only from env vars, and
+   refuses non-`*.atlassian.net` hosts.
+5. **Action keys use hyphens** (`pitwall-checkin`, not `pitwall_checkin`) to match Forge module key conventions. The MCP
+   gateway exposes them by key.
+6. **`_development` suffix.** In the development environment the gateway names tools `pitwall-checkin_development`
+   and so on. Production names have no suffix. AGENTS.md refers to the base names.
+7. **HUMAN_WIP_OVERLAP matches components only** and skips your own assigned issues. With a single-user demo site,
+   seeded issues are unassigned so the rule still fires ("someone has RACE-5 in progress").
+8. **ASSUMPTION_SUPERSEDED "changed since" fires only on re-evaluation**, because a fresh check-in has nothing to be
+   stale against.
+9. **No LLM in the loop.** Flags must be reproducible and explainable to a reviewer. The agent's own model does the
+   language work; the Race Engineer agent only phrases Pitwall data.
+
+## Bugs found by the live end-to-end run
+
+See [e2e-claude-code.md](e2e-claude-code.md).
+
+- **Re-evaluate wiped scope.** The zod `list()` helper had `.default([])`, so an omitted field parsed as `[]` and
+  replaced stored scope. Fix: `optionalList()` (no default) for `pitwall-flags`, plus a test. `pitwall-flags` now also
+  accepts `plan`, since overlap evidence was showing a stale plan.
+- **Teamwork Graph field mismatch.** `JiraWorkItem` exposes `key`/`summary`, not `title`. The validation error made
+  every graph lookup partial. Fixed against the API reference; `contextPartial` is now `false` on healthy calls.
