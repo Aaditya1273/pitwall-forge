@@ -40,12 +40,13 @@ and then the evidence.
 > people in the issue panel and board, admins in the health page, and the team in the provenance comment.
 
 
-- Issue panel: check-ins with flag pills (emoji **and** text, never colour alone), governing decisions linked to
-  Confluence, owners, Pit Notes and the provenance timeline. → [img/issue-panel.png](docs/judging/img/issue-panel.png), `src/frontend/issue-panel.tsx`
+- Issue panel: a live RED check-in with each finding's flag pill (emoji **and** text, never colour alone), evidence
+  linked to Confluence and Jira, and a "Next:" step. Below it are governing decisions, owners and provenance.
+  → [img/issue-panel-red.png](docs/judging/img/issue-panel-red.png) (production, RACE-1), [img/issue-panel.png](docs/judging/img/issue-panel.png) (after a debrief, with a Pit Note), `src/frontend/issue-panel.tsx`
 - Debriefs post a provenance comment, an ADF panel coloured by outcome, with the flag chain and the decisions relied on.
   → [img/provenance-comment.png](docs/judging/img/provenance-comment.png), `src/domain/provenance.ts`
-- Board with RED/BLUE/YELLOW/GREEN lanes per project, auto-refresh, and an explicit empty state ("No debriefs yet
-  today"). → [img/board-clean-site.png](docs/judging/img/board-clean-site.png), `src/frontend/board.tsx`
+- Board with RED/BLUE/YELLOW/GREEN lanes per project: a card shows issue, agent, person, plan, top finding and lease.
+  It auto-refreshes and has explicit empty states. → [img/board-red.png](docs/judging/img/board-red.png) (production), [img/board-clean-site.png](docs/judging/img/board-clean-site.png) (fresh site), `src/frontend/board.tsx`
 - Admin page: settings, copy-paste MCP setup, and a health check that states which source is unreachable and why.
   → [img/admin-health.png](docs/judging/img/admin-health.png), `src/frontend/admin.tsx`
 - Agent-facing design: every finding has a `requiredAction`, responses are capped (8 findings, 3 evidence items,

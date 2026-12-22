@@ -13,7 +13,7 @@ check. Line numbers refer to commit `HEAD` of `master`.
 | `rovo:mcp` module exposes 5 tools: checkin, flags, debrief, context, release | `manifest.yml:2-10` | ✅ |
 | 7 `action` modules (the 5 MCP tools plus `pitwall-board-summary`, `pitwall-standup`) | `manifest.yml:26-102`; handlers `src/index.ts:44-50` | ✅ |
 | `rovo:agent` Race Engineer uses context, board summary and standup actions | `manifest.yml:12-24`, prompt `prompts/race-engineer.txt` | ✅ declared, ⚠️ not exercised live: the demo sites are on Jira Free, which has no Rovo (DECISIONS #10) |
-| UI Kit issue panel, global page (board), admin page | `manifest.yml:104-124`; `src/frontend/{issue-panel,board,admin}.tsx` | ✅ screenshots in `docs/judging/img/` |
+| UI Kit issue panel, global page (board), admin page | `manifest.yml:104-124`; `src/frontend/{issue-panel,board,admin}.tsx` | ✅ screenshots in `docs/judging/img/`, including a live RED check-in on production (`issue-panel-red.png`, `board-red.png`) |
 | Hourly lease-expiry sweep | `manifest.yml:126-129` (`interval: hour`); `src/index.ts:116`; `src/service.ts` `sweepExpired`; test `service > the lease sweep expires only lapsed check-ins` | ✅ production and development logs show `sweep.ok` every hour, `expired: 1` at 2026-12-21T20:32Z (`docs/e2e-claude-code.md`) |
 | Forge KVS custom entities with indexes | `manifest.yml:194-233`; queries in `src/data/store.ts` | ✅ |
 | Multi-product: Jira required, Confluence optional | `manifest.yml` `app.compatibility` | ✅ |

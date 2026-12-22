@@ -11,7 +11,7 @@ Pitwall is an Atlassian Forge app that coding agents and people call **before** 
 It checks their plan against Confluence decisions, Jira work in progress, Teamwork Graph and other live check-ins, and
 returns a flag (🔴 RED, 🔵 BLUE, 🟡 YELLOW or 🟢 GREEN) with evidence links and a required action.
 
-![Pitwall issue panel on RACE-2: governing decision ADR-007, owner, Pit Note and provenance](docs/judging/img/issue-panel.png)
+![Pitwall issue panel on RACE-1 in production: a RED check-in by claude-code with two decision findings (ADR-003 superseded, ADR-007 unacknowledged), a YELLOW for a teammate's in-progress issue, next steps, decisions and owner](docs/judging/img/issue-panel-red.png)
 
 ## Try it in 3 minutes
 

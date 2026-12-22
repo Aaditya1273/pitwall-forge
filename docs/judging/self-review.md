@@ -69,9 +69,12 @@ Remaining weaknesses it listed:
 - **Pit Notes** have no approval step.
 - **Branch coverage** of the `contextPartial` degradation paths is thin.
 
+## Since round 2
+
+- Added production screenshots of a live RED check-in: `img/issue-panel-red.png` and `img/board-red.png`.
+
 ## Still open
 
-- Populated screenshots of the issue panel and board.
 - A live permission test with a second user.
 - Tests for the `src/data/` adapters and the `contextPartial` branches.
 - Human approval of Pit Notes.
