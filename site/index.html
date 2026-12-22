@@ -162,15 +162,17 @@
     <div class="split facts">
       <div><h3>What we have checked</h3><ul>
         <li>71 of 71 automated tests pass.</li>
+        <li>We gave Claude Code the same task 12 times. Without Pitwall, 0 of 6 runs followed the team decision. With it, 6 of 6 did. <a href="https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md">See every run</a>.</li>
+        <li>Our guard stopped Claude Code when it tried to edit without checking in, and when it tried to edit on red.</li>
         <li>Claude Code has checked in, been flagged and debriefed on the live app.</li>
         <li>The app calls no AI model and sends nothing outside Atlassian.</li>
         <li>It installs on a clean Jira site from the link above.</li>
       </ul></div>
       <div><h3>What we have not</h3><ul>
-        <li>These are our own test cases, not results from real teams.</li>
+        <li>These are our own test cases and one small trial, not results from real teams.</li>
         <li>The Rovo chat agent is included but untested, because our Jira plan has no Rovo.</li>
         <li>Hiding restricted pages is covered by tests, not by a second live user.</li>
-        <li>Pitwall advises the agent. It does not block a commit.</li>
+        <li>Blocking works in Claude Code, with our optional guard. Other agents get advice, and there is no server-side merge check yet.</li>
       </ul></div>
     </div>
     <p><a href="https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md">Read the judge guide</a>, where every claim has a file and a command.</p>

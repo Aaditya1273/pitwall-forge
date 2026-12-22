@@ -34,12 +34,18 @@ Coding agents working in parallel cannot see each other, or what the team alread
 - Evidence is redacted for each viewer.
 - No external network calls, no LLM calls. Data stays in Forge storage.
 
+## Trial with and without Pitwall
+
+- Same conflict task in real headless Claude Code sessions (Sonnet 5.6). Followed the Confluence decision: 0 of 6 without Pitwall, 6 of 6 with it. All 12 produced working code.
+- Median time rose from 19 s to 43.5 s. Clean task: 4 of 4 finished in both groups.
+- Small trial, one repo, one conflict we wrote. Rules were committed before the runs: https://github.com/Aaditya1273/pitwall-forge/blob/master/trial/RESULTS.md
+
 ## Limits
 
 - The scenarios are our own test cases, not results from real teams. 7 of 8 match their label; 1 is a listed known miss (a component typed "auth service" does not match "auth").
 - The Race Engineer Rovo agent is declared but was not run live, because Jira Free has no Rovo.
 - Per-viewer redaction is covered by tests, not by a second live user.
-- Pitwall advises the agent. It does not block a commit or a merge.
+- Blocking is available for Claude Code through an optional hook (integrations/claude-code/pitwall-guard.mjs): it refuses edits and git commits until Pitwall has answered, and on RED and BLUE. For other agents Pitwall advises. There is no server-side merge check yet.
 - `rovo:mcp` and Teamwork Graph are Atlassian Preview features.
 
 ## Check it yourself
