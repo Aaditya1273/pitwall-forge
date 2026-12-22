@@ -86,7 +86,7 @@ const App = () => {
       <Section title="Connect coding agents (MCP)">
         <SectionMessage appearance="information" title="One-time admin step">
           <Text>
-            External MCP access is off by default. In admin.atlassian.com go to Apps → Sites → your site → Connected apps → Pitwall, and turn on its tools.
+            External MCP access is off by default. In admin.atlassian.com go to your site → Site settings → Connected apps → Pitwall → Details, then under TOOLS click Enable tools.
           </Text>
         </SectionMessage>
         <Text>Claude Code:</Text>
