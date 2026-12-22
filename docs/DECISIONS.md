@@ -9,7 +9,7 @@ Where the build differs from the original build prompt, the platform docs won. E
 2. **Components filtered client-side.** JQL fetches In Progress issues per project; component matching happens in code
    so component names never need escaping into JQL.
 3. **Owners are account ids.** Decision owners are parsed from `ri:account-id` mentions; names are resolved via
-   `/rest/api/3/user/bulk` where possible. Raw ids can still appear in `requiredAction` text.
+   `/rest/api/3/user/bulk` and substituted into finding text; an unresolvable id stays raw.
 4. **Seed script is plain `.mjs`.** It runs with Node alone (no build step), reads credentials only from env vars, and
    refuses non-`*.atlassian.net` hosts.
 5. **Action keys use hyphens** (`pitwall-checkin`, not `pitwall_checkin`) to match Forge module key conventions. The MCP
