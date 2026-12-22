@@ -5,8 +5,8 @@
 In our demo, Claude Code is about to move refresh-token logic into the auth service for a Jira issue. The team has
 decided in Confluence (ADR-007) that tokens belong to the gateway, a teammate has gateway work in progress, and Cursor is changing the
 same API contract on a higher-priority ticket. Today all of that surfaces at code review. With **Pitwall**, the agent
-checks in over the **Rovo MCP server** before writing code. It gets 🔴 RED citing the Confluence decision and its
-owner, plus a next step. It rescopes, and gets 🟡 then 🔵 as it learns about the teammate and the higher-priority work.
+checks in over the **Rovo MCP server** before writing code. It gets RED citing the Confluence decision and its
+owner, plus a next step. It rescopes, and gets YELLOW then BLUE as it learns about the teammate and the higher-priority work.
 **Proof:** real Claude Code ran this on our production site. `npm run prove` replays 8 labelled scenarios. Every
 claim has a file and a command in [JUDGES.md](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md).
 
@@ -37,10 +37,10 @@ the first edit.**
 
 1. **`pitwall-checkin`:** the agent sends its plan, components, file globs, API contracts and assumptions.
 2. Pitwall returns a flag with evidence links and a `requiredAction`:
-   - 🔴 **RED**: the plan touches an unacknowledged Active decision, or relies on a superseded one.
-   - 🔵 **BLUE**: a higher-priority check-in is changing the same contract.
-   - 🟡 **YELLOW**: overlap with another check-in or with someone's In Progress issue.
-   - 🟢 **GREEN**: clear.
+   - **RED**: the plan touches an unacknowledged Active decision, or relies on a superseded one.
+   - **BLUE**: a higher-priority check-in is changing the same contract.
+   - **YELLOW**: overlap with another check-in or with someone's In Progress issue.
+   - **GREEN**: clear.
 3. **`pitwall-flags`:** re-check after rescoping or acknowledging a decision.
 4. **`pitwall-debrief`:** posts a provenance comment on the issue (actor, on whose behalf, flag chain, decisions
    relied on) and curates the lessons into **Pit Notes** for the next agent.
