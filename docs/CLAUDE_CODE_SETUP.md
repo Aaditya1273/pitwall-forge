@@ -18,6 +18,29 @@ claude mcp add --transport http pitwall https://mcp.atlassian.com/forge/d0910321
 
 Check with `claude mcp get pitwall`. Before step 2, the status is `Needs authentication`.
 
+### Block edits on RED and BLUE (optional)
+
+The [guard](../integrations/claude-code/pitwall-guard.mjs) is a Claude Code hook that makes the flag binding. It is one
+file with no dependencies and needs Node.js 22.5 or newer. From your repo, with Pitwall cloned next to it:
+
+```bash
+mkdir -p .claude
+cp ../pitwall-forge/integrations/claude-code/pitwall-guard.mjs .claude/
+cp -n ../pitwall-forge/integrations/claude-code/settings.json .claude/   # already have one? merge the "hooks" block
+```
+
+| Claude Code tries to | The guard |
+|---|---|
+| Edit or write a project file with no check-in, or an expired one | Blocks it and says to check in |
+| Edit while the flag is RED or BLUE | Blocks it and repeats the reason and next step |
+| Edit a file outside the paths it checked in | Blocks it until the paths are re-checked |
+| `git commit`, `push` or `merge` without a live YELLOW or GREEN | Blocks it |
+| Read, search, run tests, or edit inside its paths on YELLOW or GREEN | Allows it |
+
+Limits: it covers Claude Code sessions in repos where it is installed, not other agents, and it is not a server-side merge
+check. A shell command can still change a file, but Claude Code can't then commit it on RED or BLUE. It stops mistakes, not
+someone who edits the hook. Turn it off with `PITWALL_GUARD=off`. Tests: `npm run test:guard`.
+
 ## Cursor
 
 `~/.cursor/mcp.json` (or `.cursor/mcp.json` in the repo):
