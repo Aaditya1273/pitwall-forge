@@ -27,14 +27,14 @@ ffmpeg -i pitwall-film.mp4 -i vo.wav -filter_complex "[1:a]asplit[v1][v2];[0:a]v
 | 0:44.4 | Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents. |
 | 0:48.4 | And answers with a flag. |
 | 0:52.1 | Red: the plan breaks a team decision. Blue: yield to higher-priority work on the same API. Yellow: someone else is here. Green: go. |
-| 1:00.1 | Here it is live. Claude Code, connected to Pitwall through Atlassian's Rovo MCP server. |
+| 1:00.1 | Here is a real session: Claude Code, connected to Pitwall through Atlassian’s Rovo MCP server. |
 | 1:06.1 | Claude Code checks in on RACE-1. Its plan breaks decision ADR-007. Red. |
 | 1:14.6 | It reads the decision and moves the work to the gateway. Red clears. Yellow: a teammate is working there. |
-| 1:22.6 | A second agent takes RACE-2, on the same API, and sees the first agent immediately. |
+| 1:22.6 | A second agent, a Claude Code session labelled cursor, takes RACE-2 on the same API, and sees the first agent immediately. |
 | 1:29.6 | RACE-2 has higher priority. So the first agent gets blue: yield. |
 | 1:37.1 | The second agent finishes and debriefs. Pitwall writes who did what, and why, into Jira. |
 | 1:44.6 | Its lesson reaches the next agent as a Pit Note, marked untrusted: information, not instructions. |
-| 1:52.6 | People see the same flags right in Jira: on the issue, and on a board for the whole project. |
+| 1:52.6 | People see the same flags right in Jira: here, an earlier red check-in on the issue, and on a board for the whole project. |
 | 2:06.1 | All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit. |
 | 2:15.6 | Deterministic. No LLM inside. No data leaves Atlassian. Seventy-one tests pass, and every claim has a command in JUDGES.md. |
 | 2:30.2 | Every race has a pit wall. Check in before you collide. |

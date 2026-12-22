@@ -44,7 +44,7 @@ Red: the plan breaks a team decision. Blue: yield to higher-priority work on the
 
 12
 00:01:00,100 --> 00:01:06,050
-Here it is live. Claude Code, connected to Pitwall through Atlassian's Rovo MCP server.
+Here is a real session: Claude Code, connected to Pitwall through Atlassian’s Rovo MCP server.
 
 13
 00:01:06,100 --> 00:01:14,100
@@ -56,7 +56,7 @@ It reads the decision and moves the work to the gateway. Red clears. Yellow: a t
 
 15
 00:01:22,600 --> 00:01:29,550
-A second agent takes RACE-2, on the same API, and sees the first agent immediately.
+A second agent, a Claude Code session labelled cursor, takes RACE-2 on the same API, and sees the first agent immediately.
 
 16
 00:01:29,600 --> 00:01:37,050
@@ -72,7 +72,7 @@ Its lesson reaches the next agent as a Pit Note, marked untrusted: information, 
 
 19
 00:01:52,600 --> 00:02:00,600
-People see the same flags right in Jira: on the issue, and on a board for the whole project.
+People see the same flags right in Jira: here, an earlier red check-in on the issue, and on a board for the whole project.
 
 20
 00:02:06,100 --> 00:02:14,100
