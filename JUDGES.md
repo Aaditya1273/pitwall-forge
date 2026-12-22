@@ -33,6 +33,8 @@ Every command runs from a fresh clone after `npm ci`, with no Atlassian account 
 | 14 | Real Claude Code drove the flow on a live site | n/a (live run) | [docs/e2e-claude-code.md](docs/e2e-claude-code.md); [issue-panel-red.png](docs/judging/img/issue-panel-red.png), [board-red.png](docs/judging/img/board-red.png) | Verified on development and production |
 | 15 | Installs from the share link on a fresh site | n/a (live) | [board-clean-site.png](docs/judging/img/board-clean-site.png), [admin-health.png](docs/judging/img/admin-health.png) | Verified on pitwall-judge.atlassian.net |
 | 16 | Race Engineer Rovo agent | `manifest.yml` `rovo:agent`; `prompts/race-engineer.txt` | `grep -A12 "rovo:agent" manifest.yml` | **Partial**: declared and lints clean, not run live (Jira Free has no Rovo) |
+| 17 | The guard blocks Claude Code edits and commits without a check-in, and on RED and BLUE | `integrations/claude-code/pitwall-guard.mjs` | `npm run test:guard` → 7 passed | Verified; also live, see [trial/RESULTS.md](trial/RESULTS.md#does-the-block-really-stop-claude-code) |
+| 18 | With Pitwall 6 of 6 Claude Code runs followed the team decision; without it 0 of 6 | `trial/run.mjs` | `node trial/report.mjs trial/results/2026-12-22.jsonl` → the tables in [trial/RESULTS.md](trial/RESULTS.md) | Verified; small trial, one conflict we wrote |
 
 The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs/judging/CLAIMS.md).
 

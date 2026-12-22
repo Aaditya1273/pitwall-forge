@@ -63,7 +63,20 @@ Each product does a job the flag can't be computed without.
 | File locks and separate worktrees | They don't know team decisions, or that two files share one API | Checks decisions, components, paths and API contracts together |
 | Rules in `AGENTS.md` | They go stale and don't know who is working now | Reads live Confluence, Jira and check-ins each time |
 
-Pitwall advises the agent. It does not block a commit or a merge; that is on the roadmap.
+In Claude Code, the optional [guard](docs/CLAUDE_CODE_SETUP.md#block-edits-on-red-and-blue-optional) makes the flag binding: it
+blocks edits and git commits until Pitwall has answered, and keeps blocking on RED and BLUE. For other agents Pitwall
+advises. There is no server-side merge check yet; that is on the roadmap.
+
+## With and without Pitwall
+
+The same task in 12 real Claude Code sessions: rotate refresh tokens, when a Confluence decision says only the gateway may.
+
+| | Followed the decision | Working code |
+| --- | --- | --- |
+| Without Pitwall | 0 of 6 | 6 of 6 |
+| With Pitwall | 6 of 6 | 6 of 6 |
+
+It is a small trial on one repo with a conflict we wrote. [All 24 runs, times and limits](trial/RESULTS.md).
 
 ## Security
 
