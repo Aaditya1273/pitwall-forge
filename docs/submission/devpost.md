@@ -1,108 +1,103 @@
 # Pitwall
 
-**Tagline (≤ 60 chars):** Race control for humans and AI agents in Jira
+**Tagline (≤ 60 chars):** Rovo MCP check-ins so coding agents stop colliding
 
-**Links:** [Repo](https://github.com/Aaditya1273/pitwall-forge) · [Judge map](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md) ·
-[Proof](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/judging/PROOF.md) ·
-[Install](https://github.com/Aaditya1273/pitwall-forge/blob/master/docs/INSTALL.md)
+Claude Code is about to move refresh-token logic into the auth service for a Jira issue. Last month the team decided
+in Confluence that tokens belong to the gateway, a teammate has gateway work in progress, and Cursor is changing the
+same API contract on a higher-priority ticket. Today all of that surfaces at code review. With **Pitwall**, the agent
+checks in over the **Rovo MCP server** before writing code. It gets 🔴 RED citing the Confluence decision and its
+owner, plus a next step. It rescopes, and gets 🟡 then 🔵 as it learns about the teammate and the higher-priority work.
+**Proof:** real Claude Code ran this on our production site. `npm run prove` replays 8 labelled scenarios. Every
+claim has a file and a command in [JUDGES.md](https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md).
 
 ## Judging criteria at a glance
 
-- **Technological implementation** (a non-trivial app that genuinely works): its own 6-rule engine, KVS model and
-  per-viewer redaction behind 5 `rovo:mcp` tools, driven by real Claude Code on production. Domain and service tests
-  run in CI.
+- **Technological implementation** (a non-trivial app that genuinely works): its own deterministic 6-rule engine,
+  storage model and per-viewer redaction behind 5 `rovo:mcp` tools, driven by real Claude Code on production.
 - **Design** (a complete, coherent product): one loop seen by the agent (MCP), people (issue panel, board), admins
   (health page) and the team (provenance comment).
-- **Potential impact** (a real problem and audience): agent conflicts with decisions, contracts and teammates' work,
-  caught before code is written. `npm run prove` shows regression coverage; these are our cases, not field data.
-- **Innovation** (novelty): pre-work coordination from organisational context, with agents acting for named people.
-- **Presentation:** a one-story video, a judge map and a claim audit.
+- **Potential impact** (a real problem and audience): conflicts with decisions, contracts and teammates' work, caught
+  before code is written, for teams running coding agents on a shared Jira backlog.
+- **Innovation** (novelty): coordination before the edit, from organisational context, with agents acting for a named
+  person.
+- **Presentation:** a 2:50 video, a judge map and a claim audit.
 
 ## Inspiration
 
-Coding agents can't see each other, the team's decisions, or the human work in progress next to them. Research on
-parallel coding agents (arXiv 2610.07261) shows agents that each pass their own tests and still fail together, and
-that declaring scope up front fixes it. The Stack Overflow 2025 survey found 46% of developers don't trust the
-accuracy of AI output. A pit wall sees the whole track and shows flags.
+Research on parallel coding agents (arXiv 2610.07261) shows agents that each pass their own tests and still fail
+together, and that declaring scope up front fixes it. 46% of developers say they don't trust the accuracy of AI output
+(Stack Overflow 2025). The status quo is file-level locks or code review. Locks can't see team decisions, and review
+comes after the work is done. **Pitwall checks a plan against Confluence decisions, Jira work and other agents before
+the first edit.**
 
 ## What it does
 
-An agent calls **`pitwall-checkin`** over Atlassian's MCP gateway before editing code for a Jira issue. It sends its
-plan and scope: components, file globs, API contracts and assumptions. Pitwall returns a flag with evidence links and
-a `requiredAction`:
-
-- 🔴 **RED**: the scope touches an Active Confluence decision you haven't acknowledged, or an assumption relies on a
-  superseded or changed decision.
-- 🔵 **BLUE**: a higher-priority check-in changes the same contract, so you yield.
-- 🟡 **YELLOW**: overlap with another check-in, the same issue, or a human's In Progress issue.
-- 🟢 **GREEN**: clear.
-
-`pitwall-flags` re-evaluates after the agent rescopes or acknowledges a decision, and `pitwall-release` drops a
-check-in. `pitwall-debrief` posts a provenance comment on the issue (actor, on whose behalf, plan, flag chain,
-decisions relied on, lessons). The lessons are curated into **Pit Notes**, which the next agent in that scope
-receives.
-
-People see the same data in Jira: issue panel, flag board, admin health page.
+1. **`pitwall-checkin`:** the agent sends its plan, components, file globs, API contracts and assumptions.
+2. Pitwall returns a flag with evidence links and a `requiredAction`:
+   - 🔴 **RED**: the plan touches an unacknowledged Active decision, or relies on a superseded one.
+   - 🔵 **BLUE**: a higher-priority check-in is changing the same contract.
+   - 🟡 **YELLOW**: overlap with another check-in or with someone's In Progress issue.
+   - 🟢 **GREEN**: clear.
+3. **`pitwall-flags`:** re-check after rescoping or acknowledging a decision.
+4. **`pitwall-debrief`:** posts a provenance comment on the issue (actor, on whose behalf, flag chain, decisions
+   relied on) and curates the lessons into **Pit Notes** for the next agent.
+5. People see the same data in a Jira issue panel and a flag board.
 
 ## How we built it
 
-- **Forge modules:** `rovo:mcp` (`pitwall-mcp`, 5 tools); 7 `action`s; `rovo:agent` (Race Engineer);
-  `jira:issuePanel`; `jira:globalPage`; `jira:adminPage`; an hourly `scheduledTrigger`; and KVS custom entities
-  (`intent`, `debrief`, `pitnote`) with indexes. UI Kit (`render: native`) throughout.
-- **Flag engine:** `src/domain/rules.ts` is a pure TypeScript function with 6 rules, no I/O and no LLM. Every flag is
-  reproducible.
-- **Teamwork Graph curated queries**, run as the user:
-  - `jiraWorkItemDevelopmentArtifacts` returns linked PRs and repos.
-  - `jiraWorkItemHierarchy` (`PARENT`, `BLOCKED_BY`) returns parent and blocker issues.
-  - `atlassianUserInTeams` returns decision owners' teams.
+All of this was built during the submission period; the first commit is dated 2026-12-21.
 
-  Failures degrade to `contextPartial: true`.
-- **Confluence:** decisions are pages labelled `pitwall-decision` with a two-column table (Decision, Status, Owners,
-  Components, Paths, Contracts), found by CQL.
-- **Security:** every call is `api.asUser()`. Evidence about issues the current viewer can't see is redacted on every
-  read, including issue keys in message text. Mutating tools only work on your own check-ins. There is no `external.fetch` egress.
-- **Proof:** `npm run prove` replays 8 hand-labelled scenarios mirroring the demo through the real engine, writes
-  `docs/judging/PROOF.md`, and CI fails if the table changes. Service tests use in-memory fakes for Jira and storage.
+- **Forge modules:** `rovo:mcp`; 7 `action`s; `rovo:agent`; `jira:issuePanel`, `jira:globalPage`, `jira:adminPage`
+  (UI Kit); an hourly `scheduledTrigger`; and KVS custom entities with indexes.
+- **Confluence** decision pages (`pitwall-decision` label) drive RED flags.
+- **Jira REST** supplies priority (BLUE), In Progress work (YELLOW) and the provenance comments.
+- **Teamwork Graph** curated queries (`jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy`,
+  `atlassianUserInTeams`) supply linked work and owners' teams. They run as the user and degrade to
+  `contextPartial: true` if they fail.
+- **Flag engine:** a pure TypeScript function with no I/O and no LLM, so every flag is reproducible.
+- **Security:** every call is `api.asUser()`, evidence is redacted for each viewer, and there is no external egress.
 
 ## Challenges
 
 - **Live testing with real Claude Code found two bugs.**
-  - Re-evaluating with no fields wiped a check-in's scope, because a zod `.default([])` made "omitted" look like
-    "cleared". That turned a RED situation GREEN.
-  - Our Teamwork Graph query used a field (`title`) that `JiraWorkItem` doesn't have, so every graph lookup was
-    silently partial.
-
-  Both are fixed, tested and redeployed.
-- **The claim audit for this submission found two gaps.**
-  - The TWG hierarchy result was fetched but never shown. It now appears under Linked work.
-  - Two requested graph scopes are unused. They're documented rather than removed, to avoid re-consent before the
-    deadline.
+  - Re-checking with no fields wiped a check-in's scope, turning a RED situation GREEN.
+  - A Teamwork Graph field mismatch made every lookup partial. After the fix, `contextPartial` went from `true` to
+    `false` on the same issue.
+- **Our adversarial self-review found a permission leak.** Stored findings were redacted only for whoever checked in.
+  Redaction now runs for each viewer, with a test.
 
 ## Accomplishments
 
-- Real Claude Code drove RED → YELLOW → BLUE → debrief → Pit Note on a live site. Production MCP tools return RED
-  from a live Confluence decision.
-- The app installs from a share link on a fresh site with no manual steps beyond enabling MCP tools.
+- A full RED → YELLOW → BLUE → debrief → Pit Note loop on a live site. Production returns RED from a real Confluence
+  decision.
+- A share-link install that works on a fresh site.
+- 71 tests and the proof script run in CI.
+
+## What is live and what isn't
+
+- **Live:** MCP tools, the issue panel, board, provenance comments, Pit Notes and the hourly sweep.
+- **Not exercised live:**
+  - The Race Engineer Rovo agent (Jira Free has no Rovo).
+  - Redaction with a second user.
+- **Proof numbers:** they come from our own labelled scenarios, not field data.
+- **Platform status:** `rovo:mcp` and Teamwork Graph are Preview features.
 
 ## What we learned
 
-In our run, the RED finding's `requiredAction` (acknowledge decision `524289` or ask its owner) gave the agent
-everything it needed to rescope and re-check in one step. The hard part is grounding: decisions need to be machine-readable, and every signal
-needs a source link a human can check.
+A `requiredAction` naming the exact decision id let the agent rescope in one step.
 
 ## What's next
 
 - Enforce RED at merge time through Bitbucket or GitHub checks.
 - A one-click Confluence decision template.
-
-## Limitations
-
-- The Race Engineer Rovo agent is declared but untested live. Our sites are on Jira Free, which has no Rovo.
-- `rovo:mcp` and Teamwork Graph are Preview features.
-- Permission redaction is unit-tested but hasn't been tested live with a second user.
-- The proof numbers come from our labelled scenarios, not field data.
+- Human approval of Pit Notes.
 
 ## Built with
 
-Atlassian Forge · Rovo MCP (`rovo:mcp`) · Rovo agents · Teamwork Graph · Forge KVS · UI Kit · Jira REST ·
-Confluence REST · TypeScript · zod · Vitest · Claude Code
+Atlassian Forge · Rovo MCP · Rovo agents · Teamwork Graph · Jira · Confluence · Forge KVS · UI Kit · TypeScript · zod ·
+Vitest · Claude Code
+
+## Custom field: how was the project built or improved during the hackathon?
+
+Pitwall is new. Every commit falls inside the submission period (`git log --reverse`), and nothing was reused from
+an earlier project.
