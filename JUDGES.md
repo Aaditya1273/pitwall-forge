@@ -6,7 +6,7 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 Stage Two has five criteria worth 20% each. Under each heading we quote what judges look for, give a one-line answer,
 and then the evidence.
 
-**Fastest look:** [try the real rules engine in your browser](https://aaditya1273.github.io/pitwall-forge/#try), or [watch the film](https://youtu.be/r20lRZh5BXs) (2:37).
+**Fastest look:** [try the real rules engine in your browser](https://pitwall-forge.pages.dev/#try), or [watch the film](https://youtu.be/r20lRZh5BXs) (2:37).
 
 **Fastest check (no Atlassian site needed):** `npm ci && npm run prove` → [docs/judging/PROOF.md](docs/judging/PROOF.md).
 

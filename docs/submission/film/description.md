@@ -21,7 +21,7 @@ Chapters
 2:10 Proof: 71 tests, 0 egress, JUDGES.md
 2:20 Check in before you collide
 
-Try it in your browser: https://aaditya1273.github.io/pitwall-forge/
+Try it in your browser: https://pitwall-forge.pages.dev/
 Repo: https://github.com/Aaditya1273/pitwall-forge
 Judge map (every claim with a command): https://github.com/Aaditya1273/pitwall-forge/blob/master/JUDGES.md
 Built on: Atlassian Forge · Rovo MCP (rovo:mcp) · Teamwork Graph · Jira · Confluence · Forge KVS · UI Kit
