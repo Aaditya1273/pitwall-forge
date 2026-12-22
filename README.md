@@ -1,14 +1,37 @@
 # 🏁 Pitwall
 
-**Race control for people and AI agents working in Jira.**
+**Race control for humans and AI agents. Check in before you collide.**
 
-Coding agents can't see each other. Two of them rewrite the same module, one builds on a decision that was reversed
-last month, and a human's in-progress ticket gets steamrolled. Pitwall is an Atlassian Forge app that gives every
-agent (and person) a pit wall: **check in before you change code, get a flag, follow it, debrief when done.**
+[![ci](https://github.com/Aaditya1273/pitwall-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Aaditya1273/pitwall-forge/actions/workflows/ci.yml)
+![Runs on Atlassian](https://img.shields.io/badge/Runs%20on%20Atlassian-no%20egress-0052CC)
+![No LLM cost](https://img.shields.io/badge/LLM%20calls-none-2ea44f)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-Agents connect over **Atlassian's MCP gateway** (`rovo:mcp`). Pitwall reads Jira, Confluence decision pages,
-Teamwork Graph and other live check-ins, and returns a deterministic, explainable flag with evidence links.
-No LLM calls, no external egress.
+Pitwall is an Atlassian Forge app that coding agents and people call **before** they change code for a Jira issue.
+It checks their plan against Confluence decisions, Jira work in progress, Teamwork Graph and other live check-ins, and
+returns a flag (🔴 RED, 🔵 BLUE, 🟡 YELLOW or 🟢 GREEN) with evidence links and a required action.
+
+![Pitwall issue panel on RACE-2: governing decision ADR-007, owner, Pit Note and provenance](docs/judging/img/issue-panel.png)
+
+## Try it in 3 minutes
+
+1. **Install** on Jira and Confluence with the [install link](docs/INSTALL.md#1-install-the-app).
+2. **Enable external MCP**: Atlassian Administration → your site → Site settings → Connected apps → Pitwall → Details →
+   TOOLS → **Enable tools**.
+3. **Connect Claude Code**, then run `/mcp` → pitwall → Authenticate:
+   ```sh
+   claude mcp add --transport http pitwall https://mcp.atlassian.com/forge/d0910321-ae91-4e85-88ff-3de8c9b93207
+   ```
+4. **Seed demo data** (Jira project RACE + two Confluence decisions): `node scripts/seed-demo.mjs`, with env vars set in
+   your own terminal ([INSTALL](docs/INSTALL.md#demo-data-optional)). Then paste these prompts into Claude Code:
+   - `Before editing anything for RACE-1, check in with Pitwall: plan to rotate refresh tokens in services/auth/token/**, component auth, contract api:/v1/tokens.`
+   - `Read the decision Pitwall flagged, rescope the work to the gateway, acknowledge the decision and re-check the flag.`
+   - `Done: debrief RACE-1 with Pitwall as SHIPPED, cite the decision you relied on and record one lesson.`
+
+No site? `npm ci && npm run prove` replays 7 labelled scenarios through the real rules engine.
+
+**For judges:** [JUDGES.md](JUDGES.md) · [PROOF.md](docs/judging/PROOF.md) · [CLAIMS.md](docs/judging/CLAIMS.md) ·
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) · demo video on the Devpost page.
 
 ## Flags
 
@@ -37,9 +60,10 @@ The overall flag is the worst finding (RED > BLUE > YELLOW > GREEN). Every findi
 
 - **MCP tools** for Claude Code, Cursor or any MCP client: `pitwall-checkin`, `pitwall-flags` (re-evaluate),
   `pitwall-debrief`, `pitwall-context`, `pitwall-release`.
-- **Race Engineer** Rovo agent: "What's flagged red today?", "Write today's standup".
-- **Jira issue panel**: live check-ins, governing decisions, owners (with teams via Teamwork Graph), pit notes,
-  provenance timeline.
+- **Race Engineer** Rovo agent: "What's flagged red today?", "Write today's standup". Needs a Rovo-enabled site
+  (not Jira Free); not exercised live, see [DECISIONS #10](docs/DECISIONS.md).
+- **Jira issue panel**: live check-ins, governing decisions, owners (with teams via Teamwork Graph), linked work
+  (PRs, repos, parent and blockers via Teamwork Graph), pit notes, provenance timeline.
 - **Pitwall board** (Jira global page): RED / BLUE / YELLOW / GREEN lanes per project, plus "Shipped in the last 24h".
 - **Admin page**: decision label, lease length, MCP setup snippets, health checks (site, Teamwork Graph, Confluence).
 - **Provenance comments**: every debrief posts an ADF panel on the issue (who, on whose behalf, plan, flag chain,
@@ -68,7 +92,8 @@ The overall flag is the worst finding (RED > BLUE > YELLOW > GREEN). Every findi
 
 ```bash
 npm install
-npm test          # vitest: rules, scope, parser, pit notes, provenance, input parsing
+npm test          # vitest: rules, scope, parser, pit notes, provenance, input parsing, redaction
+npm run prove     # labelled scenarios through the real engine → docs/judging/PROOF.md
 npm run typecheck
 forge lint && forge deploy -e development
 ```
