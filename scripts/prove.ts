@@ -77,6 +77,8 @@ interface Scenario {
   wip: WorkInProgress[];
   expected: Severity;
   expectedRules: RuleId[];
+  /** A real conflict the engine is known to miss: counted against Pitwall, with the reason. */
+  knownMiss?: string;
 }
 
 const scenarios: Scenario[] = [
@@ -136,6 +138,15 @@ const scenarios: Scenario[] = [
     expected: 'YELLOW',
     expectedRules: ['SAME_ISSUE_PARALLEL'],
   },
+  {
+    name: 'Known miss: free-text component "auth service" with no paths or contracts',
+    candidate: intent('freetext', 'RACE-6', 'copilot', 3, { components: ['auth service'] }),
+    others: [intent('auth-a', 'RACE-3', 'cursor', 3, { components: ['auth'], paths: ['services/auth/**'] })],
+    wip: [],
+    expected: 'GREEN',
+    expectedRules: [],
+    knownMiss: 'Components match by exact name, so "auth service" ≠ "auth". Checkin defaults components to the Jira issue\'s own components, which avoids this when the agent omits them.',
+  },
 ];
 
 /** Baseline: agents start work with no pre-work check, so nothing is surfaced before work begins. */
@@ -153,10 +164,11 @@ const rows = scenarios.map((s) => {
   return { s, report, rules, evidence, pass, caught: s.expectedRules.filter((r) => rules.includes(r)).length };
 });
 
-const labelled = scenarios.reduce((n, s) => n + s.expectedRules.length, 0);
+const misses = rows.filter((r) => r.s.knownMiss);
+const labelled = scenarios.reduce((n, s) => n + s.expectedRules.length, 0) + misses.length;
 const baselineCaught = scenarios.reduce((n, s) => n + noCoordination(s).findings.length, 0);
 const caught = rows.reduce((n, r) => n + r.caught, 0);
-const cleanScenarios = rows.filter((r) => r.s.expectedRules.length === 0);
+const cleanScenarios = rows.filter((r) => r.s.expectedRules.length === 0 && !r.s.knownMiss);
 const falseFlags = cleanScenarios.filter((r) => r.report.overall !== 'GREEN').length;
 const passed = rows.filter((r) => r.pass).length;
 
@@ -184,15 +196,17 @@ expect. The numbers describe these labelled cases only; they are not field data.
 
 ## Summary
 
-| Measure | No coordination (baseline) | With Pitwall |
-| --- | --- | --- |
-| Labelled conflict findings surfaced before work starts | ${baselineCaught} of ${labelled} | ${caught} of ${labelled} |
-| Clean scenarios wrongly flagged | 0 of ${cleanScenarios.length} | ${falseFlags} of ${cleanScenarios.length} |
-| Scenarios matching their label exactly | n/a | ${passed} of ${scenarios.length} |
+| Measure | Result |
+| --- | --- |
+| Scenarios whose flag and rules match their label exactly | ${passed} of ${scenarios.length} |
+| Must-stay-GREEN scenarios that stayed GREEN (false flags) | ${cleanScenarios.length - falseFlags} of ${cleanScenarios.length} (${falseFlags} false flags) |
+| Labelled conflicts flagged before work starts | ${caught} of ${labelled} (${misses.length} known miss: scenario ${rows.findIndex((r) => r.s.knownMiss) + 1}) |
+| Same conflicts surfaced by agents with no pre-work check | ${baselineCaught} (by construction) |
 
-The baseline models agents that start work without any pre-work check, so it is 0 by construction: every labelled
-conflict is first seen at review or merge time, if at all. Read this as regression coverage of the rules, not as an
-impact study. The useful signal is that every scenario, including the ones that must stay GREEN, matches exactly.
+This is regression coverage of the rules on our own hand-labelled cases, not an impact study. Known misses are
+listed so the limits are visible:
+
+${misses.map((r) => `- **${r.s.name}.** ${r.s.knownMiss}`).join('\n')}
 
 ## Scenarios (real \`evaluate()\` output)
 
@@ -220,5 +234,5 @@ npm run prove
 
 mkdirSync('docs/judging', { recursive: true });
 writeFileSync('docs/judging/PROOF.md', md);
-console.log(`prove: ${passed}/${scenarios.length} scenarios match; ${caught}/${labelled} labelled conflicts surfaced before work (baseline ${baselineCaught}); ${falseFlags} false flags`);
+console.log(`prove: ${passed}/${scenarios.length} scenarios match; ${caught}/${labelled} labelled conflicts flagged (${misses.length} known miss); ${falseFlags} false flags`);
 if (passed !== scenarios.length) process.exit(1);
