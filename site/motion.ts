@@ -49,6 +49,7 @@ export const startMotion = () => {
     queued = false;
     const vh = innerHeight;
     const root = document.documentElement;
+    root.classList.toggle('scrolled', scrollY > 40);
     root.style.setProperty('--page', String(clamp(scrollY / (root.scrollHeight - vh))));
 
     // Read every position first, then write, so the browser lays out once per frame.
