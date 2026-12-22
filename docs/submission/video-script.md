@@ -2,7 +2,7 @@
 
 Judges may stop watching at 3:00, and AI screeners score the spoken transcript. So every key point below is **said
 aloud**, Atlassian product names are spoken when they act, and the product is working on screen within 15 seconds.
-That comes to about 390 words at roughly 140 words per minute. Upload captions (.srt) with the video so the transcript
+The spoken script is about 275 words, which leaves room for the on-screen actions at roughly 140 words per minute. Upload captions (.srt) with the video so the transcript
 is exact.
 
 **Setup.** Record against the **production** install on pitwalls (tool names have no `_development` suffix), with

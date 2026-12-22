@@ -33,6 +33,47 @@ No site? `npm ci && npm run prove` replays 8 labelled scenarios through the real
 **For judges:** [JUDGES.md](JUDGES.md) · [PROOF.md](docs/judging/PROOF.md) · [CLAIMS.md](docs/judging/CLAIMS.md) ·
 [ARCHITECTURE.md](docs/ARCHITECTURE.md) · demo video on the Devpost page.
 
+## Atlassian technology, file by file
+
+Each product does a job the flag can't be computed without.
+
+| Atlassian technology | Job in Pitwall | Where |
+| --- | --- | --- |
+| Forge `rovo:mcp` | Exposes the 5 tools to Claude Code, Cursor and any MCP client (OAuth 2.1, per-site admin enablement) | `manifest.yml` `pitwall-mcp` |
+| Forge `action` (7) | Typed, validated handlers behind the MCP tools and the Rovo agent | `manifest.yml`, `src/index.ts`, `src/service.ts` |
+| Rovo agent | Race Engineer: board summary and standup from Pitwall data (needs a Rovo-enabled site) | `manifest.yml` `rovo:agent`, `prompts/race-engineer.txt` |
+| Confluence | Decision pages (`pitwall-decision` label) are the source of RED flags | `src/data/confluence.ts`, `src/domain/decisionParser.ts` |
+| Jira REST | Issue scope, priority (for BLUE), In Progress work (for YELLOW), provenance comments | `src/data/jira.ts` |
+| Teamwork Graph | Linked PRs and repos, parent and blocker issues, owners' teams | `src/data/twg.ts` |
+| Forge KVS custom entities | Check-ins, debriefs and Pit Notes with indexes | `manifest.yml` `storage.entities`, `src/data/store.ts` |
+| UI Kit (`jira:issuePanel`, `jira:globalPage`, `jira:adminPage`) | Issue panel, flag board, settings and health | `src/frontend/*.tsx` |
+| `scheduledTrigger` | Hourly lease sweep | `manifest.yml`, `src/service.ts` `sweepExpired` |
+
+## What is live and what is not
+
+| Live (seen on a real site) | Not live or limited |
+| --- | --- |
+| MCP tools driven by real Claude Code on development and production ([e2e](docs/e2e-claude-code.md)) | Race Engineer Rovo agent: declared, not run (Jira Free has no Rovo) |
+| RED from a real Confluence decision; YELLOW from real Jira work in progress; BLUE between two check-ins | Permission redaction: tested with fakes, not with a second live user |
+| Provenance comment, Pit Note, issue panel, board, admin health ([screenshots](docs/judging/img/)) | Teamwork Graph linked work: code path live, but the demo issues have no PRs, parents or blockers |
+| Clean-site install from the share link; hourly sweep in production logs | Proof numbers come from our own labelled scenarios, not field data |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Claude Code / Cursor] -- MCP --> G[Atlassian Rovo MCP gateway]
+  G --> F[Forge actions]
+  U[Jira issue panel and board] --> F
+  F --> E[rules.ts: deterministic flags]
+  F -- asUser --> J[(Jira)]
+  F -- asUser --> C[(Confluence decisions)]
+  F -- asUser --> T[(Teamwork Graph)]
+  F --> K[(Forge KVS)]
+```
+
+Details: [ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Flags
 
 | Flag | Meaning |
