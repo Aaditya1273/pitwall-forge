@@ -20,7 +20,7 @@ claim has a file and a command in [JUDGES.md](https://github.com/Aaditya1273/pit
   before code is written, for teams running coding agents on a shared Jira backlog.
 - **Innovation** (novelty): coordination before the edit, from organisational context, with agents acting for a named
   person.
-- **Presentation:** a 2:50 video, a judge map and a claim audit.
+- **Presentation:** a 2:43 video, a judge map and a claim audit.
 
 ## Inspiration
 
