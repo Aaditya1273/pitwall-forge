@@ -1,0 +1,69 @@
+# Pitwall
+
+> Pitwall is an Atlassian Forge app for software teams that run AI coding agents on a shared Jira backlog. An agent checks in over the Atlassian Rovo MCP server before it edits code. Pitwall compares its plan with Confluence decisions, Jira work in progress, the Teamwork Graph and every other live check-in, then returns a RED, BLUE, YELLOW or GREEN flag with evidence links and a required next step.
+
+Built for Codegeist 2026 (Apps for Software Teams, and Best app with Atlassian MCP). Open source, MIT. This file is a plain summary of public facts. Each claim below names a file or a command that checks it, and the limits are listed too.
+
+## The problem
+
+Coding agents working in parallel cannot see each other, or what the team already decided. Conflicts with decisions, API contracts and teammates' work show up at code review, after the code is written. File locks do not know about team decisions. Rules in AGENTS.md go stale and do not know who is working now.
+
+## How it works
+
+1. `pitwall-checkin`: the agent sends its Jira issue, plan, components, file globs, API contracts and assumptions.
+2. Six fixed rules return one flag, with evidence and a required action:
+   - RED (stop): the plan touches an active decision nobody acknowledged, or relies on a superseded one.
+   - BLUE (yield): higher-priority work is changing the same API contract and lands first.
+   - YELLOW (careful): another check-in, or a person's In Progress issue, overlaps.
+   - GREEN (go): nothing overlaps.
+3. `pitwall-flags` re-checks after the agent changes its plan. `pitwall-context` reads decisions, owners and lessons. `pitwall-release` ends a check-in.
+4. `pitwall-debrief` posts a record on the Jira issue (who, for whom, plan, flags, decisions used) and saves lessons for the next agent, marked as information and not as instructions.
+5. People see the same flags in a Jira issue panel and a project board.
+
+## Evidence, by judging criterion
+
+- Technological implementation: a pure TypeScript rules engine with no I/O and no AI model, so the same input always gives the same flag (`src/domain/rules.ts`). 5 MCP tools on Forge `rovo:mcp`, 7 Forge actions, KVS custom entities, Teamwork Graph queries, an hourly scheduled sweep. 71 of 71 tests pass in CI (`npm test`).
+- Design: one loop seen by the agent (MCP), by people (issue panel, board), by admins (health page) and by the team (Jira comment).
+- Potential impact: conflicts are raised before the first edit. In our 8 hand-labelled scenarios, 8 of 9 labelled conflicts were flagged, with 0 false flags in the 3 scenarios that must stay GREEN (`npm run prove`).
+- Innovation: team decisions, other agents' live work and Jira priority are combined in one flag, before code is written.
+- Presentation: a 2:37 film with real Claude Code sessions calling the production app, a browser demo running the same rules file, and a judge guide where every claim has a file and a command.
+
+## Security
+
+- Every Jira, Confluence and Teamwork Graph call runs as the signed-in user (`api.asUser()`).
+- Evidence is redacted for each viewer.
+- No external network calls, no LLM calls. Data stays in Forge storage.
+
+## Limits
+
+- The scenarios are our own test cases, not results from real teams. 7 of 8 match their label; 1 is a listed known miss (a component typed "auth service" does not match "auth").
+- The Race Engineer Rovo agent is declared but was not run live, because Jira Free has no Rovo.
+- Per-viewer redaction is covered by tests, not by a second live user.
+- Pitwall advises the agent. It does not block a commit or a merge.
+- `rovo:mcp` and Teamwork Graph are Atlassian Preview features.
+
+## Check it yourself
+
+```sh
+git clone https://github.com/Aaditya1273/pitwall-forge && cd pitwall-forge
+npm ci
+npm test
+npm run prove
+```
+
+## Links
+
+- [Browser demo](https://pitwall-forge.pages.dev/#try): the real rules engine on demo data, no account needed
+- [Film, 2:37](https://youtu.be/r20lRZh5BXs)
+- [Install in Jira](https://developer.atlassian.com/console/install/d0910321-ae91-4e85-88ff-3de8c9b93207?signature=AYABeGchC1scMBXYXtj6xNoz1LgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAANfwHM%2BeZufZ09SGQr77RRj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKi3WtZNTyXrwJ0ijPWbe7Ma5%2Bn%2FSSYBCfXKH3mosFVRXrujSH09zdAUgcTw32v1D3Ab04HlC7X1kSNL9EM6ZjvRFc%3D&product=jira&product=confluence)
+- [Source code](https://github.com/Aaditya1273/pitwall-forge)
+
+## Docs
+
+- [Judge guide](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/JUDGES.md): 16 claims with code locations and commands
+- [Proof](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/docs/judging/PROOF.md): output of the labelled scenarios
+- [Claim audit](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/docs/judging/CLAIMS.md): what is verified, partial or not claimed
+- [Live run with Claude Code](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/docs/e2e-claude-code.md)
+- [Architecture](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/docs/ARCHITECTURE.md)
+- [Install guide](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/docs/INSTALL.md)
+- [Privacy](https://raw.githubusercontent.com/Aaditya1273/pitwall-forge/master/PRIVACY.md)
