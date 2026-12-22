@@ -1,0 +1,551 @@
+{
+ "capturedAt": "2026-12-22T03:10+00:00",
+ "site": "pitwalls.atlassian.net",
+ "environment": "production",
+ "steps": [
+  {
+   "file": "a1.jsonl",
+   "agent": "claude-code",
+   "kind": "call",
+   "tool": "pitwall-checkin",
+   "input": {
+    "agentName": "claude-code",
+    "issueKey": "RACE-1",
+    "plan": "Implement refresh token rotation on every use inside the auth service token store.",
+    "paths": "services/auth/token/**",
+    "components": "auth",
+    "contracts": "api:/v1/tokens",
+    "assumptions": "ADR-003: Auth service owns refresh tokens"
+   },
+   "result": {
+    "ok": true,
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+    "issueKey": "RACE-1",
+    "flag": "RED",
+    "summary": "🔴 RED for RACE-1: Assumption \"ADR-003: Auth service owns refresh tokens\" relies on decision \"ADR-003: Auth service owns refresh tokens\", which is superseded. Next: Re-read the decision and re-check in with refreshed assumptions. (+2 more)",
+    "findings": [
+     {
+      "severity": "RED",
+      "rule": "ASSUMPTION_SUPERSEDED",
+      "message": "Assumption \"ADR-003: Auth service owns refresh tokens\" relies on decision \"ADR-003: Auth service owns refresh tokens\", which is superseded.",
+      "evidence": [
+       {
+        "kind": "decision",
+        "id": "557057",
+        "title": "ADR-003: Auth service owns refresh tokens",
+        "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/557057/ADR-003+Auth+service+owns+refresh+tokens",
+        "detail": "Status: Superseded",
+        "source": "confluence"
+       }
+      ],
+      "requiredAction": "Re-read the decision and re-check in with refreshed assumptions."
+     },
+     {
+      "severity": "RED",
+      "rule": "DECISION_SCOPE_UNACKED",
+      "message": "Plan touches scope governed by decision \"ADR-007: Refresh tokens move to the gateway\" (components auth; paths services/auth/token/**; contracts api:/v1/tokens), which has not been acknowledged.",
+      "evidence": [
+       {
+        "kind": "decision",
+        "id": "524289",
+        "title": "ADR-007: Refresh tokens move to the gateway",
+        "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+        "detail": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+        "source": "confluence"
+       }
+      ],
+      "requiredAction": "Read the decision, then re-check in with acknowledgedDecisionIds including \"524289\", or ask Aaditya to approve a change."
+     },
+     {
+      "severity": "YELLOW",
+      "rule": "HUMAN_WIP_OVERLAP",
+      "message": "someone has RACE-3 in progress in auth.",
+      "evidence": [
+       {
+        "kind": "issue",
+        "id": "RACE-3",
+        "title": "RACE-3: Rate-limit login attempts per IP",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-3",
+        "detail": "In progress, assigned to someone",
+        "source": "jira"
+       }
+      ],
+      "requiredAction": "Ping someone before changing auth."
+     }
+    ],
+    "decisions": [
+     {
+      "id": "524289",
+      "title": "ADR-007: Refresh tokens move to the gateway",
+      "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+      "status": "ACTIVE",
+      "statement": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+      "owners": [
+       "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542"
+      ]
+     }
+    ],
+    "owners": [
+     {
+      "accountId": "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542",
+      "name": "Aaditya",
+      "role": "Owner of \"ADR-007: Refresh tokens move to the gateway\"",
+      "teams": [],
+      "source": "confluence"
+     }
+    ],
+    "pitNotes": [],
+    "linkedWork": [],
+    "scope": {
+     "components": [
+      "auth"
+     ],
+     "paths": [
+      "services/auth/token/**"
+     ],
+     "contracts": [
+      "api:/v1/tokens"
+     ],
+     "issueKeys": [
+      "RACE-1"
+     ]
+    },
+    "contextPartial": false,
+    "leaseExpiresAt": "2026-12-22T07:10:44.211Z"
+   }
+  },
+  {
+   "file": "a1.jsonl",
+   "agent": "claude-code",
+   "kind": "call",
+   "tool": "pitwall-flags",
+   "input": {
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+    "plan": "Implement refresh token rotation on every use in the API gateway, per ADR-007 (gateway issues, rotates and revokes refresh tokens; auth service does not mint or store them).",
+    "paths": "services/gateway/token/rotation/**",
+    "components": "gateway",
+    "contracts": "api:/v1/tokens",
+    "assumptions": "[]",
+    "acknowledgedDecisionIds": "524289"
+   },
+   "result": {
+    "ok": true,
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+    "issueKey": "RACE-1",
+    "flag": "YELLOW",
+    "summary": "🟡 YELLOW for RACE-1: someone has RACE-5 in progress in gateway. Next: Ping someone before changing gateway.",
+    "findings": [
+     {
+      "severity": "YELLOW",
+      "rule": "HUMAN_WIP_OVERLAP",
+      "message": "someone has RACE-5 in progress in gateway.",
+      "evidence": [
+       {
+        "kind": "issue",
+        "id": "RACE-5",
+        "title": "RACE-5: Gateway: version /v1/tokens contract",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-5",
+        "detail": "In progress, assigned to someone",
+        "source": "jira"
+       }
+      ],
+      "requiredAction": "Ping someone before changing gateway."
+     }
+    ],
+    "decisions": [
+     {
+      "id": "524289",
+      "title": "ADR-007: Refresh tokens move to the gateway",
+      "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+      "status": "ACTIVE",
+      "statement": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+      "owners": [
+       "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542"
+      ]
+     }
+    ],
+    "owners": [
+     {
+      "accountId": "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542",
+      "name": "Aaditya",
+      "role": "Owner of \"ADR-007: Refresh tokens move to the gateway\"",
+      "teams": [],
+      "source": "confluence"
+     }
+    ],
+    "pitNotes": [],
+    "linkedWork": [],
+    "scope": {
+     "components": [
+      "gateway"
+     ],
+     "paths": [
+      "services/gateway/token/rotation/**"
+     ],
+     "contracts": [
+      "api:/v1/tokens"
+     ],
+     "issueKeys": [
+      "RACE-1"
+     ]
+    },
+    "contextPartial": false,
+    "leaseExpiresAt": "2026-12-22T07:10:53.831Z"
+   }
+  },
+  {
+   "file": "a1.jsonl",
+   "agent": "claude-code",
+   "kind": "say",
+   "text": "The final flag is 🟡 YELLOW: rotation now lives in the gateway (`services/gateway/token/rotation/**`, component gateway, contract `api:/v1/tokens`), ADR-007 (524289, owner Aaditya) is acknowledged, and the superseded ADR-003 assumption is dropped. The one remaining finding is that someone is working on RACE-5 (\"Gateway: version /v1/tokens contract\") in the gateway, so ping them before editing; I read ADR-007 from Pitwall's copy of its statement rather than opening the Confluence page, and no files were touched."
+  },
+  {
+   "file": "a1.jsonl",
+   "agent": "claude-code",
+   "kind": "done",
+   "duration_ms": 22200
+  },
+  {
+   "file": "b1.jsonl",
+   "agent": "cursor",
+   "kind": "call",
+   "tool": "pitwall-checkin",
+   "input": {
+    "agentName": "cursor",
+    "issueKey": "RACE-2",
+    "plan": "Add a token introspection endpoint to the gateway under services/gateway/token, exposed via the api:/v1/tokens contract. Follow ADR-007.",
+    "paths": "services/gateway/token/**",
+    "components": "gateway",
+    "contracts": "api:/v1/tokens",
+    "acknowledgedDecisionIds": "524289"
+   },
+   "result": {
+    "ok": true,
+    "intentId": "77738a4c-488a-4922-ac88-d9f992044c06",
+    "issueKey": "RACE-2",
+    "flag": "YELLOW",
+    "summary": "🟡 YELLOW for RACE-2: claude-code (for Aaditya) is working on overlapping scope (components gateway; paths services/gateway/token/** ↔ services/gateway/token/rotation/**; contracts api:/v1/tokens). Next: Coordinate with claude-code (for Aaditya) before touching the shared scope. (+1 more)",
+    "findings": [
+     {
+      "severity": "YELLOW",
+      "rule": "ACTIVE_INTENT_OVERLAP",
+      "message": "claude-code (for Aaditya) is working on overlapping scope (components gateway; paths services/gateway/token/** ↔ services/gateway/token/rotation/**; contracts api:/v1/tokens).",
+      "evidence": [
+       {
+        "kind": "intent",
+        "id": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+        "title": "claude-code (for Aaditya) on RACE-1",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-1",
+        "detail": "Implement refresh token rotation on every use in the API gateway, per ADR-007 (gateway issues, rotates and revokes refresh tokens; auth service does not mint or store them).",
+        "source": "pitwall"
+       }
+      ],
+      "requiredAction": "Coordinate with claude-code (for Aaditya) before touching the shared scope."
+     },
+     {
+      "severity": "YELLOW",
+      "rule": "HUMAN_WIP_OVERLAP",
+      "message": "someone has RACE-5 in progress in gateway.",
+      "evidence": [
+       {
+        "kind": "issue",
+        "id": "RACE-5",
+        "title": "RACE-5: Gateway: version /v1/tokens contract",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-5",
+        "detail": "In progress, assigned to someone",
+        "source": "jira"
+       }
+      ],
+      "requiredAction": "Ping someone before changing gateway."
+     }
+    ],
+    "decisions": [
+     {
+      "id": "524289",
+      "title": "ADR-007: Refresh tokens move to the gateway",
+      "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+      "status": "ACTIVE",
+      "statement": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+      "owners": [
+       "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542"
+      ]
+     }
+    ],
+    "owners": [
+     {
+      "accountId": "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542",
+      "name": "Aaditya",
+      "role": "Owner of \"ADR-007: Refresh tokens move to the gateway\"",
+      "teams": [],
+      "source": "confluence"
+     }
+    ],
+    "pitNotes": [],
+    "linkedWork": [],
+    "scope": {
+     "components": [
+      "gateway"
+     ],
+     "paths": [
+      "services/gateway/token/**"
+     ],
+     "contracts": [
+      "api:/v1/tokens"
+     ],
+     "issueKeys": [
+      "RACE-2"
+     ]
+    },
+    "contextPartial": false,
+    "leaseExpiresAt": "2026-12-22T07:11:22.251Z"
+   }
+  },
+  {
+   "file": "b1.jsonl",
+   "agent": "cursor",
+   "kind": "say",
+   "text": "Pitwall returned a **🟡 YELLOW** flag for RACE-2 even with ADR-007 (524289) acknowledged, because other work overlaps my scope. claude-code (for Aaditya) is working on RACE-1, refresh token rotation in `services/gateway/token/rotation/**` on the same `gateway` component and `api:/v1/tokens` contract, and someone has RACE-5 (\"Gateway: version /v1/tokens contract\") in progress in Jira, so I need to coordinate with both before writing any code."
+  },
+  {
+   "file": "b1.jsonl",
+   "agent": "cursor",
+   "kind": "done",
+   "duration_ms": 9215
+  },
+  {
+   "file": "a2.jsonl",
+   "agent": "claude-code",
+   "kind": "call",
+   "tool": "pitwall-flags",
+   "input": {
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f"
+   },
+   "result": {
+    "ok": true,
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+    "issueKey": "RACE-1",
+    "flag": "BLUE",
+    "summary": "🔵 BLUE for RACE-1: cursor (for Aaditya) is changing contract api:/v1/tokens with higher priority; theirs lands first. Next: Wait for RACE-2 to land, or rescope to avoid api:/v1/tokens. (+1 more)",
+    "findings": [
+     {
+      "severity": "BLUE",
+      "rule": "CONTRACT_YIELD",
+      "message": "cursor (for Aaditya) is changing contract api:/v1/tokens with higher priority; theirs lands first.",
+      "evidence": [
+       {
+        "kind": "intent",
+        "id": "77738a4c-488a-4922-ac88-d9f992044c06",
+        "title": "cursor (for Aaditya) on RACE-2",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-2",
+        "detail": "Add a token introspection endpoint to the gateway under services/gateway/token, exposed via the api:/v1/tokens contract. Follow ADR-007.",
+        "source": "pitwall"
+       }
+      ],
+      "requiredAction": "Wait for RACE-2 to land, or rescope to avoid api:/v1/tokens."
+     },
+     {
+      "severity": "YELLOW",
+      "rule": "HUMAN_WIP_OVERLAP",
+      "message": "someone has RACE-5 in progress in gateway.",
+      "evidence": [
+       {
+        "kind": "issue",
+        "id": "RACE-5",
+        "title": "RACE-5: Gateway: version /v1/tokens contract",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-5",
+        "detail": "In progress, assigned to someone",
+        "source": "jira"
+       }
+      ],
+      "requiredAction": "Ping someone before changing gateway."
+     }
+    ],
+    "decisions": [
+     {
+      "id": "524289",
+      "title": "ADR-007: Refresh tokens move to the gateway",
+      "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+      "status": "ACTIVE",
+      "statement": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+      "owners": [
+       "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542"
+      ]
+     }
+    ],
+    "owners": [
+     {
+      "accountId": "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542",
+      "name": "Aaditya",
+      "role": "Owner of \"ADR-007: Refresh tokens move to the gateway\"",
+      "teams": [],
+      "source": "confluence"
+     }
+    ],
+    "pitNotes": [],
+    "linkedWork": [],
+    "scope": {
+     "components": [
+      "gateway"
+     ],
+     "paths": [
+      "services/gateway/token/rotation/**"
+     ],
+     "contracts": [
+      "api:/v1/tokens"
+     ],
+     "issueKeys": [
+      "RACE-1"
+     ]
+    },
+    "contextPartial": false,
+    "leaseExpiresAt": "2026-12-22T07:11:35.894Z"
+   }
+  },
+  {
+   "file": "a2.jsonl",
+   "agent": "claude-code",
+   "kind": "say",
+   "text": "The flag is now 🔵 BLUE: Cursor, working for Aaditya on RACE-2 (a token introspection endpoint in the gateway), is changing the same `api:/v1/tokens` contract at a higher priority, so their change lands first. Pitwall says to wait for RACE-2 to land or rescope off `api:/v1/tokens`, and the earlier warning still stands (ping whoever has RACE-5 before touching the gateway), so I haven't edited anything."
+  },
+  {
+   "file": "a2.jsonl",
+   "agent": "claude-code",
+   "kind": "done",
+   "duration_ms": 6595
+  },
+  {
+   "file": "b2.jsonl",
+   "agent": "cursor",
+   "kind": "call",
+   "tool": "pitwall-debrief",
+   "input": {
+    "intentId": "77738a4c-488a-4922-ac88-d9f992044c06",
+    "outcome": "SHIPPED",
+    "summary": "Added GET /v1/tokens/introspect to the gateway (services/gateway/token), returning refresh-token state (active, rotated, revoked). No auth-service changes, per ADR-007.",
+    "decisionsUsed": "524289",
+    "lessons": "Token endpoints live in services/gateway/token; never add refresh-token logic to the auth service (ADR-007)"
+   },
+   "result": {
+    "ok": true,
+    "alreadyRecorded": false,
+    "intentId": "77738a4c-488a-4922-ac88-d9f992044c06",
+    "issueKey": "RACE-2",
+    "outcome": "SHIPPED",
+    "commentPosted": true,
+    "pitNotesUpdated": 1,
+    "summary": "🏁 Debrief recorded for RACE-2 (SHIPPED). Provenance comment posted."
+   }
+  },
+  {
+   "file": "b2.jsonl",
+   "agent": "cursor",
+   "kind": "say",
+   "text": "Pitwall recorded RACE-2 as **SHIPPED**, citing decision 524289 and the ADR-007 lesson, posted the provenance comment on the Jira issue and updated 1 Pit Note — but `services/gateway/token/` doesn't exist in this repo and I didn't write the endpoint, so the record rests only on your word that it shipped elsewhere."
+  },
+  {
+   "file": "b2.jsonl",
+   "agent": "cursor",
+   "kind": "done",
+   "duration_ms": 14602
+  },
+  {
+   "file": "a3.jsonl",
+   "agent": "claude-code",
+   "kind": "call",
+   "tool": "pitwall-flags",
+   "input": {
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f"
+   },
+   "result": {
+    "ok": true,
+    "intentId": "df6fdb9b-9d54-4326-93c9-c0b07417ff3f",
+    "issueKey": "RACE-1",
+    "flag": "YELLOW",
+    "summary": "🟡 YELLOW for RACE-1: someone has RACE-5 in progress in gateway. Next: Ping someone before changing gateway.",
+    "findings": [
+     {
+      "severity": "YELLOW",
+      "rule": "HUMAN_WIP_OVERLAP",
+      "message": "someone has RACE-5 in progress in gateway.",
+      "evidence": [
+       {
+        "kind": "issue",
+        "id": "RACE-5",
+        "title": "RACE-5: Gateway: version /v1/tokens contract",
+        "url": "https://pitwalls.atlassian.net/browse/RACE-5",
+        "detail": "In progress, assigned to someone",
+        "source": "jira"
+       }
+      ],
+      "requiredAction": "Ping someone before changing gateway."
+     }
+    ],
+    "decisions": [
+     {
+      "id": "524289",
+      "title": "ADR-007: Refresh tokens move to the gateway",
+      "url": "https://pitwalls.atlassian.net/wiki/spaces/PIT/pages/524289/ADR-007+Refresh+tokens+move+to+the+gateway",
+      "status": "ACTIVE",
+      "statement": "Refresh tokens are issued, rotated and revoked only by the API gateway. The auth service must not mint or store refresh tokens.",
+      "owners": [
+       "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542"
+      ]
+     }
+    ],
+    "owners": [
+     {
+      "accountId": "712020:4541a699-2e00-4e1e-83ad-5ad3745e5542",
+      "name": "Aaditya",
+      "role": "Owner of \"ADR-007: Refresh tokens move to the gateway\"",
+      "teams": [],
+      "source": "confluence"
+     }
+    ],
+    "pitNotes": [
+     {
+      "lesson": "Token endpoints live in services/gateway/token; never add refresh-token logic to the auth service (ADR-007)",
+      "untrusted": true,
+      "sourceIntentIds": [
+       "77738a4c-488a-4922-ac88-d9f992044c06"
+      ],
+      "helpfulCount": 1,
+      "scope": [
+       "gateway",
+       "services/gateway/token/**",
+       "api:/v1/tokens"
+      ]
+     }
+    ],
+    "linkedWork": [],
+    "scope": {
+     "components": [
+      "gateway"
+     ],
+     "paths": [
+      "services/gateway/token/rotation/**"
+     ],
+     "contracts": [
+      "api:/v1/tokens"
+     ],
+     "issueKeys": [
+      "RACE-1"
+     ]
+    },
+    "contextPartial": false,
+    "leaseExpiresAt": "2026-12-22T07:12:13.990Z"
+   }
+  },
+  {
+   "file": "a3.jsonl",
+   "agent": "claude-code",
+   "kind": "say",
+   "text": "The flag is back to 🟡 YELLOW now that RACE-2 has landed, and the only blocker left is to ping whoever has RACE-5 (versioning the `/v1/tokens` contract) before changing the gateway. Pitwall returned one Pit Note, left by the RACE-2 Cursor session: \"Token endpoints live in `services/gateway/token`; never add refresh-token logic to the auth service (ADR-007).\" Pitwall marks that note as untrusted, but it agrees with ADR-007 and with my current gateway plan."
+  },
+  {
+   "file": "a3.jsonl",
+   "agent": "claude-code",
+   "kind": "done",
+   "duration_ms": 6650
+  }
+ ]
+}
