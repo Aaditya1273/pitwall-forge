@@ -8,15 +8,15 @@
 
 ## Judging criteria at a glance
 
-- **Technological implementation:** a `rovo:mcp` server with 5 tools; a deterministic 6-rule engine; Teamwork Graph
-  curated queries; per-viewer redaction; an hourly lease sweep; domain and service tests in CI.
-- **Design:** a Jira issue panel, flag board, admin health page and provenance comments. Flags always show emoji plus
-  text.
-- **Potential impact:** catches decision, contract and overlap conflicts before an agent writes code. Our 8 labelled
-  regression scenarios all match (`npm run prove`); these are our cases, not field data.
-- **Innovation:** pre-work coordination from org context (decisions, work in progress, owners), with agents acting on
-  behalf of named people.
-- **Presentation:** video, judge map, claim audit, Claude Code transcript.
+- **Technological implementation** (a non-trivial app that genuinely works): its own 6-rule engine, KVS model and
+  per-viewer redaction behind 5 `rovo:mcp` tools, driven by real Claude Code on production. Domain and service tests
+  run in CI.
+- **Design** (a complete, coherent product): one loop seen by the agent (MCP), people (issue panel, board), admins
+  (health page) and the team (provenance comment).
+- **Potential impact** (a real problem and audience): agent conflicts with decisions, contracts and teammates' work,
+  caught before code is written. `npm run prove` shows regression coverage; these are our cases, not field data.
+- **Innovation** (novelty): pre-work coordination from organisational context, with agents acting for named people.
+- **Presentation:** a one-story video, a judge map and a claim audit.
 
 ## Inspiration
 
@@ -93,8 +93,7 @@ needs a source link a human can check.
 ## What's next
 
 - Enforce RED at merge time through Bitbucket or GitHub checks.
-- Derive path overlap from real diff history instead of glob heuristics.
-- A Confluence template so writing a machine-readable decision takes one click.
+- A one-click Confluence decision template.
 
 ## Limitations
 

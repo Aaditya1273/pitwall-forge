@@ -3,9 +3,18 @@
 Where to verify each Codegeist criterion. Every bullet ends with a pointer. The full claim-by-claim audit is in
 [docs/judging/CLAIMS.md](docs/judging/CLAIMS.md).
 
+Stage Two has five criteria worth 20% each. Under each heading we quote what judges look for, give a one-line answer,
+and then the evidence.
+
 **Fastest check (no Atlassian site needed):** `npm ci && npm run prove` → [docs/judging/PROOF.md](docs/judging/PROOF.md).
 
 ## 1. Technological implementation
+
+> **Judges look for:** a non-trivial app that genuinely works, not a shallow wrapper.
+>
+> **Our answer:** Pitwall has its own deterministic coordination engine, storage model and permission layer behind 5 MCP
+> tools, and it was driven end to end by real Claude Code on production. It does not wrap an LLM or another API.
+
 
 - `rovo:mcp` server with 5 tools (`pitwall-checkin`, `-flags`, `-debrief`, `-context`, `-release`), each a typed Forge
   `action` whose input is validated with zod. → `manifest.yml:2-10`, `manifest.yml:26-102`, `src/service.ts` (`CheckinInput`, `FlagsInput`, `DebriefInput`)
@@ -25,6 +34,12 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 
 ## 2. Design
 
+> **Judges look for:** a complete, coherent product.
+>
+> **Our answer:** one loop (check in → flag → act → debrief → Pit Note) seen from every side: the agent over MCP,
+> people in the issue panel and board, admins in the health page, and the team in the provenance comment.
+
+
 - Issue panel: check-ins with flag pills (emoji **and** text, never colour alone), governing decisions linked to
   Confluence, owners, Pit Notes and the provenance timeline. → [img/issue-panel.png](docs/judging/img/issue-panel.png), `src/frontend/issue-panel.tsx`
 - Debriefs post a provenance comment, an ADF panel coloured by outcome, with the flag chain and the decisions relied on.
@@ -38,6 +53,12 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 
 ## 3. Potential impact
 
+> **Judges look for:** a credible case for a real problem and audience.
+>
+> **Our answer:** teams running coding agents on a shared Jira backlog hit decision, contract and overlap conflicts
+> that today surface at review. Pitwall surfaces them before code is written, inside tools those teams already use.
+
+
 - The problem: parallel coding agents each pass their own checks and then collide on shared code, contracts and team
   decisions. Declaring scope up front is what fixes it in the NP-Bench study. → [research.md](docs/submission/research.md) (arXiv 2610.07261)
 - The trust gap: 46% of developers said they don't trust AI output accuracy (Stack Overflow 2025). → [research.md](docs/submission/research.md)
@@ -48,6 +69,12 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
   the "no coordination" baseline is 0 by construction, and the cases are ours. → [PROOF.md](docs/judging/PROOF.md)
 
 ## 4. Innovation
+
+> **Judges look for:** novelty.
+>
+> **Our answer:** coordination happens before the edit, from organisational context (decisions, owners, work in
+> progress), with agents accountable to a named person. File-level locks and audit logs can't do this.
+
 
 - Coordination happens **before** the edit and uses org context: Confluence decisions, Jira work in progress,
   Teamwork Graph owners and teams, and other live check-ins. Tools that only look at files can't see decisions, and
@@ -64,6 +91,11 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
   arXiv 2606.04990. → `src/domain/types.ts` `Evidence`
 
 ## 5. Presentation
+
+> **Judges look for:** how clear the video and pitch are.
+>
+> **Our answer:** a video that follows one story beat by beat, a pitch where every claim is checkable, and this map.
+
 
 - Demo video (≤ 4:30), linked on the Devpost page. Beats: problem 0:00 · ADR in Confluence 0:20 · RED 0:45 ·
   rescope to YELLOW 1:25 · second agent 1:55 · BLUE 2:25 · debrief and provenance 2:50 · Pit Note 3:20 · Jira panel and
