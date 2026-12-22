@@ -28,7 +28,7 @@ const App = () => {
     <Stack space="space.200">
       <Inline space="space.100" alignBlock="center">
         {worst ? <FlagPill flag={worst} /> : <Text>No active check-ins</Text>}
-        <Text size="small">{d.activeCheckins.length} active</Text>
+        {worst ? <Text size="small">{d.activeCheckins.length} active</Text> : null}
       </Inline>
       <PartialNote partial={d.contextPartial} />
 
