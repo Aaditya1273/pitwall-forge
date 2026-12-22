@@ -16,14 +16,14 @@
   pre-work check), with 0 false flags. Reproduce with `npm run prove`.
 - **Innovation:** pre-work coordination from org context (decisions, work in progress, owners) for humans and agents
   alike.
-- **Presentation:** a demo video, a judge map with file pointers, a claim audit, and a real Claude Code transcript.
+- **Presentation:** demo video, judge map, claim audit, real Claude Code transcript.
 
 ## Inspiration
 
 Coding agents can't see each other, the team's decisions, or the human work in progress next to them. Research on
 parallel coding agents (arXiv 2610.07261) shows agents that each pass their own tests and still fail together, and
 that declaring scope up front fixes it. The Stack Overflow 2025 survey found 46% of developers don't trust the
-accuracy of AI output. A pit wall sees the whole track and shows flags; we built that for Jira.
+accuracy of AI output. A pit wall sees the whole track and shows flags.
 
 ## What it does
 
@@ -40,9 +40,9 @@ a `requiredAction`:
 `pitwall-flags` re-evaluates after the agent rescopes or acknowledges a decision, and `pitwall-release` drops a
 check-in. `pitwall-debrief` posts a provenance comment on the issue (actor, on whose behalf, plan, flag chain,
 decisions relied on, lessons). The lessons are curated into **Pit Notes**, which the next agent in that scope
-receives. `pitwall-context` is a read-only view of all of this.
+receives.
 
-People see the same data in Jira: an issue panel, a RED/BLUE/YELLOW/GREEN board, and an admin page with health checks.
+People see the same data in Jira: issue panel, flag board, admin health page.
 
 ## How we built it
 
@@ -56,7 +56,7 @@ People see the same data in Jira: an issue panel, a RED/BLUE/YELLOW/GREEN board,
   - `jiraWorkItemHierarchy` (`PARENT`, `BLOCKED_BY`) returns parent and blocker issues.
   - `atlassianUserInTeams` returns decision owners' teams.
 
-  Any failed source degrades to `contextPartial: true` instead of an error.
+  Failures degrade to `contextPartial: true`.
 - **Confluence:** decisions are pages labelled `pitwall-decision` with a two-column table (Decision, Status, Owners,
   Components, Paths, Contracts), found by CQL.
 - **Security:** every call is `api.asUser()`. Check-ins on issues you can't view are redacted, including their keys in
@@ -95,7 +95,6 @@ needs a source link a human can check.
 - Enforce RED at merge time through Bitbucket or GitHub checks.
 - Derive path overlap from real diff history instead of glob heuristics.
 - A Confluence template so writing a machine-readable decision takes one click.
-- Remove the two unused graph scopes.
 
 ## Limitations
 
