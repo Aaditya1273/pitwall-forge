@@ -1,21 +1,26 @@
-# Demo video script (target 4:15, max 4:30)
+# Demo video script (target 2:50, hard stop 3:00)
 
-Screen: split between a terminal (Claude Code) and Jira/Confluence in the browser. Site: the RACE demo project.
+Judges may stop watching at 3:00, and AI screeners score the spoken transcript. So every key point below is **said
+aloud**, Atlassian product names are spoken when they act, and the product is working on screen within 15 seconds.
+That comes to about 390 words at roughly 140 words per minute. Upload captions (.srt) with the video so the transcript
+is exact.
 
-| Time | Screen | Voiceover |
-|---|---|---|
-| 0:00–0:20 | Title card "Pitwall"; then the Jira RACE board with several issues | "Your team now has more coding agents than engineers. They can't see each other, your decisions, or your in-flight work. Pitwall is race control for people and agents in Jira." |
-| 0:20–0:45 | Confluence ADR-007 page: decision table, Status Active, label `pitwall-decision` | "Decisions live where they already do, in Confluence. This ADR says refresh tokens belong to the gateway. Pitwall reads it as structured scope: components, paths, contracts." |
-| 0:45–1:25 | Claude Code: user asks to implement token rotation for RACE-1; the agent calls `pitwall-checkin` with auth paths → 🔴 RED with the ADR-007 finding and `requiredAction` | "Before touching code, Claude Code checks in over Atlassian's MCP gateway. Its plan puts rotation in the auth service, which contradicts ADR-007, so the flag is red. The response includes the decision, its owner, and exactly what to do next." |
-| 1:25–1:55 | The agent rescopes to `services/gateway/token/rotation/**`, calls `pitwall-flags` with the ack → 🟡 YELLOW (RACE-5 in progress) | "The agent reads the decision, moves the work to the gateway and acknowledges it. Red clears. It's yellow now because a teammate has RACE-5 in progress in the gateway." |
-| 1:55–2:25 | Second terminal: agent `cursor` checks in on RACE-2 (High) on the same contract → 🟡 sees claude-code | "A second agent picks up RACE-2 on the same token contract. It immediately sees Claude Code working next to it." |
-| 2:25–2:50 | Claude Code re-evaluates → 🔵 BLUE CONTRACT_YIELD | "And Claude Code gets blue: RACE-2 has higher priority on `/v1/tokens`, so it lands first. That's a scheduling decision, made before anyone writes conflicting code." |
-| 2:50–3:20 | cursor calls `pitwall-debrief` (SHIPPED, lesson); cut to RACE-2 in Jira showing the green provenance panel | "When cursor ships, it debriefs. Pitwall posts a provenance comment on the issue: who did it, on whose behalf, the flag chain, the decisions it relied on, and the lesson." |
-| 3:20–3:40 | Claude Code re-evaluates → BLUE clears, Pit Note returned | "Blue clears. And the lesson comes straight back to Claude Code as a Pit Note: team memory that builds up, not a wiki nobody reads." |
-| 3:40–4:00 | Jira: Pitwall issue panel on RACE-1 (⊞ Apps → Pitwall), then the Pitwall board lanes | "Humans see the same thing in Jira: an issue panel with decisions, owners via Teamwork Graph, notes and provenance, and a board of everything flagged." |
-| 4:00–4:15 | Terminal: `npm run prove` output, then `docs/judging/PROOF.md` table | "And you can check the engine yourself without a site: `npm run prove` replays eight labelled scenarios, including one known miss, through the real rules and fails CI if any flag changes." |
-| 4:15–4:25 | Closing card: "Deterministic · permission-aware · no egress · Forge + Rovo MCP + Teamwork Graph" | "Pitwall. Every agent checks in, every flag has evidence, every change has provenance." |
+**Setup.** Record against the **production** install on pitwalls (tool names have no `_development` suffix), with
+RACE-1 clean. Turn off Brave Shields or other ad blockers. Use no background music over speech.
 
-Recording notes: run `scripts/seed-demo.mjs` first, and release or debrief old intents so the board starts clean.
-Production tools have no `_development` suffix, so record against the production install. Turn off Brave Shields
-or ad blockers.
+| Time | Criterion | Screen | Say (transcript) |
+| --- | --- | --- | --- |
+| 0:00–0:15 | Problem | Claude Code terminal: the agent calls `pitwall-checkin` for RACE-1, and the 🔴 RED result appears | "This is Claude Code about to change refresh-token code for a Jira issue. Before it writes a line, it checks in with Pitwall, and gets a red flag." |
+| 0:15–0:35 | Problem / impact | Confluence ADR-007 page, then the RED finding text | "Why red? Last month the team decided, in Confluence, that refresh tokens belong to the gateway. The agent didn't know. Agents can't see each other, your decisions, or your teammates' work in progress. Today you find out at code review." |
+| 0:35–0:50 | Promise | Title card: "Pitwall: race control for humans and AI agents in Jira" | "Pitwall is an Atlassian Forge app. Agents check in over the Rovo MCP server before they edit, and get a flag with evidence and a next step." |
+| 0:50–1:20 | Tech | Agent rescopes to the gateway and calls `pitwall-flags` with the ADR-007 acknowledgement → 🟡 YELLOW | "The agent reads the decision, moves the work to the gateway, and acknowledges it. Red clears. Yellow now, because a teammate has RACE-5 in progress there. Pitwall read that from Jira." |
+| 1:20–1:45 | Tech / innovation | Second terminal: `cursor` checks in on RACE-2 (High priority), then Claude Code re-checks → 🔵 BLUE | "A second agent, Cursor, picks up a higher-priority issue on the same token contract. Claude Code gets blue: yield, theirs lands first. That ordering is decided before anyone writes conflicting code." |
+| 1:45–2:10 | Design | Cursor runs `pitwall-debrief`; cut to RACE-2 in Jira with the green provenance comment; back to Claude Code, where the Pit Note is returned | "When Cursor ships, it debriefs. Pitwall posts a provenance comment on the Jira issue: who, on whose behalf, the flag chain, and the decision relied on. The lesson comes back to the next agent as a Pit Note." |
+| 2:10–2:30 | Design | Jira issue panel with a RED check-in (⊞ → Pitwall), then the Pitwall board | "People see the same thing in Jira: the issue panel with decisions, owners and provenance, and a board of everything flagged. Data comes from Jira, Confluence and the Teamwork Graph, always as the signed-in user." |
+| 2:30–2:50 | Proof | Terminal: `npm run prove`; JUDGES.md table | "Flags are deterministic, with no LLM in the loop and no data leaving Atlassian. Run npm run prove to replay eight labelled scenarios, including one known miss. Every claim has a file and a command in JUDGES.md." |
+| 2:50–3:00 | Close | Repo URL and install link | "Pitwall. Check in before you collide." |
+
+## Captions
+
+After recording, export captions from the final cut (YouTube auto-captions, corrected by hand) and upload them as
+`.srt`. Keep the spoken words identical to the table, because the Devpost story reuses these sentences.

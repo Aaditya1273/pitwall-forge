@@ -124,9 +124,10 @@ The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs
 > **Our answer:** a video that follows one story beat by beat, a pitch where every claim is checkable, and this map.
 
 
-- Demo video (≤ 4:30), linked on the Devpost page. Beats: problem 0:00 · ADR in Confluence 0:20 · RED 0:45 ·
-  rescope to YELLOW 1:25 · second agent 1:55 · BLUE 2:25 · debrief and provenance 2:50 · Pit Note 3:20 · Jira panel and
-  board 3:40 · `npm run prove` 4:00. → [video-script.md](docs/submission/video-script.md)
+- Demo video (2:50, under the 3:00 cut-off), linked on the Devpost page. Every key point is spoken: RED from a
+  Confluence decision 0:00 · problem 0:15 · what Pitwall is 0:35 · rescope to YELLOW 0:50 · second agent and BLUE 1:20 ·
+  debrief, provenance and Pit Note 1:45 · Jira panel and board 2:10 · `npm run prove` 2:30.
+  → [video-script.md](docs/submission/video-script.md)
 - Transcript of the real Claude Code run, including the two bugs it found. → [docs/e2e-claude-code.md](docs/e2e-claude-code.md)
 
 ## How Pitwall meets the Codegeist requirements
