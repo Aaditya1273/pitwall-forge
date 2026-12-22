@@ -12,7 +12,8 @@ Chapters
 0:00 Claude Code gets a RED flag
 0:08 The problem: agents can't see decisions, teammates or each other
 0:24 Pitwall
-0:30 RED: evidence and the next step
+0:28 Connected over the Rovo MCP server
+0:34 RED: evidence and the next step
 0:44 Acknowledge and rescope: YELLOW
 0:56 A second agent session sees the first
 1:08 BLUE: yield on a shared API contract
