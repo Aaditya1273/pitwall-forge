@@ -8,6 +8,32 @@ and then the evidence.
 
 **Fastest check (no Atlassian site needed):** `npm ci && npm run prove` → [docs/judging/PROOF.md](docs/judging/PROOF.md).
 
+## Verify in 5 minutes: claim → code → command
+
+Every command runs from a fresh clone after `npm ci`, with no Atlassian account and no keys. Results were checked on
+2026-12-22 against `master`.
+
+| # | Claim | Code | Verify | Status |
+| --- | --- | --- | --- | --- |
+| 1 | `rovo:mcp` server exposes 5 tools | `manifest.yml` `pitwall-mcp` | `grep -A8 "rovo:mcp" manifest.yml` → checkin, flags, debrief, context, release | Verified |
+| 2 | 7 Forge `action` modules back the tools and the Rovo agent | `manifest.yml` `action:`; `src/index.ts:44-50` | `sed -n '/^  action:/,/jira:issuePanel/p' manifest.yml \| grep -c "key: pitwall-"` → 7 | Verified |
+| 3 | Deterministic flag engine, 6 rules, no I/O | `src/domain/rules.ts` `evaluate` | `npx vitest run test/domain.test.ts` → 40 passed | Verified |
+| 4 | Labelled scenarios match through the real engine | `scripts/prove.ts` | `npm run prove` → 8/8 match, 8/9 conflicts flagged (1 known miss), 0 false flags | Verified |
+| 5 | Confluence decision pages parsed from a two-column table | `src/domain/decisionParser.ts` `parseDecisionPage` | `npx vitest run test/decisionParser.test.ts` → 5 passed | Verified |
+| 6 | Teamwork Graph curated queries (dev artifacts, hierarchy, teams) as the user | `src/data/twg.ts` `issueGraph`, `teamsFor` | `grep -nE "requestTeamworkGraph\|jiraWorkItem\|atlassianUserInTeams" src/data/twg.ts` | Verified in code; live RED with `contextPartial: false` on production ([e2e](docs/e2e-claude-code.md)) |
+| 7 | Every product call runs as the user | `src/data/*.ts` `api.asUser()` | `grep -rn "asApp" src` → no matches | Verified |
+| 8 | Per-viewer redaction on every read | `src/service.ts` `redactEvidence`, `redactFor` | `npx vitest run -t "permission redaction"` → 3 passed; `npx vitest run -t "issue panel redacts"` → 1 passed | Verified with fakes; not tested live with a second user |
+| 9 | Only the owner can change a check-in | `src/service.ts` `requireOwnIntent` | `npx vitest run -t "only the owner"` → 1 passed | Verified |
+| 10 | Debrief is idempotent and posts one provenance comment | `src/service.ts` `debrief`; `src/domain/provenance.ts` | `npx vitest run -t "debrief is idempotent"` → 1 passed; screenshot [provenance-comment.png](docs/judging/img/provenance-comment.png) | Verified |
+| 11 | Hourly lease sweep | `manifest.yml` `scheduledTrigger`; `src/service.ts` `sweepExpired` | `grep -n "interval: hour" manifest.yml`; `npx vitest run -t "lease sweep"` → 1 passed | Verified; `sweep.ok` in production logs |
+| 12 | Pit Notes curated incrementally (Jaccard ≥ 0.6) | `src/domain/pitnotes.ts` `curate` | `npx vitest run -t "pit notes"` → 6 passed | Verified |
+| 13 | No external egress and no LLM calls | `manifest.yml` (no `permissions.external`) | `grep -rnE "fetch\(\|@forge/llm" src package.json` → no matches | Verified |
+| 14 | Real Claude Code drove the flow on a live site | n/a (live run) | [docs/e2e-claude-code.md](docs/e2e-claude-code.md); [issue-panel-red.png](docs/judging/img/issue-panel-red.png), [board-red.png](docs/judging/img/board-red.png) | Verified on development and production |
+| 15 | Installs from the share link on a fresh site | n/a (live) | [board-clean-site.png](docs/judging/img/board-clean-site.png), [admin-health.png](docs/judging/img/admin-health.png) | Verified on pitwall-judge.atlassian.net |
+| 16 | Race Engineer Rovo agent | `manifest.yml` `rovo:agent`; `prompts/race-engineer.txt` | `grep -A12 "rovo:agent" manifest.yml` | **Partial**: declared and lints clean, not run live (Jira Free has no Rovo) |
+
+The full audit, including claims we removed, is in [docs/judging/CLAIMS.md](docs/judging/CLAIMS.md).
+
 ## 1. Technological implementation
 
 > **Judges look for:** a non-trivial app that genuinely works, not a shallow wrapper.
