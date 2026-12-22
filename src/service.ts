@@ -462,7 +462,7 @@ export const standup = async (raw: unknown) => {
   return { ok: true as const, projectKey, since: dayAgo, people: [...people.values()] };
 };
 
-/** Scheduled: marks ACTIVE intents with lapsed leases as EXPIRED. */
+/** Hourly lease sweep (scheduledTrigger): marks ACTIVE intents with lapsed leases as EXPIRED. */
 export const sweepExpired = async (): Promise<number> => {
   const now = nowIso();
   const stale = (await store.allActiveIntents()).filter((i) => i.leaseExpiresAt <= now);

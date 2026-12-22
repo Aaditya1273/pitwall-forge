@@ -1,3 +1,7 @@
+/**
+ * Deterministic flag engine: six rules over a check-in and its org context, as a pure function with no I/O and
+ * no LLM, so every flag is reproducible (see scripts/prove.ts). Severity order: RED > BLUE > YELLOW > GREEN.
+ */
 import { describeOverlap, hasOverlap, overlap } from './scope';
 import { maxSeverity, rank } from './severity';
 import type { Decision, Evidence, FlagFinding, FlagReport, Intent, WorkInProgress } from './types';
