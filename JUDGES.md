@@ -1,0 +1,83 @@
+# Judge map
+
+Where to verify each Codegeist criterion. Every bullet ends with a pointer. The full claim-by-claim audit is in
+[docs/judging/CLAIMS.md](docs/judging/CLAIMS.md).
+
+**Fastest check (no Atlassian site needed):** `npm ci && npm run prove` → [docs/judging/PROOF.md](docs/judging/PROOF.md).
+
+## 1. Technological implementation
+
+- `rovo:mcp` server with 5 tools (`pitwall-checkin`, `-flags`, `-debrief`, `-context`, `-release`), each a typed Forge
+  `action` whose input is validated with zod. → `manifest.yml:2-10`, `manifest.yml:26-102`, `src/service.ts` (`CheckinInput`, `FlagsInput`, `DebriefInput`)
+- A deterministic flag engine: 6 rules in a pure function with no I/O and no LLM. 7 labelled scenarios match exactly,
+  and CI regenerates the table. → `src/domain/rules.ts`, `scripts/prove.ts`, [PROOF.md](docs/judging/PROOF.md)
+- Teamwork Graph **curated** queries (`jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy`,
+  `atlassianUserInTeams`) run `asUser`. Jira REST supplies parent and link keys, and every source degrades to
+  `contextPartial: true` instead of failing. → `src/data/twg.ts:36-71`, `src/data/jira.ts:50`, `src/service.ts:170`
+- Permission filtering: every call is `asUser`, check-ins on issues you can't view are redacted (including their keys in
+  message text), and mutating tools are limited to the owner. → `src/service.ts:86-118`, test `permission redaction` in `test/pure.test.ts`
+- Operations: an hourly lease sweep (seen in production logs), retries with Retry-After, structured logs with
+  correlation ids, 64 unit tests and CI. → `manifest.yml:126-129`, `src/data/http.ts`, `.github/workflows/ci.yml`
+
+## 2. Design
+
+- Issue panel: check-ins with flag pills (emoji **and** text, never colour alone), governing decisions linked to
+  Confluence, owners, Pit Notes and the provenance timeline. → [img/issue-panel.png](docs/judging/img/issue-panel.png), `src/frontend/issue-panel.tsx`
+- Debriefs post a provenance comment, an ADF panel coloured by outcome, with the flag chain and the decisions relied on.
+  → [img/provenance-comment.png](docs/judging/img/provenance-comment.png), `src/domain/provenance.ts`
+- Board with RED/BLUE/YELLOW/GREEN lanes per project, auto-refresh, and an explicit empty state ("No debriefs yet
+  today"). → [img/board-clean-site.png](docs/judging/img/board-clean-site.png), `src/frontend/board.tsx`
+- Admin page: settings, copy-paste MCP setup, and a health check that states which source is unreachable and why.
+  → [img/admin-health.png](docs/judging/img/admin-health.png), `src/frontend/admin.tsx`
+- Agent-facing design: every finding has a `requiredAction`, responses are capped (8 findings, 3 evidence items,
+  240-character details), and errors are typed with a hint. → `src/service.ts:133-140`, `src/util/errors.ts`
+
+## 3. Potential impact
+
+- The problem: parallel coding agents each pass their own checks and then collide on shared code, contracts and team
+  decisions. Declaring scope up front is what fixes it in the NP-Bench study. → [research.md](docs/submission/research.md) (arXiv 2610.07261)
+- The trust gap: 46% of developers said they don't trust AI output accuracy (Stack Overflow 2025). → [research.md](docs/submission/research.md)
+- Who it's for: teams running Claude Code, Cursor or Copilot against a shared Jira backlog with Confluence decisions.
+  Nothing new to adopt beyond one check-in call. → [integrations/claude-code/AGENTS.md](integrations/claude-code/AGENTS.md)
+- Measured on our labelled scenarios: 8 of 8 conflict findings surfaced before work starts (baseline without a
+  pre-work check: 0), with 0 false flags on 3 clean scenarios. These are our test cases, not field data.
+  → [PROOF.md](docs/judging/PROOF.md)
+
+## 4. Innovation
+
+- Coordination happens **before** the edit and uses org context: Confluence decisions, Jira work in progress,
+  Teamwork Graph owners and teams, and other live check-ins. Tools that only look at files can't see decisions, and
+  audit logs only help after the conflict. → `src/service.ts` `evaluateIntent`, [ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- The same flags cover humans and agents, with "on behalf of" accountability on every check-in and debrief.
+  → `src/domain/types.ts` `Actor`, `src/domain/provenance.ts`
+- The split is deterministic authority vs. probabilistic planning: the agent plans, Pitwall decides the flag
+  (after Claim Plane, arXiv 2607.21909). → [research.md](docs/submission/research.md)
+- Pit Notes: lessons curated incrementally (after ACE, arXiv 2510.04618). Near-duplicates (Jaccard ≥ 0.6) reinforce
+  an existing note instead of being added again. → `src/domain/pitnotes.ts:30`, tests `pit notes` in `test/pure.test.ts`
+- Provenance with typed evidence sources (confluence / jira / teamwork-graph / pitwall), after the provenance survey
+  arXiv 2606.04990. → `src/domain/types.ts` `Evidence`
+
+## 5. Presentation
+
+- Demo video (≤ 4:30), linked on the Devpost page. Beats: problem 0:00 · ADR in Confluence 0:20 · RED 0:45 ·
+  rescope to YELLOW 1:25 · second agent 1:55 · BLUE 2:25 · debrief and provenance 2:50 · Pit Note 3:20 · Jira panel and
+  board 3:40 · `npm run prove` 4:00. → [video-script.md](docs/submission/video-script.md)
+- Transcript of the real Claude Code run, including the two bugs it found. → [docs/e2e-claude-code.md](docs/e2e-claude-code.md)
+
+## How Pitwall meets the Codegeist requirements
+
+| Requirement | Where |
+| --- | --- |
+| Built on Forge | `manifest.yml` (no remotes, no egress); `nodejs26.x` runtime |
+| Uses Jira, Confluence, Rovo and Teamwork Graph | Jira REST + UI modules; Confluence decision pages; `rovo:mcp` + `rovo:agent`; `src/data/twg.ts` |
+| Category: Apps for Software Teams | Coordination of coding agents and developers on a Jira backlog |
+| Bonus track: Best app with Atlassian MCP | `rovo:mcp` module `pitwall-mcp`, driven by real Claude Code ([e2e](docs/e2e-claude-code.md)) |
+| Working install link and judge steps | [docs/INSTALL.md](docs/INSTALL.md); clean-site install verified on a fresh site |
+| New work in the submission period | `git log` (first commit 2026-12-21) |
+
+## Known limits (stated, not hidden)
+
+- The Race Engineer Rovo agent is declared but untested live: Jira Free has no Rovo. → [DECISIONS #10](docs/DECISIONS.md)
+- `rovo:mcp` and Teamwork Graph are Preview platform features.
+- Two requested graph scopes are currently unused. → [DECISIONS #11](docs/DECISIONS.md)
+- Permission redaction is unit-tested, not tested live with a second user. → [CLAIMS.md](docs/judging/CLAIMS.md)
