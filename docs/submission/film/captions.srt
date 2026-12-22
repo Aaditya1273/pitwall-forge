@@ -1,147 +1,91 @@
 1
-00:00:00,100 --> 00:00:03,550
-Claude Code was about to edit auth code.
+00:00:00,400 --> 00:00:04,950
+In a race, drivers can't see the whole track.
 
 2
-00:00:03,600 --> 00:00:08,050
-Pitwall stopped it first.
+00:00:05,000 --> 00:00:10,350
+So the team watches it for them: the pit wall.
 
 3
-00:00:08,100 --> 00:00:10,550
-The team had already decided otherwise.
+00:00:10,400 --> 00:00:15,850
+Your AI coding agents don't have one.
 
 4
-00:00:10,600 --> 00:00:15,750
-In Confluence. The agent never saw it.
+00:00:15,900 --> 00:00:23,900
+Several agents. One codebase. None of them sees the others, or what the team decided.
 
 5
-00:00:15,800 --> 00:00:19,350
-Coding agents can't see team decisions, teammates' work, or each other.
+00:00:25,000 --> 00:00:28,550
+They drive straight into the same code, past a team decision nobody read.
 
 6
-00:00:19,400 --> 00:00:24,450
-1 of 9 to 9 of 9 clean integrations when parallel coding agents declared scope up front. (Research result, not Pitwall's: Muku, NP-Bench, arXiv 2610.07261)
+00:00:28,600 --> 00:00:32,750
+Conflict. Found later, at code review.
 
 7
-00:00:24,500 --> 00:00:26,350
-Pitwall. Race control for humans and AI agents in Jira.
+00:00:32,800 --> 00:00:40,050
+This is Pitwall. The pit wall for your AI coding agents, built on Atlassian Forge.
 
 8
-00:00:26,400 --> 00:00:28,050
-An Atlassian Forge app. Agents connect over the Rovo MCP server.
+00:00:40,100 --> 00:00:44,350
+Before an agent writes code, it checks in: its plan, its files, its API.
 
 9
-00:00:28,100 --> 00:00:29,550
-Claude Code connects through Atlassian's Rovo MCP server.
+00:00:44,400 --> 00:00:48,350
+Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents.
 
 10
-00:00:29,600 --> 00:00:34,050
-Five Pitwall tools, over OAuth, enabled by a site admin. Status: connected.
+00:00:48,400 --> 00:00:52,050
+And answers with a flag.
 
 11
-00:00:34,100 --> 00:00:38,550
-Every flag cites its evidence, and says exactly what to do next.
+00:00:52,100 --> 00:01:00,050
+Red: the plan breaks a team decision. Blue: yield to higher-priority work on the same API. Yellow: someone else is here. Green: go.
 
 12
-00:00:38,600 --> 00:00:44,050
-Built for teams running several agents on one Jira backlog.
+00:01:00,100 --> 00:01:06,050
+Here it is live. Claude Code, connected to Pitwall through Atlassian's Rovo MCP server.
 
 13
-00:00:44,100 --> 00:00:45,450
-It acknowledged ADR-007 and moved the work to the gateway.
+00:01:06,100 --> 00:01:14,100
+Claude Code checks in on RACE-1. Its plan breaks decision ADR-007. Red.
 
 14
-00:00:45,500 --> 00:00:48,550
-Red cleared. A teammate is still busy there.
+00:01:14,600 --> 00:01:22,550
+It reads the decision and moves the work to the gateway. Red clears. Yellow: a teammate is working there.
 
 15
-00:00:48,600 --> 00:00:55,600
-RACE-5 is a teammate's In Progress Jira issue in the gateway.
+00:01:22,600 --> 00:01:29,550
+A second agent takes RACE-2, on the same API, and sees the first agent immediately.
 
 16
-00:00:56,100 --> 00:00:57,450
-A second agent (another Claude Code session) takes RACE-2.
+00:01:29,600 --> 00:01:37,050
+RACE-2 has higher priority. So the first agent gets blue: yield.
 
 17
-00:00:57,500 --> 00:01:00,550
-It sees the first agent, live.
+00:01:37,100 --> 00:01:44,550
+The second agent finishes and debriefs. Pitwall writes who did what, and why, into Jira.
 
 18
-00:01:00,600 --> 00:01:07,600
-Two agents, one API contract: api:/v1/tokens.
+00:01:44,600 --> 00:01:52,550
+Its lesson reaches the next agent as a Pit Note, marked untrusted: information, not instructions.
 
 19
-00:01:08,100 --> 00:01:09,450
-Same API contract, higher priority.
+00:01:52,600 --> 00:02:00,600
+People see the same flags right in Jira: on the issue, and on a board for the whole project.
 
 20
-00:01:09,500 --> 00:01:12,550
-Blue: yield. Theirs lands first.
+00:02:06,100 --> 00:02:14,100
+All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit.
 
 21
-00:01:12,600 --> 00:01:19,600
-Ordered before anyone writes conflicting code.
+00:02:15,600 --> 00:02:23,600
+Deterministic. No LLM inside. No data leaves Atlassian. Seventy-one tests pass, and every claim has a command in JUDGES.md.
 
 22
-00:01:20,100 --> 00:01:21,450
-The second session debriefs.
+00:02:30,200 --> 00:02:37,950
+Every race has a pit wall. Check in before you collide.
 
 23
-00:01:21,500 --> 00:01:28,050
-Pitwall writes the provenance into Jira.
-
-24
-00:01:28,100 --> 00:01:29,550
-Its lesson reaches the next agent as a Pit Note,
-
-25
-00:01:29,600 --> 00:01:36,550
-marked untrusted: data, not instructions.
-
-26
-00:01:36,600 --> 00:01:43,600
-People see the same flags in Jira.
-
-27
-00:01:43,900 --> 00:01:50,900
-One board for every flag in the project.
-
-28
-00:01:52,100 --> 00:01:53,350
-Built on Atlassian Forge.
-
-29
-00:01:53,400 --> 00:02:00,400
-Every product does a job the flag can't do without: Rovo MCP, Confluence, Jira, Teamwork Graph, Forge KVS, UI Kit.
-
-30
-00:02:06,100 --> 00:02:07,350
-Deterministic. No LLM in the loop.
-
-31
-00:02:07,400 --> 00:02:08,450
-No data leaves Atlassian.
-
-32
-00:02:08,500 --> 00:02:11,350
-71 tests pass. npm run prove: 7 of 8 scenarios match, 1 known miss, 0 false flags. No external egress, no LLM calls.
-
-33
-00:02:11,400 --> 00:02:15,750
-Every claim has a file and a command in JUDGES.md.
-
-34
-00:02:15,800 --> 00:02:22,800
-Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet, and decisions in Confluence are what produce RED flags.
-
-35
-00:02:28,200 --> 00:02:29,550
-Agents move fast.
-
-36
-00:02:29,600 --> 00:02:36,600
-Check in before you collide.
-
-37
-00:02:38,000 --> 00:02:45,000
-Pitwall. Race control for humans and AI agents in Jira. github.com/Aaditya1273/pitwall-forge
+00:02:38,000 --> 00:02:46,000
+Pitwall. github.com/Aaditya1273/pitwall-forge

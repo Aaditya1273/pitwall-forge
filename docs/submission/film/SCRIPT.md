@@ -1,51 +1,41 @@
-# Pitwall film: script and voice-over
+# Pitwall film: voice-over script (record this)
 
-**Length:** 2:52 (172 s), 1080p60, 120 BPM, 86 bars. Every line below is also burned in as on-screen narrator text
-and shipped as `captions.srt`, so AI judges get the exact words.
+**Film:** 2:51 at 1080p60. The chapters follow the soundtrack: the build starts at 0:15.75, the drop lands at 0:32.75
+on the Pitwall reveal, and the outro begins at about 2:32.
 
-**Voice-over (optional):** read each line at its time code. Use one take per chapter, in a quiet room, with the mic
-about 15 cm away. Then mix it in with the music ducked about 6 dB:
+**Recording:**
+- Speak each line at its time code, calm and confident, about 140 words a minute.
+- One take per row is fine; leave the silences between rows.
+- Use a quiet room with the mic about 15 cm away, peaking around −6 dB. Save it as `vo.wav`.
+
+**Mix (music ducked under your voice):**
 
 ```sh
-ffmpeg -i pitwall-film.mp4 -i vo.wav -filter_complex "[1:a]asplit[v1][v2];[0:a][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[m];[m][v2]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k pitwall-film-vo.mp4
+ffmpeg -i pitwall-film.mp4 -i vo.wav -filter_complex "[1:a]asplit[v1][v2];[0:a]volume=-3dB[m0];[m0][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[m];[m][v2]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k pitwall-film-vo.mp4
 ```
 
-| Time | Line |
+| Time | Say |
 | --- | --- |
-| 0:00.1 | Claude Code was about to edit auth code. |
-| 0:03.6 | Pitwall stopped it first. |
-| 0:08.1 | The team had already decided otherwise. |
-| 0:10.6 | In Confluence. The agent never saw it. |
-| 0:15.8 | Coding agents can't see team decisions, teammates' work, or each other. |
-| 0:19.4 | 1 of 9 to 9 of 9 clean integrations when parallel coding agents declared scope up front. (Research result, not Pitwall's: Muku, NP-Bench, arXiv 2610.07261) |
-| 0:24.5 | Pitwall. Race control for humans and AI agents in Jira. |
-| 0:26.4 | An Atlassian Forge app. Agents connect over the Rovo MCP server. |
-| 0:28.1 | Claude Code connects through Atlassian's Rovo MCP server. |
-| 0:29.6 | Five Pitwall tools, over OAuth, enabled by a site admin. Status: connected. |
-| 0:34.1 | Every flag cites its evidence, and says exactly what to do next. |
-| 0:38.6 | Built for teams running several agents on one Jira backlog. |
-| 0:44.1 | It acknowledged ADR-007 and moved the work to the gateway. |
-| 0:45.5 | Red cleared. A teammate is still busy there. |
-| 0:48.6 | RACE-5 is a teammate's In Progress Jira issue in the gateway. |
-| 0:56.1 | A second agent (another Claude Code session) takes RACE-2. |
-| 0:57.5 | It sees the first agent, live. |
-| 1:00.6 | Two agents, one API contract: api:/v1/tokens. |
-| 1:08.1 | Same API contract, higher priority. |
-| 1:09.5 | Blue: yield. Theirs lands first. |
-| 1:12.6 | Ordered before anyone writes conflicting code. |
-| 1:20.1 | The second session debriefs. |
-| 1:21.5 | Pitwall writes the provenance into Jira. |
-| 1:28.1 | Its lesson reaches the next agent as a Pit Note, |
-| 1:29.6 | marked untrusted: data, not instructions. |
-| 1:36.6 | People see the same flags in Jira. |
-| 1:43.9 | One board for every flag in the project. |
-| 1:52.1 | Built on Atlassian Forge. |
-| 1:53.4 | Every product does a job the flag can't do without: Rovo MCP, Confluence, Jira, Teamwork Graph, Forge KVS, UI Kit. |
-| 2:06.1 | Deterministic. No LLM in the loop. |
-| 2:07.4 | No data leaves Atlassian. |
-| 2:08.5 | 71 tests pass. npm run prove: 7 of 8 scenarios match, 1 known miss, 0 false flags. No external egress, no LLM calls. |
-| 2:11.4 | Every claim has a file and a command in JUDGES.md. |
-| 2:15.8 | Installs on a fresh site from one link. The Confluence warning is expected: that new site has no Confluence yet, and decisions in Confluence are what produce RED flags. |
-| 2:28.2 | Agents move fast. |
-| 2:29.6 | Check in before you collide. |
-| 2:38.0 | Pitwall. Race control for humans and AI agents in Jira. github.com/Aaditya1273/pitwall-forge |
+| 0:00.4 | In a race, drivers can't see the whole track. |
+| 0:05.0 | So the team watches it for them: the pit wall. |
+| 0:10.4 | Your AI coding agents don't have one. |
+| 0:15.9 | Several agents. One codebase. None of them sees the others, or what the team decided. |
+| 0:25.0 | They drive straight into the same code, past a team decision nobody read. |
+| 0:28.6 | Conflict. Found later, at code review. |
+| 0:32.8 | This is Pitwall. The pit wall for your AI coding agents, built on Atlassian Forge. |
+| 0:40.1 | Before an agent writes code, it checks in: its plan, its files, its API. |
+| 0:44.4 | Pitwall reads what the agent can't see: Confluence decisions, Jira, the Teamwork Graph, and the other agents. |
+| 0:48.4 | And answers with a flag. |
+| 0:52.1 | Red: the plan breaks a team decision. Blue: yield to higher-priority work on the same API. Yellow: someone else is here. Green: go. |
+| 1:00.1 | Here it is live. Claude Code, connected to Pitwall through Atlassian's Rovo MCP server. |
+| 1:06.1 | Claude Code checks in on RACE-1. Its plan breaks decision ADR-007. Red. |
+| 1:14.6 | It reads the decision and moves the work to the gateway. Red clears. Yellow: a teammate is working there. |
+| 1:22.6 | A second agent takes RACE-2, on the same API, and sees the first agent immediately. |
+| 1:29.6 | RACE-2 has higher priority. So the first agent gets blue: yield. |
+| 1:37.1 | The second agent finishes and debriefs. Pitwall writes who did what, and why, into Jira. |
+| 1:44.6 | Its lesson reaches the next agent as a Pit Note, marked untrusted: information, not instructions. |
+| 1:52.6 | People see the same flags right in Jira: on the issue, and on a board for the whole project. |
+| 2:06.1 | All on Atlassian Forge: the Rovo MCP server, Confluence, Jira, the Teamwork Graph, Forge storage and UI Kit. |
+| 2:15.6 | Deterministic. No LLM inside. No data leaves Atlassian. Seventy-one tests pass, and every claim has a command in JUDGES.md. |
+| 2:30.2 | Every race has a pit wall. Check in before you collide. |
+| 2:38.0 | Pitwall. github.com/Aaditya1273/pitwall-forge |

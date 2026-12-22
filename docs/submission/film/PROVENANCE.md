@@ -10,7 +10,9 @@
 | 46% statistic | Stack Overflow Developer Survey 2025 (linked in docs/submission/research.md) | n/a |
 | npm test / npm run prove | Real output from this repo at commit of 2026-12-22 | 2026-12-22 |
 | Background code | The real `src/domain/rules.ts` | n/a |
-| Music | Synthesized for this film (numpy); no third-party audio | n/a |
+| Photos | Wikimedia Commons, CC BY 2.0, blurred and colour-graded (adapted): "Red Bull team on the pit lane wall, 2010 Singapore Grand Prix" by LG전자; "2011 Brazil GP, Lotus pitstop" by Dell Inc. Credited on the end card. | n/a |
+| Music | Original instrumental track generated with vidIQ's music tool for this film | 2026-12-22 |
+| Explainer animations (collision, diagram, flags) | Drawn in the film; they illustrate the concept and are labelled as such by context, not presented as product footage | n/a |
 
 Extracted calls and responses: `docs/judging/capture/claude-code-flow.json`. SHA-256 of the raw session logs:
 
