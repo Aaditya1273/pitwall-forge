@@ -161,7 +161,18 @@ const falseFlags = cleanScenarios.filter((r) => r.report.overall !== 'GREEN').le
 const passed = rows.filter((r) => r.pass).length;
 
 const tests = existsSync('coverage/test-results.json') ? JSON.parse(readFileSync('coverage/test-results.json', 'utf8')) : null;
-const cov = existsSync('coverage/coverage-summary.json') ? JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8')).total : null;
+type Pct = { total: number; covered: number };
+type FileCov = { lines: Pct; branches: Pct; functions: Pct };
+const summary: Record<string, FileCov> | null = existsSync('coverage/coverage-summary.json') ? JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8')) : null;
+/** Aggregates coverage for files whose path contains `part`. */
+const covOf = (part: string) => {
+  const files = Object.entries(summary ?? {}).filter(([f]) => f !== 'total' && f.includes(part)).map(([, c]) => c);
+  const pct = (k: keyof FileCov) => {
+    const t = files.reduce((n, c) => n + c[k].total, 0);
+    return t ? ((100 * files.reduce((n, c) => n + c[k].covered, 0)) / t).toFixed(2) : 'n/a';
+  };
+  return `lines ${pct('lines')}%, branches ${pct('branches')}%, functions ${pct('functions')}%`;
+};
 
 const md = `# Proof: what the flag engine catches
 
@@ -179,8 +190,9 @@ expect. The numbers describe these labelled cases only; they are not field data.
 | Clean scenarios wrongly flagged | 0 of ${cleanScenarios.length} | ${falseFlags} of ${cleanScenarios.length} |
 | Scenarios matching their label exactly | n/a | ${passed} of ${scenarios.length} |
 
-The baseline models agents that start work without any pre-work check: every labelled conflict is first seen at
-review or merge time, if at all.
+The baseline models agents that start work without any pre-work check, so it is 0 by construction: every labelled
+conflict is first seen at review or merge time, if at all. Read this as regression coverage of the rules, not as an
+impact study. The useful signal is that every scenario, including the ones that must stay GREEN, matches exactly.
 
 ## Scenarios (real \`evaluate()\` output)
 
@@ -193,7 +205,9 @@ ${rows
 ## Test suite
 
 ${tests ? `- Unit tests: ${tests.numPassedTests} passed of ${tests.numTotalTests} (\`vitest run\`)` : '- Unit tests: run `npm run prove` to include results'}
-${cov ? `- Coverage of \`src/domain/\`: lines ${cov.lines.pct}%, branches ${cov.branches.pct}%, functions ${cov.functions.pct}%, statements ${cov.statements.pct}%` : ''}
+${summary ? `- Coverage of \`src/domain/\` (pure rules): ${covOf('/src/domain/')}
+- Coverage of \`src/service.ts\` (tools, with in-memory fakes for Jira, Confluence, Teamwork Graph and storage): ${covOf('/src/service.ts')}
+- Not unit-tested: the thin adapters in \`src/data/\` and the UI Kit frontend; those were exercised live (\`docs/e2e-claude-code.md\`).` : ''}
 
 ## Reproduce
 

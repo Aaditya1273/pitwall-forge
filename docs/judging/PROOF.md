@@ -14,8 +14,9 @@ expect. The numbers describe these labelled cases only; they are not field data.
 | Clean scenarios wrongly flagged | 0 of 3 | 0 of 3 |
 | Scenarios matching their label exactly | n/a | 7 of 7 |
 
-The baseline models agents that start work without any pre-work check: every labelled conflict is first seen at
-review or merge time, if at all.
+The baseline models agents that start work without any pre-work check, so it is 0 by construction: every labelled
+conflict is first seen at review or merge time, if at all. Read this as regression coverage of the rules, not as an
+impact study. The useful signal is that every scenario, including the ones that must stay GREEN, matches exactly.
 
 ## Scenarios (real `evaluate()` output)
 
@@ -31,8 +32,10 @@ review or merge time, if at all.
 
 ## Test suite
 
-- Unit tests: 64 passed of 64 (`vitest run`)
-- Coverage of `src/domain/`: lines 99.35%, branches 98.01%, functions 98.46%, statements 97.97%
+- Unit tests: 70 passed of 70 (`vitest run`)
+- Coverage of `src/domain/` (pure rules): lines 99.36%, branches 98.01%, functions 98.46%
+- Coverage of `src/service.ts` (tools, with in-memory fakes for Jira, Confluence, Teamwork Graph and storage): lines 85.05%, branches 64.08%, functions 83.12%
+- Not unit-tested: the thin adapters in `src/data/` and the UI Kit frontend; those were exercised live (`docs/e2e-claude-code.md`).
 
 ## Reproduce
 

@@ -9,14 +9,14 @@
 ## Judging criteria at a glance
 
 - **Technological implementation:** a `rovo:mcp` server with 5 tools; a deterministic 6-rule engine; Teamwork Graph
-  curated queries; `asUser` permission filtering with redaction; an hourly lease sweep; 64 unit tests in CI.
+  curated queries; per-viewer redaction; an hourly lease sweep; domain and service tests in CI.
 - **Design:** a Jira issue panel, flag board, admin health page and provenance comments. Flags always show emoji plus
   text.
-- **Potential impact:** on our 7 labelled scenarios, 8 of 8 conflict findings surface before work starts (0 without a
-  pre-work check), with 0 false flags. Reproduce with `npm run prove`.
-- **Innovation:** pre-work coordination from org context (decisions, work in progress, owners) for humans and agents
-  alike.
-- **Presentation:** demo video, judge map, claim audit, real Claude Code transcript.
+- **Potential impact:** catches decision, contract and overlap conflicts before an agent writes code. Our 7 labelled
+  regression scenarios all match (`npm run prove`); these are our cases, not field data.
+- **Innovation:** pre-work coordination from org context (decisions, work in progress, owners), with agents acting on
+  behalf of named people.
+- **Presentation:** video, judge map, claim audit, Claude Code transcript.
 
 ## Inspiration
 
@@ -59,10 +59,10 @@ People see the same data in Jira: issue panel, flag board, admin health page.
   Failures degrade to `contextPartial: true`.
 - **Confluence:** decisions are pages labelled `pitwall-decision` with a two-column table (Decision, Status, Owners,
   Components, Paths, Contracts), found by CQL.
-- **Security:** every call is `api.asUser()`. Check-ins on issues you can't view are redacted, including their keys in
-  message text. Mutating tools only work on your own check-ins. There is no `external.fetch` egress.
+- **Security:** every call is `api.asUser()`. Evidence about issues the current viewer can't see is redacted on every
+  read, including issue keys in message text. Mutating tools only work on your own check-ins. There is no `external.fetch` egress.
 - **Proof:** `npm run prove` replays 7 hand-labelled scenarios mirroring the demo through the real engine, writes
-  `docs/judging/PROOF.md`, and CI fails if the table changes. Unit tests: 64. `src/domain` line coverage: 99.35%.
+  `docs/judging/PROOF.md`, and CI fails if the table changes. Service tests use in-memory fakes for Jira and storage.
 
 ## Challenges
 

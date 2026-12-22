@@ -14,10 +14,14 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 - Teamwork Graph **curated** queries (`jiraWorkItemDevelopmentArtifacts`, `jiraWorkItemHierarchy`,
   `atlassianUserInTeams`) run `asUser`. Jira REST supplies parent and link keys, and every source degrades to
   `contextPartial: true` instead of failing. → `src/data/twg.ts:36-71`, `src/data/jira.ts:50`, `src/service.ts:170`
-- Permission filtering: every call is `asUser`, check-ins on issues you can't view are redacted (including their keys in
-  message text), and mutating tools are limited to the owner. → `src/service.ts:86-118`, test `permission redaction` in `test/pure.test.ts`
-- Operations: an hourly lease sweep (seen in production logs), retries with Retry-After, structured logs with
-  correlation ids, 64 unit tests and CI. → `manifest.yml:126-129`, `src/data/http.ts`, `.github/workflows/ci.yml`
+- Permission filtering: every call is `asUser`. Evidence about issues the **current viewer** can't see is redacted on
+  every read (check-in, issue panel, board), including issue keys in message text. Mutating tools are limited to the
+  owner. → `src/service.ts` `redactEvidence`/`redactFor`, tests `permission redaction` (`test/pure.test.ts`) and
+  `service > issue panel redacts stored findings…` (`test/service.test.ts`)
+- Operations: an hourly lease sweep (in our production logs), retries with Retry-After, and structured logs with
+  correlation ids. Tests: domain unit tests plus service tests with in-memory fakes (owner checks, re-evaluate merge,
+  debrief idempotency, sweep, redaction), all run in CI. → `manifest.yml:126-129`, `test/service.test.ts`,
+  [PROOF.md](docs/judging/PROOF.md), `.github/workflows/ci.yml`
 
 ## 2. Design
 
@@ -39,17 +43,19 @@ Where to verify each Codegeist criterion. Every bullet ends with a pointer. The 
 - The trust gap: 46% of developers said they don't trust AI output accuracy (Stack Overflow 2025). → [research.md](docs/submission/research.md)
 - Who it's for: teams running Claude Code, Cursor or Copilot against a shared Jira backlog with Confluence decisions.
   Nothing new to adopt beyond one check-in call. → [integrations/claude-code/AGENTS.md](integrations/claude-code/AGENTS.md)
-- Measured on our labelled scenarios: 8 of 8 conflict findings surfaced before work starts (baseline without a
-  pre-work check: 0), with 0 false flags on 3 clean scenarios. These are our test cases, not field data.
-  → [PROOF.md](docs/judging/PROOF.md)
+- Regression coverage of the demo: 7 hand-labelled scenarios, including 3 that must stay GREEN, all match through the
+  real engine, and CI fails if any flag changes. This shows the rules do what we claim. It is not an impact study:
+  the "no coordination" baseline is 0 by construction, and the cases are ours. → [PROOF.md](docs/judging/PROOF.md)
 
 ## 4. Innovation
 
 - Coordination happens **before** the edit and uses org context: Confluence decisions, Jira work in progress,
   Teamwork Graph owners and teams, and other live check-ins. Tools that only look at files can't see decisions, and
   audit logs only help after the conflict. → `src/service.ts` `evaluateIntent`, [ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- The same flags cover humans and agents, with "on behalf of" accountability on every check-in and debrief.
-  → `src/domain/types.ts` `Actor`, `src/domain/provenance.ts`
+- Agents and people share one picture. Agents check in over MCP, and every check-in and debrief records the human it
+  acts for ("on behalf of"). People's In Progress Jira issues raise `HUMAN_WIP_OVERLAP`, and people see all flags in
+  the panel and board. People don't check in themselves yet. → `src/service.ts` `checkin`, `src/domain/rules.ts`
+  `wipRules`, `src/domain/provenance.ts`
 - The split is deterministic authority vs. probabilistic planning: the agent plans, Pitwall decides the flag
   (after Claim Plane, arXiv 2607.21909). → [research.md](docs/submission/research.md)
 - Pit Notes: lessons curated incrementally (after ACE, arXiv 2510.04618). Near-duplicates (Jaccard ≥ 0.6) reinforce

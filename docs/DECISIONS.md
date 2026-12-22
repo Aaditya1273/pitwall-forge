@@ -31,6 +31,13 @@ Where the build differs from the original build prompt, the platform docs won. E
 12. **TWG hierarchy surfaced late.** `jiraWorkItemHierarchy` (parent, blockers) was queried but its result was unused
    until the claim audit; it now appears as "Related issue" under Linked work. Related issue keys in a check-in's
    scope come from Jira REST (parent and issue links), not from TWG.
+13. **Redaction happens per viewer, at read time.** Stored findings are computed for whoever checked in. The issue
+   panel and board re-run `redactEvidence` for the current viewer, keyed on the issue key in each evidence link. Our own
+   adversarial self-review found the earlier check-in-time-only redaction leaked to other viewers; fixed with a test.
+14. **Pit Notes are untrusted data.** Lessons come from other agents and people and are returned verbatim, so
+   `AGENTS.md` tells agents to treat them as information, never instructions. Human approval of notes is future work.
+15. **Check-ins are agent-initiated.** People appear through their In Progress Jira issues and as the account an agent
+   acts for; there is no human check-in button yet.
 
 ## Bugs found by the live end-to-end run
 
