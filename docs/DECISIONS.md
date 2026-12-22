@@ -22,6 +22,9 @@ Where the build differs from the original build prompt, the platform docs won. E
    stale against.
 9. **No LLM in the loop.** Flags must be reproducible and explainable to a reviewer. The agent's own model does the
    language work; the Race Engineer agent only phrases Pitwall data.
+10. **Race Engineer not exercised live.** The dev site (Free plan) has no Rovo provisioned: admin → AI and Rovo →
+   Agents lists no sites. The agent's three actions (`context`, `boardSummary`, `standup`) share the service code the
+   MCP tools exercised end to end; `context` was called live via MCP. The module passes `forge lint`.
 
 ## Bugs found by the live end-to-end run
 
