@@ -8,38 +8,56 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Pitwall: check in before you collide">
 <meta property="og:description" content="Race control for people and AI coding agents in Jira. Try the real flag engine in your browser.">
-<meta property="og:image" content="https://aaditya1273.github.io/pitwall-forge/img/hero.jpg">
+<meta property="og:image" content="https://pitwall-forge.pages.dev/img/track.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#try">Skip to the demo</a>
-<header class="hero">
+<header class="bar">
   <nav aria-label="Main">
-    <a class="brand" href="#top" id="top"><img src="icon.svg" alt="" width="28" height="28">Pitwall</a>
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28">Pitwall</a>
     <ul>
+      <li><a href="#try">Demo</a></li>
       <li><a href="#film">Film</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#jira">In Jira</a></li>
       <li><a href="#proof">Proof</a></li>
       <li><a href="https://github.com/Aaditya1273/pitwall-forge">GitHub</a></li>
     </ul>
+    <a class="button small" href="https://developer.atlassian.com/console/install/d0910321-ae91-4e85-88ff-3de8c9b93207?signature=AYABeGchC1scMBXYXtj6xNoz1LgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAANfwHM%2BeZufZ09SGQr77RRj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKi3WtZNTyXrwJ0ijPWbe7Ma5%2Bn%2FSSYBCfXKH3mosFVRXrujSH09zdAUgcTw32v1D3Ab04HlC7X1kSNL9EM6ZjvRFc%3D&product=jira&product=confluence">Install in Jira</a>
   </nav>
-  <div class="hero-copy">
-    <h1>Check in before you collide.</h1>
-    <p>Your AI coding agents can’t see each other, or what your team already decided. Pitwall is a Jira app they call before changing code. It checks the plan and answers with a flag.</p>
-    <p class="actions"><a class="button" href="https://developer.atlassian.com/console/install/d0910321-ae91-4e85-88ff-3de8c9b93207?signature=AYABeGchC1scMBXYXtj6xNoz1LgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAANfwHM%2BeZufZ09SGQr77RRj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKi3WtZNTyXrwJ0ijPWbe7Ma5%2Bn%2FSSYBCfXKH3mosFVRXrujSH09zdAUgcTw32v1D3Ab04HlC7X1kSNL9EM6ZjvRFc%3D&product=jira&product=confluence">Install in Jira</a> <a class="button quiet" href="#try">Try it here first</a></p>
-  </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
+
+<div class="hero" id="top">
+  <div class="stage">
+    <svg class="scene" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g class="world">
+      <image href="img/track.jpg" width="1672" height="941"/>
+      <path id="lane-blue" d="M790 -200 C 850 40, 1040 200, 1075 430 S 985 760 950 1100" fill="none"/>
+      <path id="lane-white" d="M1680 -220 C 1590 60, 1480 240, 1330 420 S 1090 700 1000 1100" fill="none"/>
+      <g id="car-white"><image href="img/car-white.webp" x="-75" y="-150" width="150" height="300"/></g>
+      <g id="car-blue"><image href="img/car-blue.webp" x="-75" y="-150" width="150" height="300"/></g>
+      </g>
+    </svg>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1>Check in before you collide.</h1>
+      <p>Your AI coding agents can’t see each other, or what your team already decided. Pitwall is a Jira app they call before changing code. It checks the plan and answers with a flag.</p>
+      <p class="actions"><a class="button" href="https://developer.atlassian.com/console/install/d0910321-ae91-4e85-88ff-3de8c9b93207?signature=AYABeGchC1scMBXYXtj6xNoz1LgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAANfwHM%2BeZufZ09SGQr77RRj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKi3WtZNTyXrwJ0ijPWbe7Ma5%2Bn%2FSSYBCfXKH3mosFVRXrujSH09zdAUgcTw32v1D3Ab04HlC7X1kSNL9EM6ZjvRFc%3D&product=jira&product=confluence">Install in Jira</a> <a class="button quiet" href="#try">Try it here first</a></p>
+    </div>
+    <div class="call" data-flag="BLUE" aria-hidden="true"><div class="cloth"></div><p><strong>Blue: yield</strong>Two agents want the same API. The higher-priority work lands first.</p></div>
+  </div>
+</div>
 
 <main>
 <section id="try" class="try" aria-labelledby="try-h">
-  <div class="kerb" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 id="try-h">Change the plan. Watch the flag.</h2>
+    <h2 data-in id="try-h">Change the plan. Watch the flag.</h2>
     <p class="lead">This is the same rules engine that runs in Jira, working in your browser on our demo project. Follow the four steps, or change anything yourself.</p>
     <ol class="steps">
       <li><button type="button" data-step>An agent plans from an old decision</button></li>
@@ -47,7 +65,7 @@
       <li><button type="button" data-step>A second agent takes the same API</button></li>
       <li><button type="button" data-step>Someone starts unrelated work</button></li>
     </ol>
-    <div class="desk">
+    <div class="desk" data-in>
       <form id="plan" aria-label="The agent’s plan">
         <fieldset>
           <legend>Where will the agent work?</legend>
@@ -75,9 +93,9 @@
 
 <section id="film" class="film" aria-labelledby="film-h">
   <div class="wrap">
-    <h2 id="film-h">Two real Claude Code sessions, one codebase</h2>
+    <h2 data-in id="film-h">Two real Claude Code sessions, one codebase</h2>
     <p class="lead">Recorded against the live app on 22 December 2026. The first agent is stopped by a decision, the second takes priority, and the lesson is passed on.</p>
-    <div class="screen"><button type="button" id="play"><img src="img/film.jpg" alt="" width="1600" height="900" loading="lazy"><span>Play the film, 2:37</span></button></div>
+    <div class="screen" data-grow><button type="button" id="play"><img src="img/film.jpg" alt="" width="1600" height="900" loading="lazy"><span><svg viewBox="0 0 12 14" width="14" height="16" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Play the film, 2:37</span></button></div>
     <p class="note">Playing loads YouTube. <a href="https://youtu.be/r20lRZh5BXs">Open it on YouTube</a> instead.</p>
   </div>
 </section>
@@ -85,22 +103,22 @@
 <section id="how" class="how" aria-labelledby="how-h">
   <div class="wrap split">
     <div>
-      <h2 id="how-h">What happens on every check-in</h2>
-      <ol class="laps">
+      <h2 data-in id="how-h">What happens on every check-in</h2>
+      <ol class="laps" data-fill>
         <li><h3>The agent says what it plans to do</h3><p>It sends the Jira issue, the files, the APIs and the decisions it relies on, through Atlassian’s Rovo MCP server.</p></li>
         <li><h3>Pitwall looks at what the agent can’t see</h3><p>Decisions in Confluence, work in progress in Jira, owners and links in the Teamwork Graph, and every other agent that has checked in.</p></li>
         <li><h3>The agent gets a flag and a next step</h3><p>Every flag links to its evidence. The same input always gives the same flag, because fixed rules decide it and no AI model does.</p></li>
         <li><h3>When it finishes, it debriefs</h3><p>Pitwall records who did what and why on the Jira issue. The lesson goes to the next agent in that code, marked as information and not as an instruction.</p></li>
       </ol>
     </div>
-    <img class="tall" src="img/pitwall.jpg" alt="Engineers watching the monitors on a pit wall, seen from behind" width="1400" height="788" loading="lazy">
+    <div class="frame"><img data-drift="60" src="img/pitwall.jpg" alt="Engineers watching the monitors on a pit wall, seen from behind" width="1400" height="788" loading="lazy"></div>
   </div>
 </section>
 
 <section class="flags" aria-labelledby="flags-h">
   <div class="wrap">
-    <h2 id="flags-h">Four flags, borrowed from racing</h2>
-    <ul>
+    <h2 data-in id="flags-h">Four flags, borrowed from racing</h2>
+    <ul data-in>
       <li data-flag="RED"><div class="cloth" aria-hidden="true"></div><h3>Red: stop</h3><p>The plan breaks a team decision, or relies on one that was replaced.</p></li>
       <li data-flag="BLUE"><div class="cloth" aria-hidden="true"></div><h3>Blue: yield</h3><p>Higher-priority work is changing the same API and lands first.</p></li>
       <li data-flag="YELLOW"><div class="cloth" aria-hidden="true"></div><h3>Yellow: careful</h3><p>A person or another agent is already working here. Talk first.</p></li>
@@ -111,10 +129,10 @@
 
 <section id="jira" class="jira" aria-labelledby="jira-h">
   <div class="wrap">
-    <h2 id="jira-h">People see the same thing in Jira</h2>
+    <h2 data-in id="jira-h">People see the same thing in Jira</h2>
     <div class="pair">
-      <figure><img src="img/issue-panel-red.webp" alt="Pitwall panel on a Jira issue showing a red check-in by claude-code, the two decisions behind it and the next steps" width="960" height="880" loading="lazy"><figcaption>On the issue: the flag, the decisions behind it, and what to do next.</figcaption></figure>
-      <div>
+      <figure data-drift="-24"><img src="img/issue-panel-red.webp" alt="Pitwall panel on a Jira issue showing a red check-in by claude-code, the two decisions behind it and the next steps" width="960" height="880" loading="lazy"><figcaption>On the issue: the flag, the decisions behind it, and what to do next.</figcaption></figure>
+      <div data-drift="34">
         <figure><img src="img/board-red.webp" alt="Pitwall board with red, blue, yellow and green lanes for one Jira project" width="1400" height="460" loading="lazy"><figcaption>On the board: every live check-in in the project.</figcaption></figure>
         <figure><img src="img/provenance-comment.webp" alt="Jira comment posted by Pitwall recording who did the work, the plan, the flags and the lesson" width="760" height="560" loading="lazy"><figcaption>In the comments: who did the work, for whom, and why.</figcaption></figure>
       </div>
@@ -125,11 +143,11 @@
 
 <section id="proof" class="proof" aria-labelledby="proof-h">
   <div class="wrap">
-    <h2 id="proof-h">Check our claims yourself</h2>
+    <h2 data-in id="proof-h">Check our claims yourself</h2>
     <p class="lead">Run <code>npm ci &amp;&amp; npm run prove</code>. It replays eight situations we wrote and labelled by hand. Seven match. One is a miss we know about, and we list it.</p>
     <div class="table"><table>
       <thead><tr><th scope="col">Situation</th><th scope="col">Expected</th><th scope="col">Pitwall said</th></tr></thead>
-      <tbody>
+      <tbody data-in>
         <tr><td>Token work in the auth service, citing the replaced decision</td><td data-flag="RED">Red</td><td data-flag="RED">Red</td></tr>
         <tr><td>Moved to the gateway while a higher-priority agent changes the same API</td><td data-flag="BLUE">Blue</td><td data-flag="BLUE">Blue</td></tr>
         <tr><td>The higher-priority agent’s own view</td><td data-flag="YELLOW">Yellow</td><td data-flag="YELLOW">Yellow</td></tr>
@@ -160,8 +178,8 @@
 
 <section id="install" class="install" aria-labelledby="install-h">
   <div class="wrap">
-    <h2 id="install-h">Set it up in three minutes</h2>
-    <ol class="laps">
+    <h2 data-in id="install-h">Set it up in three minutes</h2>
+    <ol class="laps" data-in>
       <li><h3>Install the app</h3><p><a href="https://developer.atlassian.com/console/install/d0910321-ae91-4e85-88ff-3de8c9b93207?signature=AYABeGchC1scMBXYXtj6xNoz1LgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAANfwHM%2BeZufZ09SGQr77RRj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKi3WtZNTyXrwJ0ijPWbe7Ma5%2Bn%2FSSYBCfXKH3mosFVRXrujSH09zdAUgcTw32v1D3Ab04HlC7X1kSNL9EM6ZjvRFc%3D&product=jira&product=confluence">Install Pitwall in Jira</a>, then on Confluence from the same link. You need to be a site admin.</p></li>
       <li><h3>Turn on its tools</h3><p>In Atlassian Administration, open your site, then Site settings, Connected apps, Pitwall, Details, Tools, and choose Enable tools.</p></li>
       <li><h3>Connect your agent</h3><p>For Claude Code, run this, then type <code>/mcp</code> and sign in.</p>
